@@ -1,8 +1,5 @@
-
-
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=dark>
-
+<html lang="zh-CN" data-default-color-scheme="light">
 
 
 <head>
@@ -13,7 +10,7 @@
   
 
   <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
-  <link rel="icon" href="/img/trace.svg">
+  <link rel="icon" href="/img/avatar.png">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/f3860fe5.html"/>
   
@@ -81,7 +78,7 @@
 
 
   
-<link rel="stylesheet" href="/css/trace.css">
+<link rel="stylesheet" href="/css/notebook.css">
 
 
 
@@ -131,192 +128,49 @@
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Chenlong's blog" type="application/atom+xml">
 </head>
 
-
 <body>
-  
 
-  <header>
-    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>&gt;_ chenlong</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/" target="_self">
-                <i class="iconfont icon-home-fill"></i>
-                <span>首页</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/guide/" target="_self">
-                
-                <span>专题</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>归档</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/categories/" target="_self">
-                <i class="iconfont icon-category-fill"></i>
-                <span>分类</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/tags/" target="_self">
-                <i class="iconfont icon-tags-fill"></i>
-                <span>标签</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/" target="_self">
-                <i class="iconfont icon-user-fill"></i>
-                <span>关于</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
-    </div>
+<div class="notebook">
+  <header><nav class="shelf" aria-label="网站导航">
+  <div class="identity">
+    <a href="/"><img src="/img/avatar.png" srcset="/img/loading.gif" lazyload width="32" height="32" alt="">Chenlong</a>
+    <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="chapters" onclick="let n=document.getElementById('chapters');this.setAttribute('aria-expanded',String(n.classList.toggle('opened')))">菜单</button>
+  </div>
+  <div id="chapters">
+    <p>数据科学与机器学习<br>开发笔记，偶尔写生活。</p>
+    <button type="button" class="find" id="search-btn" data-toggle="modal" data-target="#modalSearch"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 5 5"/></svg>搜索文章</button>
+    
+    
+      <a href="/" >首页 <span> / home</span></a>
+    
+      <a href="/archives/" >归档 <span> / archive</span></a>
+    
+      <a href="/guide/" >专题 <span> / guide</span></a>
+    
+      <a href="/categories/" >分类 <span> / categories</span></a>
+    
+      <a href="/tags/" >标签 <span> / tags</span></a>
+    
+      <a href="/atom.xml" >订阅 <span> / rss</span></a>
+    
+      <a href="/about/" >关于 <span> / about</span></a>
+    
+    <button id="color-toggle-btn" type="button"><i id="color-toggle-icon" aria-hidden="true"></i> 切换明暗</button>
+    <small>© 2026 Chenlong Xu<br><a href="/privacy/">隐私说明</a> · <a href="/about/">联系我</a></small>
   </div>
 </nav>
-
-
-<div id="banner" class="trace-head ">
-  
-    <div class="mono prompt"><a href="/">~/</a> posts</div>
-    <h1>计算机网络 Vol3 ｜ 运输层协议</h1>
-    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
-  <div class="mt-3">
+</header>
+  <main id="board-ctn">
+    <div id="board">
     
-    
-      <span class="post-meta">
-        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
-        <time datetime="2024-04-29 16:55" pubdate>
-          2024年4月29日 下午
-        </time>
-      </span>
-    
-  </div>
-
-  <div class="mt-1">
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-chart"></i>
-        
-          4.2k 字
-        
-      </span>
-    
-
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-clock-fill"></i>
-        
-        
-        
-          36 分钟
-        
-      </span>
-    
-
-    
-    
+      <h1 class="page-heading">计算机网络 Vol3 ｜ 运输层协议</h1>
       
-        <span id="leancloud-page-views-container" class="post-meta" style="display: none">
-          <i class="iconfont icon-eye" aria-hidden="true"></i>
-          <span id="leancloud-page-views"></span> 次
-        </span>
-        
-      
+      <p class="byline"><time datetime="2024-04-29T08:55:59.000Z">2024-04-29</time> · <a href="/about/">Chenlong Xu</a>
+         · <a href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6/">计算机科学</a>
+      </p>
       
     
-  </div>
-
-</div>
-  
-</div>
-
-  </header>
-
-  <main>
-    
-      
-
-<div class="container-fluid nopadding-x">
-  <div class="row nomargin-x">
-    <div class="side-col d-none d-lg-block col-lg-2">
-      
-
-    </div>
-
-    <div class="col-lg-8 nopadding-x-md">
-      <div class="container nopadding-x-md" id="board-ctn">
-        <div id="board">
-          <article class="post-content mx-auto">
+    <article class="post-content mx-auto">
 
             
             
@@ -599,31 +453,7 @@
   
 
 
-          </article>
-        </div>
-      </div>
-    </div>
-
-    <div class="side-col d-none d-lg-block col-lg-2">
-      
-  <aside class="sidebar" style="margin-left: -1rem">
-    <div id="toc">
-  <p class="toc-header">
-    <i class="iconfont icon-list"></i>
-    <span>目录</span>
-  </p>
-  <div class="toc-body" id="toc-body"></div>
-</div>
-
-
-
-  </aside>
-
-
-    </div>
-  </div>
-</div>
-
+</article>
 
 
 
@@ -671,18 +501,16 @@
 
 
 
-
-
+    </div>
+    <footer><a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a> · <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> / <a target="_blank" rel="noopener" href="https://github.com/fluid-dev/hexo-theme-fluid">Fluid</a></footer>
+  </main>
+  <aside class="outline" aria-label="本页目录">
     
-
+    <div><ol class="contents"><li class="contents-item contents-level-3"><a class="contents-link" href="#0x01-%E8%83%8C%E6%99%AF"><span class="contents-text">0x01 背景</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#1-1-%E8%BF%90%E8%BE%93%E5%B1%82%E6%A6%82%E8%BF%B0"><span class="contents-text">1.1 运输层概述</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#1-2-%E5%9B%A0%E7%89%B9%E7%BD%91%E8%BF%90%E8%BE%93%E5%B1%82%E6%A6%82%E8%BF%B0"><span class="contents-text">1.2 因特网运输层概述</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#1-3-%E8%A7%84%E8%8C%83%E8%AF%AD%E8%A8%80"><span class="contents-text">1.3 规范语言</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#0x02-%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86"><span class="contents-text">0x02 基本原理</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#2-1-%E5%8F%AF%E9%9D%A0%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93%E5%8E%9F%E7%90%86%EF%BC%88Reliable-Data-Transfer-Protocol%EF%BC%89"><span class="contents-text">2.1 可靠数据传输原理（Reliable Data Transfer Protocol）</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#2-1-1-RDT1-0-%E2%80%93-%E5%BA%95%E5%B1%82%E4%BF%A1%E9%81%93%E5%8F%AF%E9%9D%A0%E7%9A%84%E6%83%85%E5%86%B5"><span class="contents-text">2.1.1 RDT1.0 – 底层信道可靠的情况</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#2-1-2-RDT2-0-%E2%80%93-%E5%BA%95%E5%B1%82%E5%B7%AE%E9%94%99%E7%9A%84%E6%83%85%E5%86%B5%EF%BC%88%E4%BD%86%E4%B8%8D%E4%BC%9A%E4%B8%A2%E5%A4%B1%EF%BC%89"><span class="contents-text">2.1.2 RDT2.0 – 底层差错的情况（但不会丢失）</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#2-1-3-RDT2-1-2-2"><span class="contents-text">2.1.3 RDT2.1&amp;2.2</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#2-1-4-RDT3-0-%E2%80%93-%E7%BB%8F%E8%BF%87%E6%AF%94%E7%89%B9%E5%B7%AE%E9%94%99%E5%92%8C%E4%B8%A2%E5%8C%85%E4%BF%A1%E9%81%93%E7%9A%84%E5%8F%AF%E9%9D%A0%E4%BF%A1%E6%81%AF%E4%BC%A0%E8%BE%93"><span class="contents-text">2.1.4 RDT3.0 – 经过比特差错和丢包信道的可靠信息传输</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#2-1-4-%E6%9A%82%E5%81%9C%E6%80%9D%E8%80%83RDT"><span class="contents-text">2.1.4 暂停思考RDT</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#2-1-5-%E6%B5%81%E6%B0%B4%E7%BA%BF-%E9%80%80%E5%9B%9EN%E6%AD%A5%EF%BC%88GBN%EF%BC%89"><span class="contents-text">2.1.5 流水线-退回N步（GBN）</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#2-1-6-%E6%B5%81%E6%B0%B4%E7%BA%BF-%E9%80%89%E6%8B%A9%E9%87%8D%E4%BC%A0%EF%BC%88SR%EF%BC%89"><span class="contents-text">2.1.6 流水线-选择重传（SR）</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#2-1-7-%E6%80%BB%E7%BB%93"><span class="contents-text">2.1.7 总结</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#2-2-%E6%8B%A5%E5%A1%9E%E6%8E%A7%E5%88%B6%E5%8E%9F%E7%90%86"><span class="contents-text">2.2 拥塞控制原理</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#2-2-1-%E4%BB%80%E4%B9%88%E6%98%AF%E6%8B%A5%E5%A1%9E"><span class="contents-text">2.2.1 什么是拥塞</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#2-2-2-%E6%8B%A5%E5%A1%9E%E6%8E%A7%E5%88%B6%E6%96%B9%E6%B3%95"><span class="contents-text">2.2.2 拥塞控制方法</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#0x03-UDP-TCP"><span class="contents-text">0x03 UDP&#x2F;TCP</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#3-1-UDP%E4%BC%A0%E8%BE%93%E5%8D%8F%E8%AE%AE"><span class="contents-text">3.1 UDP传输协议</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#3-1-1-UDP%E6%8A%A5%E6%96%87"><span class="contents-text">3.1.1 UDP报文</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#3-1-2-UDP%E5%A5%97%E6%8E%A5%E5%AD%97%E7%BC%96%E7%A8%8B"><span class="contents-text">3.1.2 UDP套接字编程</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#3-2-TCP%E4%BC%A0%E8%BE%93%E5%8D%8F%E8%AE%AE"><span class="contents-text">3.2 TCP传输协议</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#3-2-1-TCP%E6%8A%A5%E6%96%87"><span class="contents-text">3.2.1 TCP报文</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#3-2-2-TCP%E6%95%B4%E4%B8%AA%E8%BF%87%E7%A8%8B"><span class="contents-text">3.2.2 TCP整个过程</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#3-2-3-TCP%E7%9A%84%E5%8F%AF%E9%9D%A0%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93"><span class="contents-text">3.2.3 TCP的可靠数据传输</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#3-2-4-TCP%E7%9A%84%E6%8B%A5%E5%A1%9E%E6%8E%A7%E5%88%B6"><span class="contents-text">3.2.4 TCP的拥塞控制</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#3-3-%E4%B8%A4%E8%80%85%E5%AF%B9%E6%AF%94"><span class="contents-text">3.3 两者对比</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#0x04-%E5%9B%9E%E9%A1%BE%E3%80%81%E6%94%B6%E8%8E%B7%E5%92%8C%E5%B1%95%E6%9C%9B"><span class="contents-text">0x04 回顾、收获和展望</span></a></li></ol></div>
     
-      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-      </a>
-    
-
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+  </aside>
+</div>
+<div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
      aria-hidden="true">
   <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
     <div class="modal-content">
@@ -703,52 +531,8 @@
   </div>
 </div>
 
-    
+<a id="scroll-top-button" aria-label="返回顶部" href="#" role="button">↑</a>
 
-    
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-  
-    <div class="footer-content">
-       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
-    </div>
-  
-  
-    <div class="statistics">
-  
-  
-
-  
-    
-      <span id="leancloud-site-pv-container" style="display: none">
-        总访问量 
-        <span id="leancloud-site-pv"></span>
-         次
-      </span>
-    
-    
-      <span id="leancloud-site-uv-container" style="display: none">
-        总访客数 
-        <span id="leancloud-site-uv"></span>
-         人
-      </span>
-    
-    
-
-  
-
-</div>
-
-  
-  
-</div>
-
-  </footer>
-
-  <!-- Scripts -->
-  
   <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
   <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
 
@@ -775,46 +559,6 @@
   
 
 
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
-    var toc = jQuery('#toc');
-    if (toc.length === 0 || !window.tocbot) { return; }
-    var boardCtn = jQuery('#board-ctn');
-    var boardTop = boardCtn.offset().top;
-
-    window.tocbot.init(Object.assign({
-      tocSelector     : '#toc-body',
-      contentSelector : '.markdown-body',
-      linkClass       : 'tocbot-link',
-      activeLinkClass : 'tocbot-active-link',
-      listClass       : 'tocbot-list',
-      isCollapsedClass: 'tocbot-is-collapsed',
-      collapsibleClass: 'tocbot-is-collapsible',
-      scrollSmooth    : true,
-      includeTitleTags: true,
-      headingsOffset  : -boardTop,
-    }, CONFIG.toc));
-    if (toc.find('.toc-list-item').length > 0) {
-      toc.css('visibility', 'visible');
-    }
-
-    Fluid.events.registerRefreshCallback(function() {
-      if ('tocbot' in window) {
-        tocbot.refresh();
-        var toc = jQuery('#toc');
-        if (toc.length === 0 || !tocbot) {
-          return;
-        }
-        if (toc.find('.toc-list-item').length > 0) {
-          toc.css('visibility', 'visible');
-        }
-      }
-    });
-  });
-</script>
 
 
   <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
@@ -926,10 +670,5 @@
 <script  src="/js/boot.js" ></script>
 
 
-  
-
-  <noscript>
-    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
-  </noscript>
 </body>
 </html>

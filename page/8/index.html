@@ -1,8 +1,5 @@
-
-
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=dark>
-
+<html lang="zh-CN" data-default-color-scheme="light">
 
 
 <head>
@@ -11,7 +8,7 @@
   
 
   <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
-  <link rel="icon" href="/img/trace.svg">
+  <link rel="icon" href="/img/avatar.png">
   
     <link rel="canonical" href="https://blog.tjdata.site/page/8/"/>
   
@@ -76,7 +73,7 @@
 
 
   
-<link rel="stylesheet" href="/css/trace.css">
+<link rel="stylesheet" href="/css/notebook.css">
 
 
 
@@ -126,235 +123,85 @@
 <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Chenlong's blog" type="application/atom+xml">
 </head>
 
-
 <body>
-  
 
-  <header>
-    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>&gt;_ chenlong</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/" target="_self">
-                <i class="iconfont icon-home-fill"></i>
-                <span>首页</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/guide/" target="_self">
-                
-                <span>专题</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>归档</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/categories/" target="_self">
-                <i class="iconfont icon-category-fill"></i>
-                <span>分类</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/tags/" target="_self">
-                <i class="iconfont icon-tags-fill"></i>
-                <span>标签</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/" target="_self">
-                <i class="iconfont icon-user-fill"></i>
-                <span>关于</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
-    </div>
+<div class="notebook">
+  <header><nav class="shelf" aria-label="网站导航">
+  <div class="identity">
+    <a href="/"><img src="/img/avatar.png" srcset="/img/loading.gif" lazyload width="32" height="32" alt="">Chenlong</a>
+    <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="chapters" onclick="let n=document.getElementById('chapters');this.setAttribute('aria-expanded',String(n.classList.toggle('opened')))">菜单</button>
+  </div>
+  <div id="chapters">
+    <p>数据科学与机器学习<br>开发笔记，偶尔写生活。</p>
+    <button type="button" class="find" id="search-btn" data-toggle="modal" data-target="#modalSearch"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 5 5"/></svg>搜索文章</button>
+    
+    
+      <a href="/" aria-current="page">首页 <span> / home</span></a>
+    
+      <a href="/archives/" >归档 <span> / archive</span></a>
+    
+      <a href="/guide/" >专题 <span> / guide</span></a>
+    
+      <a href="/categories/" >分类 <span> / categories</span></a>
+    
+      <a href="/tags/" >标签 <span> / tags</span></a>
+    
+      <a href="/atom.xml" >订阅 <span> / rss</span></a>
+    
+      <a href="/about/" >关于 <span> / about</span></a>
+    
+    <button id="color-toggle-btn" type="button"><i id="color-toggle-icon" aria-hidden="true"></i> 切换明暗</button>
+    <small>© 2026 Chenlong Xu<br><a href="/privacy/">隐私说明</a> · <a href="/about/">联系我</a></small>
   </div>
 </nav>
-
-
-<div id="banner" class="trace-head ">
-  
-    <div class="mono prompt"><a href="/">~/</a> page/8/</div>
-    <h1>文章列表 · 第 8 页</h1>
+</header>
+  <main id="board-ctn">
+    <div id="board">
     
-  
-</div>
+    <section class="journal">
+<h1>往期文章 · 第 8 页</h1>
+<ul class="recent">
 
-  </header>
+<li><a href="/posts/3c3cb03.html">理工科学生使用iPad Pro（2018）的总结</a> <time datetime="2024-04-29T08:54:39.000Z">2024-04-29</time></li>
 
-  <main>
-    
-      <div class="container nopadding-x-md">
-        <div id="board"
-          >
-          
-          <div class="container">
-            <div class="row">
-              <div class="col-12 col-md-10 m-auto">
-                <div class="listing"><div class="section-label"><h2>往期文章</h2><a href="/atom.xml">RSS ↗</a></div>
+<li><a href="/posts/764a4687.html">计算机网络 Vol1 ｜ 什么是因特网</a> <time datetime="2024-04-29T08:38:47.000Z">2024-04-29</time></li>
 
-<article class="entry">
-<time datetime="2024-04-29T08:54:39.000Z">2024.04.29</time>
-<div><h2><a href="/posts/3c3cb03.html">理工科学生使用iPad Pro（2018）的总结</a></h2>
-<p>2020款iPad pro昨天上线，相比较2018款iPad Pro的主要提升有： A12X处理器升级A12Z 后置摄像头的升级 增加探测雷达 支持更多WiFi频段（WiFi-6？） 官网上参数对比 由于个人是学生，对于摄像头的要求仅仅是用来拍ppt</p>
-<a class="topic" href="/categories/%E7%94%9F%E6%B4%BB%E6%9D%82%E8%B0%88/">生活杂谈</a>
-</div></article>
+<li><a href="/posts/eb8928f5.html">CS229机器学习 boosting 方法 ｜ Vol10</a> <time datetime="2024-04-29T08:38:46.000Z">2024-04-29</time></li>
 
-<article class="entry">
-<time datetime="2024-04-29T08:38:47.000Z">2024.04.29</time>
-<div><h2><a href="/posts/764a4687.html">计算机网络 Vol1 ｜ 什么是因特网</a></h2>
-<p>暑假新坑，自顶向下的学习计算机网络，虽然作为交通人学过了信号与系统、信息传输原理、嵌入式系统中，了解到了比特传输以及协议的初步概念，但是和实际应用中的计算机网络还存在比较大的GAP，自顶向下成功的介绍了如何去看计算机网络，而且作者行文非常有趣！Com</p>
-<a class="topic" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6/">计算机科学</a>
-</div></article>
+<li><a href="/posts/b8a375fb.html">数据结构和算法基础 Vol4</a> <time datetime="2024-04-29T08:38:45.000Z">2024-04-29</time></li>
 
-<article class="entry">
-<time datetime="2024-04-29T08:38:46.000Z">2024.04.29</time>
-<div><h2><a href="/posts/eb8928f5.html">CS229机器学习 boosting 方法 ｜ Vol10</a></h2>
-<p>对决策树中有关的boosting方法进行总结，包括最基本的Adaboost、然后了解从提升树（Boosting Tree）到之后的梯度提升回归树（Gradient boosting decision tree），希望可以了解其中的Boosting方法</p>
-<a class="topic" href="/categories/%E7%AE%97%E6%B3%95%E5%9F%BA%E7%A1%80/">算法基础</a>
-</div></article>
+<li><a href="/posts/d416a183.html">数据结构和算法设计 Vol3</a> <time datetime="2024-04-29T08:38:44.000Z">2024-04-29</time></li>
 
-<article class="entry">
-<time datetime="2024-04-29T08:38:45.000Z">2024.04.29</time>
-<div><h2><a href="/posts/b8a375fb.html">数据结构和算法基础 Vol4</a></h2>
-<p>适合初始算法与数据结构的新手和想要在短时间内高效提升的人，熟练掌握这100道题，可以具备在代码世界通行的基本能力。想借这一百道题来了解一下算法的一些基本思想。本次主要为题号1～20共11道题。第四题是重点。 0x00 自我总结数据结构和算法是看待一道</p>
-<a class="topic" href="/categories/%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1/">程序设计</a>
-</div></article>
+<li><a href="/posts/3d85131.html">操作系统导论</a> <time datetime="2024-04-29T08:38:43.000Z">2024-04-29</time></li>
 
-<article class="entry">
-<time datetime="2024-04-29T08:38:44.000Z">2024.04.29</time>
-<div><h2><a href="/posts/d416a183.html">数据结构和算法设计 Vol3</a></h2>
-<p>二叉树中三种遍历方式：前序遍历、后序遍历和中序遍历；在普通二叉搜索树中的搜索search、插入insert、删除remove中的算法效率或者说复杂度和树的深度有关。因此在树的等价交换和基本操作的基础上，提出了平衡二叉树（BBST，Balanced b</p>
-<a class="topic" href="/categories/%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1/">程序设计</a>
-</div></article>
+<li><a href="/posts/450e6b54.html">Pyomo 简单示例学习</a> <time datetime="2024-04-29T08:38:42.000Z">2024-04-29</time></li>
 
-<article class="entry">
-<time datetime="2024-04-29T08:38:43.000Z">2024.04.29</time>
-<div><h2><a href="/posts/3d85131.html">操作系统导论</a></h2>
-<p>希望跟着李老师来了解一下，嵌入式系统和微机原理没有了解的地方，来见证计computer是如何从计算机变成电脑的。可能需要看一下&amp;lt;计算机组成原理&amp;gt;,但是因为太下饭了，就看一下这个吧,掌握概念就好。Learning OS concepts b</p>
-<a class="topic" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6/">计算机科学</a>
-</div></article>
+<li><a href="/posts/a3119115.html">数据结构和算法设计 Vol2</a> <time datetime="2024-04-29T08:38:41.000Z">2024-04-29</time></li>
 
-<article class="entry">
-<time datetime="2024-04-29T08:38:42.000Z">2024.04.29</time>
-<div><h2><a href="/posts/450e6b54.html">Pyomo 简单示例学习</a></h2>
-<p>pyomo是Python中的一个建模求解语言 Pyomo(Python Optimization Modeling Objects):优化建模对象，支持复杂优化应用的数学模型的建立和分析,是一种功能齐全的高级编程语言，包含一组丰富的支持库；建模的过程</p>
-<a class="topic" href="/categories/%E4%BA%A4%E9%80%9A%E5%B7%A5%E7%A8%8B/">交通工程</a>
-</div></article>
+<li><a href="/posts/3a18c0af.html">数据结构和算法设计 Vol1</a> <time datetime="2024-04-29T08:38:40.000Z">2024-04-29</time></li>
 
-<article class="entry">
-<time datetime="2024-04-29T08:38:41.000Z">2024.04.29</time>
-<div><h2><a href="/posts/a3119115.html">数据结构和算法设计 Vol2</a></h2>
-<p>这里主要借鉴Tsinghua的2020fall&amp;lt;数据结构与算法&amp;gt;这本书，包含对于一些基本数据结构的探索，先从定义梳理，在整理题目，之后是实际训练。结合之前在程序设计或嵌入式中对于数据在实际存储的例子来学习可能会更好。从中也能体悟到算法一些</p>
-<a class="topic" href="/categories/%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1/">程序设计</a>
-</div></article>
+<li><a href="/posts/4ccb03.html">How to promote sustainable travel behavior in the post COVID-19 period</a> <time datetime="2024-04-29T08:38:39.000Z">2024-04-29</time></li>
 
-<article class="entry">
-<time datetime="2024-04-29T08:38:40.000Z">2024.04.29</time>
-<div><h2><a href="/posts/3a18c0af.html">数据结构和算法设计 Vol1</a></h2>
-<p>这里主要借鉴Tsinghua的2020fall&amp;lt;数据结构与算法&amp;gt;这本书，包含对于一些基本数据结构的探索，先从定义梳理，在整理题目，之后是实际训练。结合之前在程序设计或嵌入式中对于数据在实际存储的例子来学习可能会更好。从中也能体悟到算法一些</p>
-<a class="topic" href="/categories/%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1/">程序设计</a>
-</div></article>
-
-<article class="entry">
-<time datetime="2024-04-29T08:38:39.000Z">2024.04.29</time>
-<div><h2><a href="/posts/4ccb03.html">How to promote sustainable travel behavior in the post COVID-19 period</a></h2>
-<p>在疫情和定制公交的背景下，探讨如何促进人们可持续出行，也就是尽可能的转向定制公交，做出的主要贡献是研究了 通勤者在疫情中转向定制公交服务的意愿 根据问卷调查的方法确定了不同群体的模型偏好 为在疫情中促进公交服务提供潜在的政策建议 论文链接 01 引言</p>
-<a class="topic" href="/categories/%E4%BA%A4%E9%80%9A%E5%B7%A5%E7%A8%8B/">交通工程</a>
-</div></article>
-
+</ul>
 
   <nav aria-label="navigation">
     <span class="pagination" id="pagination">
-      <a class="extend prev" rel="prev" href="/page/7/#board"><i class="iconfont icon-arrowleft"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/#board">6</a><a class="page-number" href="/page/7/#board">7</a><span class="page-number current">8</span><a class="page-number" href="/page/9/#board">9</a><a class="page-number" href="/page/10/#board">10</a><a class="page-number" href="/page/11/#board">11</a><a class="extend next" rel="next" href="/page/9/#board"><i class="iconfont icon-arrowright"></i></a>
+      <a class="extend prev" rel="prev" href="/page/7/#board">上一页</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/#board">6</a><a class="page-number" href="/page/7/#board">7</a><span class="page-number current">8</span><a class="page-number" href="/page/9/#board">9</a><a class="page-number" href="/page/10/#board">10</a><a class="page-number" href="/page/11/#board">11</a><a class="extend next" rel="next" href="/page/9/#board">下一页</a>
     </span>
   </nav>
 
+
+
+</section>
+
+    </div>
+    <footer><a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a> · <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> / <a target="_blank" rel="noopener" href="https://github.com/fluid-dev/hexo-theme-fluid">Fluid</a></footer>
+  </main>
+  <aside class="outline" aria-label="本页目录">
+    
+  </aside>
 </div>
-
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    
-
-    
-      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-      </a>
-    
-
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+<div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
      aria-hidden="true">
   <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
     <div class="modal-content">
@@ -375,52 +222,8 @@
   </div>
 </div>
 
-    
+<a id="scroll-top-button" aria-label="返回顶部" href="#" role="button">↑</a>
 
-    
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-  
-    <div class="footer-content">
-       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
-    </div>
-  
-  
-    <div class="statistics">
-  
-  
-
-  
-    
-      <span id="leancloud-site-pv-container" style="display: none">
-        总访问量 
-        <span id="leancloud-site-pv"></span>
-         次
-      </span>
-    
-    
-      <span id="leancloud-site-uv-container" style="display: none">
-        总访客数 
-        <span id="leancloud-site-uv"></span>
-         人
-      </span>
-    
-    
-
-  
-
-</div>
-
-  
-  
-</div>
-
-  </footer>
-
-  <!-- Scripts -->
-  
   <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
   <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
 
@@ -462,10 +265,5 @@
 <script  src="/js/boot.js" ></script>
 
 
-  
-
-  <noscript>
-    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
-  </noscript>
 </body>
 </html>
