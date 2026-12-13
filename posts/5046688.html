@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   
   
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/5046688.html","description":"打开一个技术博客，读者常有两种目标：刚读完一篇课程笔记，想看下一节；或者第一次来，想判断这里有没有自己需要的内容。这两个目标都很难靠一张全屏封面解决。 下面用本站的文章列表做一个设计练习，思路来自 Adam Wathan 和 Steve Schoger 的 Refactoring UI。尺寸是本例的选择，可以","headline":"《Refactoring UI》读书笔记：重排一个博客首页","mainEntityOfPage":"https://blog.tjdata.site/posts/5046688.html","datePublished":"2026-09-19T15:17:06.000Z","dateModified":"2026-12-13T09:02:24.704Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/5046688.html","description":"打开一个技术博客，读者常有两种目标：刚读完一篇课程笔记，想看下一节；或者第一次来，想判断这里有没有自己需要的内容。这两个目标都很难靠一张全屏封面解决。 下面用本站的文章列表做一个设计练习，思路来自 Adam Wathan 和 Steve Schoger 的 Refactoring UI。尺寸是本例的选择，可以","headline":"《Refactoring UI》读书笔记：重排一个博客首页","mainEntityOfPage":"https://blog.tjdata.site/posts/5046688.html","datePublished":"2026-09-19T15:17:06.000Z","dateModified":"2026-12-13T15:32:12.470Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
   
 
   <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2026-09-19T15:17:06.000Z">
-<meta property="article:modified_time" content="2026-12-13T09:02:24.704Z">
+<meta property="article:modified_time" content="2026-12-13T15:32:12.470Z">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="技术博客">
 <meta property="article:tag" content="Python">
@@ -148,21 +148,13 @@
     
       <a href="/" >首页 <span> / home</span></a>
     
-      <a href="/archives/" >归档 <span> / archive</span></a>
-    
-      <a href="/steps/" >跬步 <span> / steps</span></a>
-    
       <a href="/travel/" >游记 <span> / travel</span></a>
     
-      <a href="/newsletter/" >简报 <span> / newsletter</span></a>
+      <a href="/movies/" >影评 <span> / movies</span></a>
     
       <a href="/shopping/" >购物 <span> / shopping</span></a>
     
-      <a href="/guide/" >专题 <span> / guide</span></a>
-    
       <a href="/categories/" >分类 <span> / categories</span></a>
-    
-      <a href="/tags/" >标签 <span> / tags</span></a>
     
       <a href="/atom.xml" >订阅 <span> / rss</span></a>
     
@@ -221,7 +213,7 @@
 
 <p>这里两条规则各管一件事。minmax 允许列宽收缩，overflow-wrap 让列中的长词可以换行。只改一处，容器或文字仍可能越界。</p>
 <h2 id="最后才选颜色"><a href="#最后才选颜色" class="headerlink" title="最后才选颜色"></a>最后才选颜色</h2><p>先把页面调成灰度。若看不出哪一行是标题，先调字重和上下间距。恢复色彩后，把强调色留给可操作的链接和键盘焦点。按 Tab 从导航走到第一篇文章，检查焦点有没有被固定导航挡住。再把字号放大一倍，确认文章仍能读完。</p>
-<p>为了让系列阅读更快，首页还有一个独立的<a href="/guide/">专题导读</a>。它解决的是跨文章的阅读顺序，单纯放大文章标题解决不了这个问题。</p>
+<p>读者想沿着同一个话题继续读，可以从<a href="/categories/">分类页</a>找到相关文章。</p>
 
                 
               </div>
@@ -250,7 +242,6 @@
 </span>
 
     </div>
-  
   
 </div>
 

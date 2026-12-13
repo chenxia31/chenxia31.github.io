@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   
   
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/815c2675.html","description":"在CS229中主要关注的是一些传统机器学习的模型，包括广义线性模型（GLM）包含的Logistic Regression、Softmax Regression，生成模型的高斯判别式、Decision Tree、Support Vector Machine、浅层神经网络；侧重于对于理论的介绍。李沐课程中对于实际","headline":"动手学深度学习 Vol1 ｜ 线性回归实现","mainEntityOfPage":"https://blog.tjdata.site/posts/815c2675.html","datePublished":"2024-04-29T08:56:11.000Z","dateModified":"2026-12-13T08:59:51.300Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/815c2675.html","description":"在CS229中主要关注的是一些传统机器学习的模型，包括广义线性模型（GLM）包含的Logistic Regression、Softmax Regression，生成模型的高斯判别式、Decision Tree、Support Vector Machine、浅层神经网络；侧重于对于理论的介绍。李沐课程中对于实际","headline":"动手学深度学习 Vol1 ｜ 线性回归实现","mainEntityOfPage":"https://blog.tjdata.site/posts/815c2675.html","datePublished":"2024-04-29T08:56:11.000Z","dateModified":"2026-12-13T09:07:26.745Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
   
 
   <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T08:56:11.000Z">
-<meta property="article:modified_time" content="2026-12-13T08:59:51.300Z">
+<meta property="article:modified_time" content="2026-12-13T09:07:26.745Z">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="机器学习">
 <meta property="article:tag" content="深度学习">
@@ -144,21 +144,13 @@
     
       <a href="/" >首页 <span> / home</span></a>
     
-      <a href="/archives/" >归档 <span> / archive</span></a>
-    
-      <a href="/steps/" >跬步 <span> / steps</span></a>
-    
       <a href="/travel/" >游记 <span> / travel</span></a>
     
-      <a href="/newsletter/" >简报 <span> / newsletter</span></a>
+      <a href="/movies/" >影评 <span> / movies</span></a>
     
       <a href="/shopping/" >购物 <span> / shopping</span></a>
     
-      <a href="/guide/" >专题 <span> / guide</span></a>
-    
       <a href="/categories/" >分类 <span> / categories</span></a>
-    
-      <a href="/tags/" >标签 <span> / tags</span></a>
     
       <a href="/atom.xml" >订阅 <span> / rss</span></a>
     
@@ -188,7 +180,7 @@
                 <p>在CS229中主要关注的是一些传统机器学习的模型，包括广义线性模型（GLM）包含的Logistic Regression、Softmax Regression，生成模型的高斯判别式、Decision Tree、Support Vector Machine、浅层神经网络；侧重于对于理论的介绍。李沐课程中对于实际操作的代码实现过程给出了详细的介绍，是非常有意思的。其实整个学习过程的框架无论是简单的逻辑回归还是复杂的YOLO之类的代码框架其实都已经给好了，如何高效的利用框架所提供的抽象好的API来实现复杂的功能是值得思考的。</p>
 <h3 id="0x00-Environment-build（with-conda）"><a href="#0x00-Environment-build（with-conda）" class="headerlink" title="0x00 Environment build（with conda）"></a>0x00 Environment build（with conda）</h3><p><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1LT411F77M?spm_id_from=333.337.search-card.all.click&vd_source=a43f0eddfeb89c08a00be8485e811ab0">环境安装，性能测试与横向对比</a>中给出Pytorch安装的三种方式：1. 直接安装、2. conda环境、3. Docker安装。后面有时间可以借鉴一下思路来使用Docker管理环境而不是Conda。本次还是利用conda来管理环境</p>
 <blockquote>
-<p> ps：关于conda与docker管理环境之间的差异 – 个人看法 如果有更好的回答希望可以发送到 <a href="mailto:&#x63;&#x68;&#101;&#110;&#x78;&#x69;&#x61;&#51;&#49;&#x40;&#111;&#117;&#x74;&#108;&#x6f;&#x6f;&#x6b;&#x2e;&#x63;&#111;&#x6d;">&#x63;&#x68;&#101;&#110;&#x78;&#x69;&#x61;&#51;&#49;&#x40;&#111;&#117;&#x74;&#108;&#x6f;&#x6f;&#x6b;&#x2e;&#x63;&#111;&#x6d;</a> 交流！ 作为一个计算机小白，在最初接触Python的时候知道一个电脑中会存在不同版本的python，这个需要我们来进行不同环境的隔离，常见的有python的envs、或者conda管理工具。这样不同的python环境可以使用不同的package。 但是docker可以说是一个更高level的工具，实际上他是一个弱化的虚拟机，并不是从硬件层面来虚拟一整套冯诺依曼体系，而是利用部分硬件和软件调度的方式来降低虚拟机所需要的硬件资源而实现虚拟机的操作系统和主机操作系统之间隔离的目的。在这个过程中可以实现某种意义上的硬件方式的环境隔离。 两者可以说是风马牛，但是在管理python环境中却又有着异曲同工之妙，都能起到环境隔离的作用，但是实现的过程是不一样的： </p>
+<p> ps：关于conda与docker管理环境之间的差异 – 个人看法 如果有更好的回答希望可以发送到 <a href="mailto:&#99;&#104;&#101;&#110;&#120;&#x69;&#97;&#x33;&#49;&#64;&#x6f;&#117;&#116;&#108;&#x6f;&#x6f;&#107;&#46;&#x63;&#111;&#109;">&#99;&#104;&#101;&#110;&#120;&#x69;&#97;&#x33;&#49;&#64;&#x6f;&#117;&#116;&#108;&#x6f;&#x6f;&#107;&#46;&#x63;&#111;&#109;</a> 交流！ 作为一个计算机小白，在最初接触Python的时候知道一个电脑中会存在不同版本的python，这个需要我们来进行不同环境的隔离，常见的有python的envs、或者conda管理工具。这样不同的python环境可以使用不同的package。 但是docker可以说是一个更高level的工具，实际上他是一个弱化的虚拟机，并不是从硬件层面来虚拟一整套冯诺依曼体系，而是利用部分硬件和软件调度的方式来降低虚拟机所需要的硬件资源而实现虚拟机的操作系统和主机操作系统之间隔离的目的。在这个过程中可以实现某种意义上的硬件方式的环境隔离。 两者可以说是风马牛，但是在管理python环境中却又有着异曲同工之妙，都能起到环境隔离的作用，但是实现的过程是不一样的： </p>
 </blockquote>
 <ol>
 <li>conda是python的package的管理者，它为不同的python提供不同的package的路径。这也就是conda install的package值需要装一份就可以为所有环境使用（如果版本一致的话）</li>
@@ -272,18 +264,6 @@
   
 </span>
 
-    </div>
-  
-  
-    <div class="post-meta">
-      <i class="iconfont icon-tags"></i>
-      
-        <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="print-no-link">#机器学习</a>
-      
-        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" class="print-no-link">#深度学习</a>
-      
-        <a href="/tags/%E6%9D%8E%E6%B2%90/" class="print-no-link">#李沐</a>
-      
     </div>
   
 </div>
