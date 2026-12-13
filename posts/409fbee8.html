@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/409fbee8.html","description":"Sergev Levine的课讲强化学习我唯一听得懂不同强化学习究竟有哪些分类，同时是如何进行分类的。本次Lecture的目标是完善定义Definition与记号notation，并认清楚RL objective，并给出具体强化学习算法的总结。 0x01 Definition of a MDP1.1 Reca","headline":"CS285 深度强化学习 Vol4 ｜ 算法分类","mainEntityOfPage":"https://blog.tjdata.site/posts/409fbee8.html","datePublished":"2024-04-29T09:14:08.000Z","dateModified":"2026-12-13T08:59:51.275Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/409fbee8.html"/>
   
@@ -21,30 +25,23 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="Sergev Levine的课讲强化学习我唯一听得懂不同强化学习究竟有哪些分类，同时是如何进行分类的。本次Lecture的目标是完善定义Definition与记号notation，并认清楚RL objective，并给出具体强化学习算法的总结。 0x01 Definition of a MDP1.1 Recap RL with imitation learning我们在之前的Lecture02-S">
+    <meta name="description" content="Sergev Levine的课讲强化学习我唯一听得懂不同强化学习究竟有哪些分类，同时是如何进行分类的。本次Lecture的目标是完善定义Definition与记号notation，并认清楚RL objective，并给出具体强化学习算法的总结。 0x01 Definition of a MDP1.1 Reca">
 <meta property="og:type" content="article">
-<meta property="og:title" content="CS285 深度强化学习 Vol4 ｜ 算法分类">
+<meta property="og:title" content="CS285 深度强化学习 Vol4 ｜ 算法分类 - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/409fbee8.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="Sergev Levine的课讲强化学习我唯一听得懂不同强化学习究竟有哪些分类，同时是如何进行分类的。本次Lecture的目标是完善定义Definition与记号notation，并认清楚RL objective，并给出具体强化学习算法的总结。 0x01 Definition of a MDP1.1 Recap RL with imitation learning我们在之前的Lecture02-S">
+<meta property="og:description" content="Sergev Levine的课讲强化学习我唯一听得懂不同强化学习究竟有哪些分类，同时是如何进行分类的。本次Lecture的目标是完善定义Definition与记号notation，并认清楚RL objective，并给出具体强化学习算法的总结。 0x01 Definition of a MDP1.1 Reca">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-8ecbf8f0ad9d5bebcfb620c8f024becf_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-2229125fd791c85648d0f7b1e4d3a7cb_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-4f96e6878bf9e806d354c51ab2504101_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-eba8d554c179cb775de44d59f2b3499d_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-e0a0dbba567b571d018db0210a7df159_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-0a3e980c1f1e1bef9f0cd2a40c852778_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-8575301577bd433235ee89136e81a70f_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-5424b86051eb599c62b0edf6482720b2_1440w.jpg">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T09:14:08.000Z">
-<meta property="article:modified_time" content="2024-04-29T11:45:10.000Z">
+<meta property="article:modified_time" content="2026-12-13T08:59:51.275Z">
 <meta property="article:author" content="chenlongxu">
-<meta property="article:tag" content="深度学习">
-<meta property="article:tag" content="强化学习">
 <meta property="article:tag" content="CS285">
+<meta property="article:tag" content="强化学习">
+<meta property="article:tag" content="深度学习">
 <meta property="article:tag" content="导论">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-8ecbf8f0ad9d5bebcfb620c8f024becf_1440w.jpg">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -85,11 +82,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -137,13 +138,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -164,6 +162,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -236,21 +246,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="CS285 深度强化学习 Vol4 ｜ 算法分类"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>CS285 深度强化学习 Vol4 ｜ 算法分类</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -297,15 +298,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -325,7 +319,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">CS285 深度强化学习 Vol4 ｜ 算法分类</h1>
+
             
             
               <div class="markdown-body">
@@ -333,16 +327,13 @@
                 <p>Sergev Levine的课讲强化学习我唯一听得懂不同强化学习究竟有哪些分类，同时是如何进行分类的。本次Lecture的目标是完善定义Definition与记号notation，并认清楚RL objective，并给出具体强化学习算法的总结。</p>
 <h3 id="0x01-Definition-of-a-MDP"><a href="#0x01-Definition-of-a-MDP" class="headerlink" title="0x01 Definition of a MDP"></a>0x01 Definition of a MDP</h3><h3 id="1-1-Recap-RL-with-imitation-learning"><a href="#1-1-Recap-RL-with-imitation-learning" class="headerlink" title="1.1 Recap RL with imitation learning"></a>1.1 Recap RL with imitation learning</h3><p>我们在之前的<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/576779527/https://blog.tjdata.site/posts/7d84bcc6.html">Lecture02-<em>Supervised_Learning_of_Behavior</em></a>中认识了Notation，以及imitation learning的局限性，其中最重要的是需要一个专家智能体或者人工来提供数据。但是显然这是不可行的。所以首先我们需要认识到我们的任务应该是什么？或许我们不知道任务具体样子，但我们知道它和我们状态转变序列中的每一步的reward有关。</p>
 <p>举个例子，在我们observation&#x3D;看到红灯的情况下，action&#x3D;停车往往代表更高的reward，如果action&#x3D;开车闯过交叉口往往代表负的reward。</p>
-<h3 id="0x02-Definition-of-Reinforcement-learning-problem"><a href="#0x02-Definition-of-Reinforcement-learning-problem" class="headerlink" title="0x02 Definition of Reinforcement learning problem"></a>0x02 Definition of Reinforcement learning problem</h3><p>在之前的<a href="https://blog.tjdata.site/posts/3e3a5c92.html">强化学习-基本概念</a>中已经给出MP、MDP、MRP的定义，这里给出CS285官方对于MDP和POMDP（Partial observation MDP，暂时不讨论）的记号</p>
+<h3 id="0x02-Definition-of-Reinforcement-learning-problem"><a href="#0x02-Definition-of-Reinforcement-learning-problem" class="headerlink" title="0x02 Definition of Reinforcement learning problem"></a>0x02 Definition of Reinforcement learning problem</h3><p>在之前的<a href="https://blog.tjdata.site/posts/b0c6d2c.html">强化学习-基本概念</a>中已经给出MP、MDP、MRP的定义，这里给出CS285官方对于MDP和POMDP（Partial observation MDP，暂时不讨论）的记号</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-8ecbf8f0ad9d5bebcfb620c8f024becf_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024165643496</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-2229125fd791c85648d0f7b1e4d3a7cb_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024165705565</p>
 <p>在强化学习过程中 state-observation- action- state转变中，我们可以将 （）（𝑠1,𝑎1,…,𝑠𝑇,𝑎𝑇） 标记为一个trajectory，不同轨迹的概率可以由下图表示；由于状态s1是随机变量，策略也会输出不同的值，因此这里通常是具有指数的trajectory，因此通常只能用采样的方法来近似的描述总体。</p>
 <p>𝑝𝜃(𝜏&#x3D;𝜏)&#x3D;𝑝(𝑠1)∏𝑖&#x3D;0𝑇𝜋𝜃(𝑎𝑡|𝑠𝑡)𝑝(𝑠𝑡+1|𝑠𝑡,𝑎𝑡) 如果我们知道所有可能的轨迹的概率，那么我们就能求解出我们策略对应的期望;很</p>
 <p>很不幸的是，在  的概率分布中，我们不知道$s_1$的分布，也不知道状态转移  ;但是我们想确定的是  ；所以我们需要一些知识来做演化，比如我们知道$(s_t,a_t)$是具有MP性质的，也就是</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-4f96e6878bf9e806d354c51ab2504101_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024165732870</p>
 <p>那么我们的奖励期望就可以等价</p>
 <p>其中的  表示为状态动作的边缘概率分布。</p>
 <p>我们需要做的就是找到它其中的最大值，同样的对于场景中我们会简单的区分为有限场景与无限场景</p>
@@ -350,7 +341,6 @@
 <li>infinite horizon case，我们需要最终达到稳定分布（stationary distribution），也就是状态状态不发生改变，  ,这时候定义平均回报公式（无折扣）的目标函数为 1.</li>
 </ol>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-eba8d554c179cb775de44d59f2b3499d_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024165749396</p>
 <ol>
 <li>finite horizon case ,我们依旧需要 state- action marginal来求解</li>
 </ol>
@@ -365,7 +355,6 @@
 <li>improve the policy，无论第二步我们采用的是什么方法，我们的最终目的是需要提升我们的policy</li>
 </ol>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-e0a0dbba567b571d018db0210a7df159_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024165819656</p>
 <h3 id="0x04-Brief-overview-of-RL-algorithm-types"><a href="#0x04-Brief-overview-of-RL-algorithm-types" class="headerlink" title="0x04 Brief overview of RL algorithm types"></a>0x04 Brief overview of RL algorithm types</h3><p>在step2中，我们天然的可以将RL算法分为两类，一类是是直接拟合policy的，一类是根据reward来间接反映policy的好坏。但是reward并不是容易计算的，所以我们会有reward、Q- function或者value - function</p>
 <h3 id="4-1-关于评价Policy的好坏"><a href="#4-1-关于评价Policy的好坏" class="headerlink" title="4.1 关于评价Policy的好坏"></a>4.1 关于评价Policy的好坏</h3><p>最直接的我们在0x02中已经定义好了，我们来展开计算它：</p>
 <p>如果继续写下去，我们会发现其中的“待定“是可以递归的写下去的，直到轨迹的最后，假设我们定义一种函数，名称为Q- function</p>
@@ -393,12 +382,9 @@
 </ol>
 <h3 id="4-3-why-so-many-algorithms？"><a href="#4-3-why-so-many-algorithms？" class="headerlink" title="4.3 why so many algorithms？"></a>4.3 why so many algorithms？</h3><p>模型本身有efficiency- stability；不同的assumption；以及不同问题的使用场景；正如ML中的variance-bias tradeoff，RL中通常是efficiency- stability trade-off</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-0a3e980c1f1e1bef9f0cd2a40c852778_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024165833359</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-8575301577bd433235ee89136e81a70f_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024165841658</p>
 <p>同时不同模型也会有不同的assumption，比如是否全观测，是否连续等</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-5424b86051eb599c62b0edf6482720b2_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024165849690</p>
 <h3 id="4-4-example-of-algorithm"><a href="#4-4-example-of-algorithm" class="headerlink" title="4.4 example of algorithm"></a>4.4 example of algorithm</h3><p>具体的分类；后面在具体实现他们吧！</p>
 <ol>
 <li>model- based</li>
@@ -450,11 +436,11 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" class="print-no-link">#深度学习</a>
+        <a href="/tags/CS285/" class="print-no-link">#CS285</a>
       
         <a href="/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" class="print-no-link">#强化学习</a>
       
-        <a href="/tags/CS285/" class="print-no-link">#CS285</a>
+        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" class="print-no-link">#深度学习</a>
       
         <a href="/tags/%E5%AF%BC%E8%AE%BA/" class="print-no-link">#导论</a>
       
@@ -513,9 +499,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/posts/89c781fe.html" title="CS285 深度强化学习 Vol5 ｜ Policy gradient">
+                      <a href="/posts/17be7a15.html" title="CS285 深度强化学习 Vol6 ｜ Actor Critic">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">CS285 深度强化学习 Vol5 ｜ Policy gradient</span>
+                        <span class="hidden-mobile">CS285 深度强化学习 Vol6 ｜ Actor Critic</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -523,8 +509,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/posts/4e932249.html" title="CS285 深度强化学习Vol3 ｜ 整体框架">
-                        <span class="hidden-mobile">CS285 深度强化学习Vol3 ｜ 整体框架</span>
+                      <a href="/posts/4e932249.html" title="CS285 强化学习框架：从一次走格子看懂策略、价值与环境">
+                        <span class="hidden-mobile">CS285 强化学习框架：从一次走格子看懂策略、价值与环境</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
@@ -679,7 +665,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -733,21 +719,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

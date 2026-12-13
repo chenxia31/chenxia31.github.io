@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/56ad14d7.html","description":"数据结构、算法思想，具体问题的设计能力，以及一些黑话也是有必要的，比如双指针、滑动窗口、单调栈、优先队列等 0x01 堆栈的基本知识堆栈（Stack）简称为栈。一种线性表数据结构，是一种只允许在表的一端进行插入和删除操作的线性表。 我们把栈中允许插入和删除的一端称为 「栈顶（top）」；另一端则称为 「栈底（","headline":"数据结构和算法基础 Vol6","mainEntityOfPage":"https://blog.tjdata.site/posts/56ad14d7.html","datePublished":"2024-04-29T08:56:02.000Z","dateModified":"2026-12-13T08:59:51.281Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/56ad14d7.html"/>
   
@@ -21,23 +25,22 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="数据结构、算法思想，具体问题的设计能力，以及一些黑话也是有必要的，比如双指针、滑动窗口、单调栈、优先队列等 0x01 堆栈的基本知识堆栈（Stack）简称为栈。一种线性表数据结构，是一种只允许在表的一端进行插入和删除操作的线性表。 我们把栈中允许插入和删除的一端称为 「栈顶（top）」；另一端则称为 「栈底（bottom）」 。当表中没有任何数据元素时，称之为 「空栈」。 主要操作分为插入和删除操">
+    <meta name="description" content="数据结构、算法思想，具体问题的设计能力，以及一些黑话也是有必要的，比如双指针、滑动窗口、单调栈、优先队列等 0x01 堆栈的基本知识堆栈（Stack）简称为栈。一种线性表数据结构，是一种只允许在表的一端进行插入和删除操作的线性表。 我们把栈中允许插入和删除的一端称为 「栈顶（top）」；另一端则称为 「栈底（">
 <meta property="og:type" content="article">
-<meta property="og:title" content="数据结构和算法基础 Vol6">
+<meta property="og:title" content="数据结构和算法基础 Vol6 - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/56ad14d7.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="数据结构、算法思想，具体问题的设计能力，以及一些黑话也是有必要的，比如双指针、滑动窗口、单调栈、优先队列等 0x01 堆栈的基本知识堆栈（Stack）简称为栈。一种线性表数据结构，是一种只允许在表的一端进行插入和删除操作的线性表。 我们把栈中允许插入和删除的一端称为 「栈顶（top）」；另一端则称为 「栈底（bottom）」 。当表中没有任何数据元素时，称之为 「空栈」。 主要操作分为插入和删除操">
+<meta property="og:description" content="数据结构、算法思想，具体问题的设计能力，以及一些黑话也是有必要的，比如双指针、滑动窗口、单调栈、优先队列等 0x01 堆栈的基本知识堆栈（Stack）简称为栈。一种线性表数据结构，是一种只允许在表的一端进行插入和删除操作的线性表。 我们把栈中允许插入和删除的一端称为 「栈顶（top）」；另一端则称为 「栈底（">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-15a438bf4f94a4ccb7586d82ce694b13_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-20252b09ed3a25c8f958da2fa8ef0321_1440w.jpg">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T08:56:02.000Z">
-<meta property="article:modified_time" content="2024-04-29T11:45:10.000Z">
+<meta property="article:modified_time" content="2026-12-13T08:59:51.281Z">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="数据结构">
 <meta property="article:tag" content="算法基础">
 <meta property="article:tag" content="堆栈">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-15a438bf4f94a4ccb7586d82ce694b13_1440w.jpg">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -78,11 +81,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -130,13 +137,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -157,6 +161,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -229,21 +245,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="数据结构和算法基础 Vol6"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>数据结构和算法基础 Vol6</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -290,15 +297,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -318,7 +318,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">数据结构和算法基础 Vol6</h1>
+
             
             
               <div class="markdown-body">
@@ -328,7 +328,6 @@
 <p>我们把栈中允许插入和删除的一端称为 <strong>「栈顶（top）」；</strong>另一端则称为 <strong>「栈底（bottom）」</strong> 。当表中没有任何数据元素时，称之为 <strong>「空栈」。</strong></p>
 <p>主要操作分为插入和删除操作，分别是入栈操作和出栈操作。</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-15a438bf4f94a4ccb7586d82ce694b13_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20220708221924230</p>
 <p>让我们来设计一个堆栈，对一个非直观的数据结构掌握的最好方法是用基本的数据结构来实现它，参照：<a target="_blank" rel="noopener" href="https://leetcode.cn/problems/min-stack/"><strong>T155 最小栈设计</strong></a></p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">MinStack</span>:<br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):<br>        <span class="hljs-variable language_">self</span>.stack=[]<br>        <span class="hljs-variable language_">self</span>.topPointer=-<span class="hljs-number">1</span><br>        <span class="hljs-variable language_">self</span>.<span class="hljs-built_in">min</span>=[]<br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">push</span>(<span class="hljs-params">self, val: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-literal">None</span>:<br>        <span class="hljs-variable language_">self</span>.stack.append(val)<br>        <span class="hljs-variable language_">self</span>.topPointer+=<span class="hljs-number">1</span><br>        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.topPointer==<span class="hljs-number">0</span>:<br>            <span class="hljs-variable language_">self</span>.<span class="hljs-built_in">min</span>.append(val)<br>        <span class="hljs-keyword">else</span>:<br>            <span class="hljs-keyword">if</span> val&lt;<span class="hljs-variable language_">self</span>.<span class="hljs-built_in">min</span>[-<span class="hljs-number">1</span>]:<br>                <span class="hljs-variable language_">self</span>.<span class="hljs-built_in">min</span>.append(val)<br>            <span class="hljs-keyword">else</span>:<br>                <span class="hljs-variable language_">self</span>.<span class="hljs-built_in">min</span>.append(<span class="hljs-variable language_">self</span>.<span class="hljs-built_in">min</span>[-<span class="hljs-number">1</span>])<br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">pop</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:<br>        <span class="hljs-variable language_">self</span>.<span class="hljs-built_in">min</span>.pop()<br>        <span class="hljs-variable language_">self</span>.stack.pop()<br>        <span class="hljs-variable language_">self</span>.topPointer-=<span class="hljs-number">1</span><br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">top</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-built_in">int</span>:<br><br>        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.stack[-<span class="hljs-number">1</span>]<br></code></pre></td></tr></table></figure>
 
@@ -396,7 +395,6 @@
 <figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs arduino"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:<br>    <span class="hljs-function">def <span class="hljs-title">dailyTemperatures</span><span class="hljs-params">(temperatures)</span>:</span><br><span class="hljs-function">        # 因为等价于找第i元素后，高于这个元素的index之差</span><br><span class="hljs-function">        # 可以考虑使用一个stack来记录递减元素的下标</span><br><span class="hljs-function">        size=</span><span class="hljs-built_in">len</span>(temperatures)<br>        ans=[<span class="hljs-number">0</span> <span class="hljs-keyword">for</span> _ in <span class="hljs-built_in">range</span>(size)]<br>        stack=[]<br>        <span class="hljs-keyword">for</span> i in <span class="hljs-built_in">range</span>(size):<br>            <span class="hljs-keyword">while</span>( stack <span class="hljs-keyword">and</span> temperatures[i]&gt;temperatures[stack[<span class="hljs-number">-1</span>]]):<br>                index=stack.<span class="hljs-built_in">pop</span>()<br>                ans[index]=i-index<br>            stack.<span class="hljs-built_in">append</span>(i)<br>        <span class="hljs-keyword">return</span> ans<br></code></pre></td></tr></table></figure>
 
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-20252b09ed3a25c8f958da2fa8ef0321_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20220708222328976</p>
 <h3 id="6-4-股票时间跨度"><a href="#6-4-股票时间跨度" class="headerlink" title="6.4 股票时间跨度"></a>6.4 股票时间跨度</h3><p><a target="_blank" rel="noopener" href="https://leetcode.cn/problems/online-stock-span/">T901 股票价格跨度</a></p>
 <p>单调栈可以存储值，也可以存储对应的下标</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">StockSpanner</span>:<br>    <span class="hljs-comment"># 小于或等于今天价格的最大连续日数</span><br>    <span class="hljs-comment"># 等价于求解左侧最近的一次大于价格的日数</span><br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):<br><br>        <span class="hljs-variable language_">self</span>.stack=[]<br>        <span class="hljs-variable language_">self</span>.day=[]<br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">next</span>(<span class="hljs-params">self, price: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:<br>        dayT=<span class="hljs-number">1</span><br>        <span class="hljs-keyword">while</span>(<span class="hljs-variable language_">self</span>.stack <span class="hljs-keyword">and</span> price&gt;=<span class="hljs-variable language_">self</span>.stack[-<span class="hljs-number">1</span>]):<br>            dayT+=<span class="hljs-variable language_">self</span>.day.pop()<br>            <span class="hljs-variable language_">self</span>.stack.pop()<br>        <span class="hljs-variable language_">self</span>.day.append(dayT)<br>        <span class="hljs-variable language_">self</span>.stack.append(price)<br>        <span class="hljs-keyword">return</span> dayT<br></code></pre></td></tr></table></figure>
@@ -668,7 +666,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -722,21 +720,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

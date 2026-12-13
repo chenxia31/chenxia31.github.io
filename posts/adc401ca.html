@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/adc401ca.html","description":"将RL嵌入到现有的框架当中来保证效率和完全性，非常Fancy！ https://arxiv.org/abs/2006.01610AbstractCombinatorial Optimization 应用广泛：从航空领域、交通规划甚至到经济学中，它的目标是在有限的解空间中找到最优解（find an optima","headline":"Combining_Reinforcement_Learning_and Constraint_Programming_for_Combinatorial Optimization","mainEntityOfPage":"https://blog.tjdata.site/posts/adc401ca.html","datePublished":"2024-04-29T10:27:16.000Z","dateModified":"2026-12-13T09:07:00.595Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/adc401ca.html"/>
   
@@ -21,29 +25,23 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="将RL嵌入到现有的框架当中来保证效率和完全性，非常Fancy！ https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2006.01610AbstractCombinatorial Optimization 应用广泛：从航空领域、交通规划甚至到经济学中，它的目标是在有限的解空间中找到最优解（find an optimal solution among a finite set of possibilitie">
+    <meta name="description" content="将RL嵌入到现有的框架当中来保证效率和完全性，非常Fancy！ https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2006.01610AbstractCombinatorial Optimization 应用广泛：从航空领域、交通规划甚至到经济学中，它的目标是在有限的解空间中找到最优解（find an optima">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Combining_Reinforcement_Learning_and Constraint_Programming_for_Combinatorial Optimization">
+<meta property="og:title" content="Combining_Reinforcement_Learning_and Constraint_Programming_for_Combinatorial Optimization - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/adc401ca.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="将RL嵌入到现有的框架当中来保证效率和完全性，非常Fancy！ https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2006.01610AbstractCombinatorial Optimization 应用广泛：从航空领域、交通规划甚至到经济学中，它的目标是在有限的解空间中找到最优解（find an optimal solution among a finite set of possibilitie">
+<meta property="og:description" content="将RL嵌入到现有的框架当中来保证效率和完全性，非常Fancy！ https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2006.01610AbstractCombinatorial Optimization 应用广泛：从航空领域、交通规划甚至到经济学中，它的目标是在有限的解空间中找到最优解（find an optima">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-1aaaf2e10c6c37bc9a27ae001791deaa_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-2d7fecd2ea4b073214a51a6800838ea9_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-5f28dc3679f4c16209105fdde7480d7c_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-221614208a328d30af141b6278eabc32_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-14a9a0f21f12c2ebcd1cee514206bb06_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-95a8a3b90498c1e40aa99b21c2687753_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-9f0c18210ff7beb90ab28b15a9c882b5_1440w.png">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T10:27:16.000Z">
-<meta property="article:modified_time" content="2024-04-29T11:45:10.000Z">
+<meta property="article:modified_time" content="2026-12-13T09:07:00.595Z">
 <meta property="article:author" content="chenlongxu">
-<meta property="article:tag" content="深度学习">
 <meta property="article:tag" content="强化学习">
+<meta property="article:tag" content="深度学习">
+<meta property="article:tag" content="Paper 阅读">
 <meta property="article:tag" content="运筹优化">
-<meta property="article:tag" content="paper 阅读">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-1aaaf2e10c6c37bc9a27ae001791deaa_1440w.png">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -84,11 +82,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -136,13 +138,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -163,6 +162,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -235,21 +246,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="Combining_Reinforcement_Learning_and Constraint_Programming_for_Combinatorial Optimization"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>Combining_Reinforcement_Learning_and Constraint_Programming_for_Combinatorial Optimization</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -296,15 +298,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -324,7 +319,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">Combining_Reinforcement_Learning_and Constraint_Programming_for_Combinatorial Optimization</h1>
+
             
             
               <div class="markdown-body">
@@ -381,7 +376,6 @@
 </ol>
 <p>绿色表示我们的原创共享，蓝色表示已经有的框架</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-1aaaf2e10c6c37bc9a27ae001791deaa_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221218154958762</p>
 <h3 id="2-1-动态规划模型"><a href="#2-1-动态规划模型" class="headerlink" title="2.1 动态规划模型"></a>2.1 动态规划模型</h3><p>动态规划模型是一种将数学建模与计算机编程联系起来求解复杂优化问题的手段，简单来说是将一个大的问题转换成很多小的子问题然后将他们利用recursive formulation的方式联系起来最终求解，其中包括的一些关键的影响因素</p>
 <table>
 <thead>
@@ -495,9 +489,7 @@
 </tr>
 </tbody></table>
 <h3 id="2-6-搜索策略"><a href="#2-6-搜索策略" class="headerlink" title="2.6 搜索策略"></a>2.6 搜索策略</h3><p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-2d7fecd2ea4b073214a51a6800838ea9_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221218155022842</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-5f28dc3679f4c16209105fdde7480d7c_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221218155036915</p>
 <p>与DP方式相同，我们用此来构建RL的环境（并固定CO问题）来得到动作的输出，框架的统一性是问题的核心，这一部分展示我们如何将学习的模型嵌入到CP搜索中，我们考虑几种常见的搜索方式</p>
 <ol>
 <li>Depth-first branch-and-bound search</li>
@@ -508,14 +500,11 @@
 <p>在学习之后，DQN的作用是输入当前的状态，以及可行的动作，输入不同动作的最大值，这里可以贪心搜索的方式进行下去，尽管可能不是最优的，需要保证和DP问题中存在的一致性，通常这里会有一些近似变量来作为对DP问题的关键影响，但是这里不是重点</p>
 <p>整个过程如下表所示⬇️</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-221614208a328d30af141b6278eabc32_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221218155108646</p>
 <h2 id="3-Experimental-result"><a href="#3-Experimental-result" class="headerlink" title="3 Experimental result"></a>3 Experimental result</h2><p>TSPTW是从传统的TSP问题中得到的，只是给所有的salesman增加一个时间窗的概念，最终规定需要在规定时间内沿着所有的节点走一圈。</p>
 <p><a target="_blank" rel="noopener" href="https://developers.google.com/optimization/routing/vrptw">Vehicle Routing Problem with Time Windows | OR-Tools | Google Developers</a></p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-14a9a0f21f12c2ebcd1cee514206bb06_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221218155120405</p>
 <p>最终证明了结果</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-95a8a3b90498c1e40aa99b21c2687753_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221218155134078</p>
 <h2 id="4-Discussion-and-Limitation"><a href="#4-Discussion-and-Limitation" class="headerlink" title="4 Discussion and Limitation"></a>4 Discussion and Limitation</h2><p>首先本文并不是第一个尝试使用ML来引导优化求解器的分支，但是他们的方法专注于监督学习并且仅限于线性问题，这里本文的共享</p>
 <ol>
 <li>关注与将COP问题建模成为DP</li>
@@ -525,7 +514,6 @@
 <p>同时我们也不需要一些历史数据或者仿真生成器，同时是一种端到端的求解器，并且可以证明求解结果的最优性</p>
 <h2 id="5-Conclusion"><a href="#5-Conclusion" class="headerlink" title="5 Conclusion"></a>5 Conclusion</h2><p>这些结果表明，该框架可能是解决具有挑战性的组合优化问题的一种有前途的新途径。</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-9f0c18210ff7beb90ab28b15a9c882b5_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221218155147889</p>
 <p><a target="_blank" rel="noopener" href="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/202212181553133.pdf">总结的ppt</a></p>
 
                 
@@ -560,13 +548,13 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" class="print-no-link">#深度学习</a>
-      
         <a href="/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" class="print-no-link">#强化学习</a>
       
-        <a href="/tags/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/" class="print-no-link">#运筹优化</a>
+        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" class="print-no-link">#深度学习</a>
       
-        <a href="/tags/paper-%E9%98%85%E8%AF%BB/" class="print-no-link">#paper 阅读</a>
+        <a href="/tags/Paper-%E9%98%85%E8%AF%BB/" class="print-no-link">#Paper 阅读</a>
+      
+        <a href="/tags/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/" class="print-no-link">#运筹优化</a>
       
     </div>
   
@@ -789,7 +777,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -843,21 +831,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

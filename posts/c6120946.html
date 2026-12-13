@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/c6120946.html","description":"对于图的基础认识和问题描述，进而给出基本的图遍历求解问题的思路 0x01 对于图的基本认识对于数据结构的存储无非就是“增删改查”，所以对于图（Graph）的认识也可以从这个角度出发。 不过与基本的数组和链表不同的是，数组作为顺序存储、链表作为链接存储更多的是代表计算机存储的一种方式，是更为适合计算理解而对人类","headline":"数据结构和算法基础 Vol9","mainEntityOfPage":"https://blog.tjdata.site/posts/c6120946.html","datePublished":"2024-04-29T11:17:24.000Z","dateModified":"2024-04-29T11:45:10.000Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/c6120946.html"/>
   
@@ -21,16 +25,14 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="对于图的基础认识和问题描述，进而给出基本的图遍历求解问题的思路 0x01 对于图的基本认识对于数据结构的存储无非就是“增删改查”，所以对于图（Graph）的认识也可以从这个角度出发。 不过与基本的数组和链表不同的是，数组作为顺序存储、链表作为链接存储更多的是代表计算机存储的一种方式，是更为适合计算理解而对人类不友好的；图作为一个存在日常生活中的数据结构，可以很容易的被人理解，但是往往在计算机存储中">
+    <meta name="description" content="对于图的基础认识和问题描述，进而给出基本的图遍历求解问题的思路 0x01 对于图的基本认识对于数据结构的存储无非就是“增删改查”，所以对于图（Graph）的认识也可以从这个角度出发。 不过与基本的数组和链表不同的是，数组作为顺序存储、链表作为链接存储更多的是代表计算机存储的一种方式，是更为适合计算理解而对人类">
 <meta property="og:type" content="article">
-<meta property="og:title" content="数据结构和算法基础 Vol9">
+<meta property="og:title" content="数据结构和算法基础 Vol9 - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/c6120946.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="对于图的基础认识和问题描述，进而给出基本的图遍历求解问题的思路 0x01 对于图的基本认识对于数据结构的存储无非就是“增删改查”，所以对于图（Graph）的认识也可以从这个角度出发。 不过与基本的数组和链表不同的是，数组作为顺序存储、链表作为链接存储更多的是代表计算机存储的一种方式，是更为适合计算理解而对人类不友好的；图作为一个存在日常生活中的数据结构，可以很容易的被人理解，但是往往在计算机存储中">
+<meta property="og:description" content="对于图的基础认识和问题描述，进而给出基本的图遍历求解问题的思路 0x01 对于图的基本认识对于数据结构的存储无非就是“增删改查”，所以对于图（Graph）的认识也可以从这个角度出发。 不过与基本的数组和链表不同的是，数组作为顺序存储、链表作为链接存储更多的是代表计算机存储的一种方式，是更为适合计算理解而对人类">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-4998558e4046be922ca21daa3e43267e_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-8eb886aa199b57a255d9c9b7d06a2ae5_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-ed9533446ac16f0375305aa98c8df59d_1440w.png">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T11:17:24.000Z">
 <meta property="article:modified_time" content="2024-04-29T11:45:10.000Z">
 <meta property="article:author" content="chenlongxu">
@@ -38,7 +40,7 @@
 <meta property="article:tag" content="图">
 <meta property="article:tag" content="遍历">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-4998558e4046be922ca21daa3e43267e_1440w.png">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -79,11 +81,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -131,13 +137,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -158,6 +161,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -230,21 +245,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="数据结构和算法基础 Vol9"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>数据结构和算法基础 Vol9</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -291,15 +297,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -319,7 +318,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">数据结构和算法基础 Vol9</h1>
+
             
             
               <div class="markdown-body">
@@ -683,7 +682,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -737,21 +736,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/22420aa8.html","description":"摘要应用层协议 计算机网络学习笔记 – 应用层协议 万维网 HTTP Proxy 电子游戏 SMTP POP3IMAP 局域网IP地址分配 DHCP 域名解析 DNS 网络下载 P2P 流媒体 CDN 运输层协议 计算机网络学习笔记 – 运输层协议 UDP TCP 网络层协议 计算机网络学习笔记 – 网络层协","headline":"计算机网络 Vol5 ｜ 完整的 web 请求过程","mainEntityOfPage":"https://blog.tjdata.site/posts/22420aa8.html","datePublished":"2024-04-29T08:56:10.000Z","dateModified":"2026-12-13T08:59:51.289Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/22420aa8.html"/>
   
@@ -21,19 +25,21 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="摘要应用层协议 [计算机网络学习笔记 – 应用层协议](https:&#x2F;&#x2F;blog.tjdata.site&#x2F;2022&#x2F;06&#x2F;18&#x2F;计算机网络-02-Chapter02 应用层协议&#x2F;) 万维网 HTTP Proxy 电子游戏 SMTP POP3IMAP 局域网IP地址分配 DHCP 域名解析 DNS 网络下载 P2P 流媒体 CDN 运输层协议 [计算机网络学习笔记 – 运输层协议](htt">
+    <meta name="description" content="摘要应用层协议 计算机网络学习笔记 – 应用层协议 万维网 HTTP Proxy 电子游戏 SMTP POP3IMAP 局域网IP地址分配 DHCP 域名解析 DNS 网络下载 P2P 流媒体 CDN 运输层协议 计算机网络学习笔记 – 运输层协议 UDP TCP 网络层协议 计算机网络学习笔记 – 网络层协">
 <meta property="og:type" content="article">
-<meta property="og:title" content="计算机网络 Vol5 ｜ 完整的 web 请求过程">
+<meta property="og:title" content="计算机网络 Vol5 ｜ 完整的 web 请求过程 - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/22420aa8.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="摘要应用层协议 [计算机网络学习笔记 – 应用层协议](https:&#x2F;&#x2F;blog.tjdata.site&#x2F;2022&#x2F;06&#x2F;18&#x2F;计算机网络-02-Chapter02 应用层协议&#x2F;) 万维网 HTTP Proxy 电子游戏 SMTP POP3IMAP 局域网IP地址分配 DHCP 域名解析 DNS 网络下载 P2P 流媒体 CDN 运输层协议 [计算机网络学习笔记 – 运输层协议](htt">
+<meta property="og:description" content="摘要应用层协议 计算机网络学习笔记 – 应用层协议 万维网 HTTP Proxy 电子游戏 SMTP POP3IMAP 局域网IP地址分配 DHCP 域名解析 DNS 网络下载 P2P 流媒体 CDN 运输层协议 计算机网络学习笔记 – 运输层协议 UDP TCP 网络层协议 计算机网络学习笔记 – 网络层协">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T08:56:10.000Z">
-<meta property="article:modified_time" content="2024-04-29T11:45:10.000Z">
+<meta property="article:modified_time" content="2026-12-13T08:59:51.289Z">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="计算机网络">
 <meta property="article:tag" content="web 请求">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -74,11 +80,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -126,13 +136,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -153,6 +160,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -225,21 +244,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="计算机网络 Vol5 ｜ 完整的 web 请求过程"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>计算机网络 Vol5 ｜ 完整的 web 请求过程</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -257,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          909 字
+          849 字
         
       </span>
     
@@ -286,15 +296,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -314,12 +317,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">计算机网络 Vol5 ｜ 完整的 web 请求过程</h1>
+
             
             
               <div class="markdown-body">
                 
-                <h1 id="摘要"><a href="#摘要" class="headerlink" title="摘要"></a>摘要</h1><p>应用层协议 [计算机网络学习笔记 – 应用层协议](<a href="https://blog.tjdata.site/2022/06/18/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C-02-Chapter02">https://blog.tjdata.site/2022/06/18/计算机网络-02-Chapter02</a> 应用层协议&#x2F;) 万维网 HTTP Proxy 电子游戏 SMTP POP3IMAP 局域网IP地址分配 DHCP 域名解析 DNS 网络下载 P2P 流媒体 CDN 运输层协议 [计算机网络学习笔记 – 运输层协议](<a href="https://blog.tjdata.site/2022/06/24/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C-03-Chapter03">https://blog.tjdata.site/2022/06/24/计算机网络-03-Chapter03</a> 运输层协议&#x2F;) UDP TCP 网络层协议 [计算机网络学习笔记 – 网络层协议](<a href="https://blog.tjdata.site/2022/06/28/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C-04-Chapter04">https://blog.tjdata.site/2022/06/28/计算机网络-04-Chapter04</a> 网络层协议&#x2F;) IP协议 - 数据层面 IP协议 - 控制层面 链路层协议 比较偏低层，不重视 以太网 物理层协议 完全底层，不重视 IEEE802.11</p>
+                <h2 id="摘要"><a href="#摘要" class="headerlink" title="摘要"></a>摘要</h2><p>应用层协议 <a href="/posts/52fccb61.html">计算机网络学习笔记 – 应用层协议</a> 万维网 HTTP Proxy 电子游戏 SMTP POP3IMAP 局域网IP地址分配 DHCP 域名解析 DNS 网络下载 P2P 流媒体 CDN 运输层协议 <a href="/posts/f3860fe5.html">计算机网络学习笔记 – 运输层协议</a> UDP TCP 网络层协议 <a href="/posts/d93fb6.html">计算机网络学习笔记 – 网络层协议</a> IP协议 - 数据层面 IP协议 - 控制层面 链路层协议 比较偏低层，不重视 以太网 物理层协议 完全底层，不重视 IEEE802.11</p>
 <h3 id="0x02-完整的使用过程"><a href="#0x02-完整的使用过程" class="headerlink" title="0x02 完整的使用过程"></a>0x02 完整的使用过程</h3><p>问题描述：在学校，学生是如何通过校园网链接到网络，然后下载<a target="_blank" rel="noopener" href="http://www.baidu.com的主页面的/">www.baidu.com的主页面的</a> 涉及到的协议：应用层的DHCP、DNS、HTTP；运输层的UDP；网络层的IP；链路层的以太网</p>
 <h3 id="2-1"><a href="#2-1" class="headerlink" title="2.1"></a>2.1</h3><ul>
 <li>User启动它的PC，可以使用一根以太网电缆或者WI-FI与学校的以太网交换机连接，学校的交换机也和学校的Router连接。   学校的Router与本地的ISP（可能是中国移动也有可能是其他的什么东西，原文中的历史comcast.net)连接，因此提供DNS服务，也就是说DNS服务器是在ISP的网络中</li>
@@ -592,7 +595,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -646,21 +649,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

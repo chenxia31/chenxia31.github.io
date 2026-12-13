@@ -1,17 +1,21 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
-
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
   
-    <link rel="canonical" href="https://blog.tjdata.site/posts/recsys-industrial-"/>
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/recsys-industrial-index.html","description":"一个推荐迭代让点击率从 8% 涨到 10%，每日收藏却少了 60 次。该回滚排序模型，还是先查日志？下面用一组可以手算的模拟数据，沿着一次请求经过的环节定位问题。 先统一分母假设用户随机分组，两组各有 10,000 次有效曝光，每次曝光最多记录一次点击和一次点击后的收藏，观察窗口一致。 组别 曝光 点击 收藏","headline":"推荐系统排障笔记：点击率上升，为什么收藏反而少了？","mainEntityOfPage":"https://blog.tjdata.site/posts/recsys-industrial-index.html","datePublished":"2026-07-25T12:21:11.000Z","dateModified":"2026-12-13T09:01:24.459Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
+  
+    <link rel="canonical" href="https://blog.tjdata.site/posts/recsys-industrial-index.html"/>
   
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
@@ -21,27 +25,29 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="📖 本文整理自刘京欣的《推荐系统：工业架构与核心算法》一书，经内容提取后分章发布。  📚 系列目录   章节 标题 简介    — 前言 本书写作背景、目标读者与阅读建议   1 推荐系统概述 推荐系统的定义、发展历程与核心挑战   2 推荐系统架构 工业级多阶段级联式推荐架构详解   3 推荐系统评价体系 离线指标、在线指标与用户体验评估   4 召回与过滤模块 多路召回策略、向量召回与内">
+    <meta name="description" content="一个推荐迭代让点击率从 8% 涨到 10%，每日收藏却少了 60 次。该回滚排序模型，还是先查日志？下面用一组可以手算的模拟数据，沿着一次请求经过的环节定位问题。 先统一分母假设用户随机分组，两组各有 10,000 次有效曝光，每次曝光最多记录一次点击和一次点击后的收藏，观察窗口一致。 组别 曝光 点击 收藏">
 <meta property="og:type" content="article">
-<meta property="og:title" content="《推荐系统：工业架构与核心算法》系列">
+<meta property="og:title" content="推荐系统排障笔记：点击率上升，为什么收藏反而少了？ - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/recsys-industrial-index.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="📖 本文整理自刘京欣的《推荐系统：工业架构与核心算法》一书，经内容提取后分章发布。  📚 系列目录   章节 标题 简介    — 前言 本书写作背景、目标读者与阅读建议   1 推荐系统概述 推荐系统的定义、发展历程与核心挑战   2 推荐系统架构 工业级多阶段级联式推荐架构详解   3 推荐系统评价体系 离线指标、在线指标与用户体验评估   4 召回与过滤模块 多路召回策略、向量召回与内">
+<meta property="og:description" content="一个推荐迭代让点击率从 8% 涨到 10%，每日收藏却少了 60 次。该回滚排序模型，还是先查日志？下面用一组可以手算的模拟数据，沿着一次请求经过的环节定位问题。 先统一分母假设用户随机分组，两组各有 10,000 次有效曝光，每次曝光最多记录一次点击和一次点击后的收藏，观察窗口一致。 组别 曝光 点击 收藏">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2026-07-25T12:21:11.000Z">
-<meta property="article:modified_time" content="2026-07-25T12:21:11.000Z">
+<meta property="article:modified_time" content="2026-12-13T09:01:24.459Z">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="推荐系统">
 <meta property="article:tag" content="工业架构">
 <meta property="article:tag" content="系列汇总">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
     <meta name="google-adsense-account" content="ca-pub-2726831600479482">
 
   
-  <title>《推荐系统：工业架构与核心算法》系列 - Chenlong&#39;s blog</title>
+  <title>推荐系统排障笔记：点击率上升，为什么收藏反而少了？ - Chenlong&#39;s blog</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -75,11 +81,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -127,13 +137,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -154,6 +161,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -226,21 +245,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="《推荐系统：工业架构与核心算法》系列"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>推荐系统排障笔记：点击率上升，为什么收藏反而少了？</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -258,7 +268,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          340 字
+          755 字
         
       </span>
     
@@ -269,7 +279,7 @@
         
         
         
-          3 分钟
+          7 分钟
         
       </span>
     
@@ -287,15 +297,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -315,78 +318,75 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">《推荐系统：工业架构与核心算法》系列</h1>
+
             
             
               <div class="markdown-body">
                 
-                <blockquote>
-<p>📖 本文整理自刘京欣的《推荐系统：工业架构与核心算法》一书，经内容提取后分章发布。</p>
-</blockquote>
-<h2 id="📚-系列目录"><a href="#📚-系列目录" class="headerlink" title="📚 系列目录"></a>📚 系列目录</h2><table>
+                <p>一个推荐迭代让点击率从 8% 涨到 10%，每日收藏却少了 60 次。该回滚排序模型，还是先查日志？下面用一组可以手算的模拟数据，沿着一次请求经过的环节定位问题。</p>
+<h2 id="先统一分母"><a href="#先统一分母" class="headerlink" title="先统一分母"></a>先统一分母</h2><p>假设用户随机分组，两组各有 10,000 次有效曝光，每次曝光最多记录一次点击和一次点击后的收藏，观察窗口一致。</p>
+<table>
 <thead>
 <tr>
-<th align="center">章节</th>
-<th>标题</th>
-<th>简介</th>
+<th>组别</th>
+<th align="right">曝光</th>
+<th align="right">点击</th>
+<th align="right">收藏</th>
+<th align="right">点击后收藏率</th>
+<th align="right">每千次曝光收藏</th>
 </tr>
 </thead>
 <tbody><tr>
-<td align="center">—</td>
-<td><a href="./recsys-industrial-01-intro.html">前言</a></td>
-<td>本书写作背景、目标读者与阅读建议</td>
+<td>对照</td>
+<td align="right">10,000</td>
+<td align="right">800</td>
+<td align="right">240</td>
+<td align="right">30%</td>
+<td align="right">24</td>
 </tr>
 <tr>
-<td align="center">1</td>
-<td><a href="./recsys-industrial-02-overview.html">推荐系统概述</a></td>
-<td>推荐系统的定义、发展历程与核心挑战</td>
-</tr>
-<tr>
-<td align="center">2</td>
-<td><a href="./recsys-industrial-03-architecture.html">推荐系统架构</a></td>
-<td>工业级多阶段级联式推荐架构详解</td>
-</tr>
-<tr>
-<td align="center">3</td>
-<td><a href="./recsys-industrial-04-evaluation.html">推荐系统评价体系</a></td>
-<td>离线指标、在线指标与用户体验评估</td>
-</tr>
-<tr>
-<td align="center">4</td>
-<td><a href="./recsys-industrial-05-retrieval.html">召回与过滤模块</a></td>
-<td>多路召回策略、向量召回与内容过滤</td>
-</tr>
-<tr>
-<td align="center">5</td>
-<td><a href="./recsys-industrial-06-pre-ranking.html">粗排模块</a></td>
-<td>轻量级模型、双塔模型与候选集优化</td>
-</tr>
-<tr>
-<td align="center">6</td>
-<td><a href="./recsys-industrial-07-ranking.html">精排模块</a></td>
-<td>深度模型、多目标优化与用户行为建模</td>
-</tr>
-<tr>
-<td align="center">7</td>
-<td><a href="./recsys-industrial-08-re-ranking.html">重排模块</a></td>
-<td>序列优化、多样性控制与业务约束</td>
-</tr>
-<tr>
-<td align="center">8</td>
-<td><a href="./recsys-industrial-09-mixing.html">混排模块</a></td>
-<td>多业务融合排序与流量调控</td>
-</tr>
-<tr>
-<td align="center">9</td>
-<td><a href="./recsys-industrial-10-generative.html">生成式推荐模块</a></td>
-<td>生成式推荐、推荐大模型与前沿方向</td>
+<td>实验</td>
+<td align="right">10,000</td>
+<td align="right">1,000</td>
+<td align="right">180</td>
+<td align="right">18%</td>
+<td align="right">18</td>
 </tr>
 </tbody></table>
-<h2 id="🎯-关于本书"><a href="#🎯-关于本书" class="headerlink" title="🎯 关于本书"></a>🎯 关于本书</h2><p>本书以<strong>工业级推荐系统</strong>的视角，从整体架构到模块设计，从经典算法到工程实践，系统呈现推荐系统的全貌。适合推荐系统初学者、算法工程师、产品经理与技术管理者阅读。</p>
-<hr>
-<blockquote>
-<p>原书地址：<a target="_blank" rel="noopener" href="https://github.com/jhljx/RecSys-Industrial-Book">GitHub - jhljx&#x2F;RecSys-Industrial-Book</a><br>作者：刘京欣</p>
-</blockquote>
+<p>每千次曝光收藏量等于 1,000 × 点击率 × 点击后收藏率。固定对照组的点击后收藏率，新增的 200 次点击本可以多带来 60 次收藏。但按实验组的一千次点击计算，转化率下降 12 个百分点，抵消了 120 次收藏。合在一起恰好少 60 次。这是算术分解，还没有证明原因。</p>
+<h2 id="把总体变化拆到内容类型"><a href="#把总体变化拆到内容类型" class="headerlink" title="把总体变化拆到内容类型"></a>把总体变化拆到内容类型</h2><table>
+<thead>
+<tr>
+<th>类型</th>
+<th align="right">对照点击</th>
+<th align="right">对照收藏</th>
+<th align="right">实验点击</th>
+<th align="right">实验收藏</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长教程</td>
+<td align="right">600</td>
+<td align="right">228</td>
+<td align="right">400</td>
+<td align="right">152</td>
+</tr>
+<tr>
+<td>短资讯</td>
+<td align="right">200</td>
+<td align="right">12</td>
+<td align="right">600</td>
+<td align="right">28</td>
+</tr>
+</tbody></table>
+<p>教程的点击后收藏率在两组都为 38%。资讯从 6% 降到约 4.67%。如果沿用对照组的分类型收藏率，实验组应有 400 × 38% + 600 × 6% &#x3D; 188 次收藏。总差额 60 次里，52 次与点击构成变化对应，剩下 8 次来自资讯组内的变化。优先看教程在哪一步失去了展示机会。</p>
+<h2 id="顺着请求查三张表"><a href="#顺着请求查三张表" class="headerlink" title="顺着请求查三张表"></a>顺着请求查三张表</h2><ol>
+<li><strong>事件表</strong>。按请求、内容、曝光序号去重，再连接点击和收藏。观察窗口跨天时，先等两组数据到齐。若只用用户 ID 连接，同一用户的十次曝光可能都被记上一次收藏。</li>
+<li><strong>候选表</strong>。在相同请求样本上比较召回、过滤后、精排前十和最终展示四个位置的教程占比。若召回时就减少，检查索引更新和过滤条件。若前十相近但展示差异大，查混排配额和去重规则。</li>
+<li><strong>实验分流表</strong>。核对分组单位和实际进入分析的用户。把没有点击的人也放回分母，比较每位入组用户的收藏数。曝光量相等仍可能掩盖人均曝光差异。</li>
+</ol>
+<h2 id="下一轮怎样验证"><a href="#下一轮怎样验证" class="headerlink" title="下一轮怎样验证"></a>下一轮怎样验证</h2><p>保留原对照组，增加一个只恢复旧混排规则、其余模型保持实验版的组。事先约定主指标为每位入组用户七日收藏数，跟踪点击率、隐藏率和延迟。以用户为单位估计不确定性。若教程曝光恢复而收藏没有恢复，就要继续检查内容匹配和落地页。上面的汇总表不足以计算用户级置信区间。</p>
+<p>延伸阅读：<a href="/posts/77fa14ff.html">从 AB 实验到因果推断</a> · <a href="/posts/d29c87a5.html">损失函数和评价指标</a> · <a target="_blank" rel="noopener" href="https://github.com/jhljx/RecSys-Industrial-Book">刘京欣《推荐系统：工业架构与核心算法》原书项目</a></p>
 
                 
               </div>
@@ -443,7 +443,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>《推荐系统：工业架构与核心算法》系列</div>
+      <div>推荐系统排障笔记：点击率上升，为什么收藏反而少了？</div>
       <div>https://blog.tjdata.site/posts/recsys-industrial-index.html</div>
     </div>
     <div class="license-meta">
@@ -488,9 +488,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/posts/7318.html" title="苹果 iOS 签名安装全指南：开发者证书拼车、自签 IPA、破解资源站">
+                      <a href="/posts/23026.html" title="黄仁勋 Stanford CS153 演讲全解读：智能背后的算力">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">苹果 iOS 签名安装全指南：开发者证书拼车、自签 IPA、破解资源站</span>
+                        <span class="hidden-mobile">黄仁勋 Stanford CS153 演讲全解读：智能背后的算力</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -498,8 +498,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/posts/recsys-industrial-02-overview.html" title="《推荐系统：工业架构与核心算法》第1章 推荐系统概述">
-                        <span class="hidden-mobile">《推荐系统：工业架构与核心算法》第1章 推荐系统概述</span>
+                      <a href="/posts/ds-career-talk.html" title="和一位大厂前辈的对话：数据科学岗的定位、动力与心态">
+                        <span class="hidden-mobile">和一位大厂前辈的对话：数据科学岗的定位、动力与心态</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
@@ -654,7 +654,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -708,21 +708,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

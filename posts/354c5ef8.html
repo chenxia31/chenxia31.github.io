@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/354c5ef8.html","description":"关于流程图的绘制中有很多工具，比如微软的visio 或者 PowerPoint、贝尔的Graphviz、Lucidchart、OmniGraffle、Draw.io、processOn、Latex的tikZ；但是这种基于图形界面的操作往往会受限于人本身的不精确导致不好看。所以希望借助代码生成流程图来尽可能保持","headline":"流程图库 Mermaid 总结","mainEntityOfPage":"https://blog.tjdata.site/posts/354c5ef8.html","datePublished":"2024-04-29T09:14:19.000Z","dateModified":"2026-12-13T08:59:51.307Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/354c5ef8.html"/>
   
@@ -21,26 +25,22 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="关于流程图的绘制中有很多工具，比如微软的visio 或者 PowerPoint、贝尔的Graphviz、Lucidchart、OmniGraffle、Draw.io、processOn、Latex的tikZ；但是这种基于图形界面的操作往往会受限于人本身的不精确导致不好看。所以希望借助代码生成流程图来尽可能保持协调一致的美观。 0x01 使用教程可以直接在Typora中使用，只需要输入即可 1&#96;&#96;&#96;">
+    <meta name="description" content="关于流程图的绘制中有很多工具，比如微软的visio 或者 PowerPoint、贝尔的Graphviz、Lucidchart、OmniGraffle、Draw.io、processOn、Latex的tikZ；但是这种基于图形界面的操作往往会受限于人本身的不精确导致不好看。所以希望借助代码生成流程图来尽可能保持">
 <meta property="og:type" content="article">
-<meta property="og:title" content="流程图库 Mermaid 总结">
+<meta property="og:title" content="流程图库 Mermaid 总结 - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/354c5ef8.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="关于流程图的绘制中有很多工具，比如微软的visio 或者 PowerPoint、贝尔的Graphviz、Lucidchart、OmniGraffle、Draw.io、processOn、Latex的tikZ；但是这种基于图形界面的操作往往会受限于人本身的不精确导致不好看。所以希望借助代码生成流程图来尽可能保持协调一致的美观。 0x01 使用教程可以直接在Typora中使用，只需要输入即可 1&#96;&#96;&#96;">
+<meta property="og:description" content="关于流程图的绘制中有很多工具，比如微软的visio 或者 PowerPoint、贝尔的Graphviz、Lucidchart、OmniGraffle、Draw.io、processOn、Latex的tikZ；但是这种基于图形界面的操作往往会受限于人本身的不精确导致不好看。所以希望借助代码生成流程图来尽可能保持">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-7730b9eb5ccc51debe6687378fe9fc80_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-f56c727e422977fa5217e6d76bd49aed_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-bfe3a5640cc2927500e07003c8f5c244_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-60dbdeb2a314a6bba52ffa4aede9fd77_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-4852e348f84afc85fd575632266e3d10_1440w.png">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T09:14:19.000Z">
-<meta property="article:modified_time" content="2024-04-29T11:45:10.000Z">
+<meta property="article:modified_time" content="2026-12-13T08:59:51.307Z">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="JS">
 <meta property="article:tag" content="流程图库">
 <meta property="article:tag" content="绘图">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-7730b9eb5ccc51debe6687378fe9fc80_1440w.png">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -81,11 +81,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -133,13 +137,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -160,6 +161,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -232,21 +245,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="流程图库 Mermaid 总结"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>流程图库 Mermaid 总结</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -264,7 +268,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          818 字
+          751 字
         
       </span>
     
@@ -293,15 +297,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -321,7 +318,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">流程图库 Mermaid 总结</h1>
+
             
             
               <div class="markdown-body">
@@ -334,28 +331,23 @@
 <figure class="highlight crmsh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs crmsh"><span class="hljs-comment"># Diagrams definitions begin with a declaration of the diagram type</span><br>    <span class="hljs-comment"># Define the blocks</span><br>    <span class="hljs-comment"># Link the blocks</span><br>erDiagram<br>          CUSTOMER &#125;|..|&#123; DELIVERY-ADDRESS : has<br>          CUSTOMER ||--o&#123; <span class="hljs-keyword">ORDER</span> <span class="hljs-title">: places</span><br>          CUSTOMER ||--o&#123; INVOICE : <span class="hljs-string">&quot;liable for&quot;</span><br>          DELIVERY-ADDRESS ||--o&#123; <span class="hljs-keyword">ORDER</span> <span class="hljs-title">: receives</span><br>          INVOICE ||--|&#123; <span class="hljs-keyword">ORDER</span> <span class="hljs-title">: covers</span><br>          <span class="hljs-keyword">ORDER</span> <span class="hljs-title">||--|&#123; ORDER-ITEM</span> : includes<br>          PRODUCT-CATEGORY ||--|&#123; PRODUCT : contains<br>          PRODUCT ||--o&#123; ORDER-ITEM : <span class="hljs-string">&quot;ordered in&quot;</span><br></code></pre></td></tr></table></figure>
 
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-7730b9eb5ccc51debe6687378fe9fc80_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>常见的表格可以分为：流程图Flowchart、顺序图Sequence Diagram、类图Class Diagram、状态图State Diagram、实体关系图Entity Relationship Diagram、甘特图Gantt、饼图Pie chart、需求图Requirement Diagram、GitGraph、C4C图、思维导图Mindmaps、时间线Timelines</p>
 <h3 id="0x02-流程图-Flowchart"><a href="#0x02-流程图-Flowchart" class="headerlink" title="0x02 流程图 Flowchart"></a>0x02 流程图 Flowchart</h3><p>流程图由节点 (Nodes)、形状 (Edges)、箭头 （Arrows）和线条（Lines）组成，应用示例</p>
 <figure class="highlight coq"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br></pre></td><td class="code"><pre><code class="hljs coq">flowchart <br>    id1(This is the text <span class="hljs-built_in">in</span> the node1)<br>    id2[This is the text <span class="hljs-built_in">in</span> the node2]<br>    db1[(database)]<br>    id1 --&gt; id2<br>    db1 --&gt; id1<br>%% TB : <span class="hljs-built_in">top</span> to <span class="hljs-built_in">bottom</span>,TD<br>%% BT: <span class="hljs-built_in">bottom</span> to <span class="hljs-built_in">top</span><br>%% RL: <span class="hljs-built_in">right</span> to <span class="hljs-built_in">left</span><br>%% LR: <span class="hljs-built_in">left</span> to <span class="hljs-built_in">right</span><br><br>flowchart LR<br>  subgraph BT[Define of the nodes]<br>      id1(圆角)<br>      id2([更大的圆角])<br>      id3[长方形]<br>      id4[(数据库)]<br>      id5((圆形))<br>      id6&gt;what]<br>      id7&#123;方形&#125;<br>      id8&#123;&#123;角&#125;&#125;<br>      id10[\梯形 Trapezoid alt/]<br>    <span class="hljs-keyword">end</span><br><br>    subgraph LR[define of the linkes]<br>       id11[node1]<br>       id12[node2]<br>       id11 --&gt; id12<br>       id11 --- id12<br>       id11 -- Text ---id12<br>       id11 ---|<span class="hljs-type">Text</span>|<span class="hljs-type">id12</span><br>       id11--&gt;|<span class="hljs-type">Text</span>|<span class="hljs-type">id12</span><br>       id11 -.-&gt; id12<br>       id11 -. text .-&gt; id12<br>       A == text ==&gt; id12<br>       a --&gt;b &amp; c--&gt;d<br>    <span class="hljs-keyword">end</span><br><br>    subgraph LR<br>        B[start]<br>        C&#123;Is it?&#125;<br>        B --&gt;|<span class="hljs-type">yes</span>|<span class="hljs-type">C</span><br>        C--&gt;D[rethink]<br>        D--&gt;B<br>        B--&gt;|<span class="hljs-type">No</span>|<span class="hljs-type">E</span>[<span class="hljs-keyword">End</span>]<br>        E[perhaps?]<br><br><br>    <span class="hljs-keyword">end</span><br></code></pre></td></tr></table></figure>
 
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-f56c727e422977fa5217e6d76bd49aed_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <h3 id="0x03-时序图-Sequence-diagrams"><a href="#0x03-时序图-Sequence-diagrams" class="headerlink" title="0x03 时序图 Sequence diagrams"></a>0x03 时序图 Sequence diagrams</h3><p>时序图表示用户之间相互交流的过程的图表，其中的语法主要包括：参与者（Participant）、演员（Actor）、别名（Alias）、分组（Group and box）、信息（Arrows and lines）、激活（Activate）、备注（Notes）、循环（Loop）</p>
 <figure class="highlight elm"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs elm"><span class="hljs-title">sequenceDiagram</span> <br>    participant <span class="hljs-type">A</span> <span class="hljs-keyword">as</span> <span class="hljs-type">Alice</span><br>    participant <span class="hljs-type">B</span> <span class="hljs-keyword">as</span> <span class="hljs-type">Bob</span><br>    participant <span class="hljs-type">J</span> <span class="hljs-keyword">as</span> <span class="hljs-type">John</span><br>    <span class="hljs-type">A</span>-&gt;&gt;<span class="hljs-type">B</span>:hello <span class="hljs-type">John</span><br>    <span class="hljs-type">B</span>-&gt;&gt;<span class="hljs-type">J</span>:<span class="hljs-type">Great</span>!<br>[<span class="hljs-type">Actor</span>][<span class="hljs-type">Arrow</span>][<span class="hljs-type">Actor</span>]:<span class="hljs-type">Message</span> <span class="hljs-type">Text</span><br>-&gt; 实线<br><span class="hljs-comment">--&gt; 没有箭头的点画线</span><br>-&gt;&gt; 箭头线<br><span class="hljs-comment">--&gt;&gt; 箭头点画线</span><br>-<span class="hljs-type">X</span> corss<br><span class="hljs-comment">--X 点线带cross</span><br>-）<br><span class="hljs-comment">--）</span><br><span class="hljs-title">sequenceDiagram</span><br>    <span class="hljs-type">Alice</span>-&gt;<span class="hljs-type">John</span>: <span class="hljs-type">Hello</span> <span class="hljs-type">John</span>, how are you?<br>    activate <span class="hljs-type">John</span><br>    loop <span class="hljs-type">Every</span> minute<br>        <span class="hljs-type">John</span><span class="hljs-comment">--&gt;Alice: Great!</span><br>    end<br>    deactivate <span class="hljs-type">John</span><br></code></pre></td></tr></table></figure>
 
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-bfe3a5640cc2927500e07003c8f5c244_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>初次之外顺序图还需要表示一些基本的逻辑概念，比如激活（Activate）、循环（Loop）、替代（Alt）、平行（Par）、关键区域（Critical）、Break、高亮显示（Rect）</p>
 <figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs vim">sequenceDiagram<br>    participant Alice<br>    participant John<br><br>    rect rgb(<span class="hljs-number">191</span>, <span class="hljs-number">223</span>, <span class="hljs-number">255</span>)<br>    note <span class="hljs-keyword">right</span> of Alice: Alice calls John.<br>    Alice-&gt;&gt;+John: Hello John, how are you?<br>    rect rgb(<span class="hljs-number">200</span>, <span class="hljs-number">150</span>, <span class="hljs-number">255</span>)<br>    Alice-&gt;&gt;+John: John, can you hear <span class="hljs-keyword">me</span>?<br>    John--&gt;&gt;-Alice: Hi Alice, I can hear you!<br>    end<br>    John--&gt;&gt;-Alice: I feel great!<br>    end<br>    Alice -&gt;&gt;+ John: Did you want <span class="hljs-keyword">to</span> <span class="hljs-keyword">go</span> <span class="hljs-keyword">to</span> the game tonight?<br>    John --&gt;&gt;- Alice: Yeah! See you there.<br>sequenceDiagram<br>    participant C <span class="hljs-keyword">as</span> Client<br>    participant S <span class="hljs-keyword">as</span> Server<br>    autonumber<br>    note <span class="hljs-keyword">left</span> of C: 选择初始seq <span class="hljs-keyword">number</span>=<span class="hljs-keyword">x</span>&lt;<span class="hljs-keyword">br</span>/&gt;发送客户端的TCP SYN段<br>    C-&gt;&gt;S:SYNbit=<span class="hljs-number">1</span>,Seq=<span class="hljs-keyword">X</span><br>    note <span class="hljs-keyword">right</span> of S:选择初始seq <span class="hljs-keyword">number</span>=<span class="hljs-keyword">y</span>&lt;<span class="hljs-keyword">br</span>/&gt;发送服务端TCP SYN信息&lt;<span class="hljs-keyword">br</span>/&gt;利用SYN+<span class="hljs-number">1</span>作为回复<br>    S-&gt;&gt;C:SYNbit=<span class="hljs-number">1</span>,Seq=Y&lt;<span class="hljs-keyword">br</span>/&gt;ACKbit=<span class="hljs-number">1</span>,ACKnum=<span class="hljs-keyword">x</span>+<span class="hljs-number">1</span><br>    note <span class="hljs-keyword">left</span> of C:收到SYNACK(<span class="hljs-keyword">x</span>),确认服务器存在&lt;<span class="hljs-keyword">br</span>/&gt;发送ACK回复SYNACK&lt;<span class="hljs-keyword">br</span>/&gt;不包含client-<span class="hljs-keyword">to</span>-server数据<br>    C-&gt;&gt;S:ACKbit=<span class="hljs-number">1</span>,ACKnum=<span class="hljs-keyword">y</span>+<span class="hljs-number">1</span><br>    note <span class="hljs-keyword">right</span> of S:收到 ACK(<span class="hljs-keyword">y</span>)&lt;<span class="hljs-keyword">br</span>/&gt;确认用户存在<br></code></pre></td></tr></table></figure>
 
 <p><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/53374516">https://zhuanlan.zhihu.com/p/53374516</a></p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-60dbdeb2a314a6bba52ffa4aede9fd77_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <h3 id="0x04-GitGraph"><a href="#0x04-GitGraph" class="headerlink" title="0x04 GitGraph"></a>0x04 GitGraph</h3><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs sql">gitGraph<br>    <span class="hljs-keyword">commit</span> id: &quot;Set up folder&quot;<br>    branch <span class="hljs-keyword">release</span><br>    branch development<br>    checkout development<br>    <span class="hljs-keyword">commit</span><br>    branch feature01<br>    <span class="hljs-keyword">commit</span> id:&quot;feature1 add&quot;<br>    <span class="hljs-keyword">commit</span> id:&quot;feature1 add2&quot;<br>    checkout development<br>    branch feature02<br>    <span class="hljs-keyword">commit</span> id:&quot;fixed feature2&quot;<br>    checkout development<br>    <span class="hljs-keyword">merge</span> feature02<br>    <span class="hljs-keyword">commit</span> id:&quot;feature1 add3&quot;<br>    checkout development<br>    <span class="hljs-keyword">merge</span> feature01<br>    <span class="hljs-keyword">commit</span><br>    checkout main<br>    <span class="hljs-keyword">merge</span> development tag:&quot;Beta1.0&quot;<br>    checkout <span class="hljs-keyword">release</span><br>    <span class="hljs-keyword">merge</span> main tag:&quot;V1.0&quot;<br></code></pre></td></tr></table></figure>
 
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-4852e348f84afc85fd575632266e3d10_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 
                 
               </div>
@@ -616,7 +608,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -670,21 +662,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

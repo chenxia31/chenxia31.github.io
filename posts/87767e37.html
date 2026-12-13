@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/87767e37.html","description":"把文献从 EndNote 迁出时，最容易出错的是把“论文条目”“附件”和“阅读笔记”当成同一份数据。可以先拿一篇带 DOI 的论文走完下面的流程，再决定要不要批量整理。 给两边分工Zotero 保存作者顺序、发表年份、期刊、DOI、附件和引用信息。Notion 记录阅读状态、研究问题、自己的判断和后续实验。只","headline":"Zotero 与 Notion 文献管理：从一篇论文开始验证同步","mainEntityOfPage":"https://blog.tjdata.site/posts/87767e37.html","datePublished":"2024-04-29T08:38:36.000Z","dateModified":"2026-12-13T09:01:24.467Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/87767e37.html"/>
   
@@ -21,30 +25,28 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="一个简单的小记录，之前一直使用的Endnote管理文献，但是由于Endnote是破解版，同时其浏览器extension并不好用，并且最重要的是并不能和notion使用，因此转向了Zotero+Notion来管理自己的文献，同时保证可以在浏览器中快速导入文章和在notion中使用笔记的方式来链接 其中下载地址： https:&#x2F;&#x2F;www.zotero.org&#x2F;www.zotero.org&#x2F; mac推荐">
+    <meta name="description" content="把文献从 EndNote 迁出时，最容易出错的是把“论文条目”“附件”和“阅读笔记”当成同一份数据。可以先拿一篇带 DOI 的论文走完下面的流程，再决定要不要批量整理。 给两边分工Zotero 保存作者顺序、发表年份、期刊、DOI、附件和引用信息。Notion 记录阅读状态、研究问题、自己的判断和后续实验。只">
 <meta property="og:type" content="article">
-<meta property="og:title" content="zotero 文献管理实战">
+<meta property="og:title" content="Zotero 与 Notion 文献管理：从一篇论文开始验证同步 - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/87767e37.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="一个简单的小记录，之前一直使用的Endnote管理文献，但是由于Endnote是破解版，同时其浏览器extension并不好用，并且最重要的是并不能和notion使用，因此转向了Zotero+Notion来管理自己的文献，同时保证可以在浏览器中快速导入文章和在notion中使用笔记的方式来链接 其中下载地址： https:&#x2F;&#x2F;www.zotero.org&#x2F;www.zotero.org&#x2F; mac推荐">
+<meta property="og:description" content="把文献从 EndNote 迁出时，最容易出错的是把“论文条目”“附件”和“阅读笔记”当成同一份数据。可以先拿一篇带 DOI 的论文走完下面的流程，再决定要不要批量整理。 给两边分工Zotero 保存作者顺序、发表年份、期刊、DOI、附件和引用信息。Notion 记录阅读状态、研究问题、自己的判断和后续实验。只">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d9327ce64183325da1c94c97793a8e1a_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d372a71fb4bf723d6357ca8e6248159c_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-935ab98ff16f5ca27a89e9697126a045.jpg">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T08:38:36.000Z">
-<meta property="article:modified_time" content="2024-04-29T08:54:05.000Z">
+<meta property="article:modified_time" content="2026-12-13T09:01:24.467Z">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="zotero">
 <meta property="article:tag" content="文献管理">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d9327ce64183325da1c94c97793a8e1a_1440w.jpg">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
     <meta name="google-adsense-account" content="ca-pub-2726831600479482">
 
   
-  <title>zotero 文献管理实战 - Chenlong&#39;s blog</title>
+  <title>Zotero 与 Notion 文献管理：从一篇论文开始验证同步 - Chenlong&#39;s blog</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -78,11 +80,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -130,13 +136,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -157,6 +160,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -229,21 +244,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="zotero 文献管理实战"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>Zotero 与 Notion 文献管理：从一篇论文开始验证同步</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -261,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          272 字
+          685 字
         
       </span>
     
@@ -272,7 +278,7 @@
         
         
         
-          3 分钟
+          6 分钟
         
       </span>
     
@@ -290,15 +296,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -318,30 +317,55 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">zotero 文献管理实战</h1>
+
             
             
               <div class="markdown-body">
                 
-                <p>一个简单的小记录，之前一直使用的Endnote管理文献，但是由于Endnote是破解版，同时其浏览器extension并不好用，并且最重要的是并不能和notion使用，因此转向了Zotero+Notion来管理自己的文献，同时保证可以在浏览器中快速导入文章和在notion中使用笔记的方式来链接</p>
-<p>其中下载地址：</p>
-<p><a target="_blank" rel="noopener" href="https://www.zotero.org/www.zotero.org/">https://www.zotero.org/www.zotero.org/</a></p>
-<p>mac推荐下载beta版本可以使用Safari extension，但是用不了Notion</p>
-<p>下载5.X版本只能配合Chrome使用拓展，以及可以和Notion一起使用</p>
-<p><a target="_blank" rel="noopener" href="https://github.com/dvanoni/noterogithub.com/dvanoni/notero">https://github.com/dvanoni/noterogithub.com/dvanoni/notero</a></p>
-<p>GitHub上大佬的API</p>
-<p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d9327ce64183325da1c94c97793a8e1a_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
-<p>在notion中新建一个数据库，推荐模版：<a target="_blank" rel="noopener" href="https://slash-gem-e5d.notion.site/e629fd800387440b9e406b198b1520bd?v=f7e40abd4f2b4600a8510218efd9ed4f">论文整理模版</a></p>
-<p>之后添加notion的机器人invite、以及得到机器人的token，之后在zotero中</p>
-<p>安装插件之后设置notion的参数</p>
-<p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d372a71fb4bf723d6357ca8e6248159c_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
-<p>设置好之后就可以愉快的使用了！</p>
-<p>参考这个👇</p>
-<p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-935ab98ff16f5ca27a89e9697126a045.jpg" srcset="/img/loading.gif" lazyload alt="视频封面"></p>
-<p>上传视频封面</p>
-<p>使用过程</p>
+                <p>把文献从 EndNote 迁出时，最容易出错的是把“论文条目”“附件”和“阅读笔记”当成同一份数据。可以先拿一篇带 DOI 的论文走完下面的流程，再决定要不要批量整理。</p>
+<h2 id="给两边分工"><a href="#给两边分工" class="headerlink" title="给两边分工"></a>给两边分工</h2><p>Zotero 保存作者顺序、发表年份、期刊、DOI、附件和引用信息。Notion 记录阅读状态、研究问题、自己的判断和后续实验。只在一个地方维护同一个字段，避免同步时覆盖手工修改。</p>
+<p>例如读 AlexNet 论文时，标题和作者来自文献条目，笔记里可以单独放这三行：</p>
+<ul>
+<li>要验证的问题：训练资源有限时，哪些设计能降低过拟合？</li>
+<li>证据位置：在原文中定位数据增强与 dropout 的实验描述，记下页码和版本。</li>
+<li>下一步：固定数据划分、训练轮次和随机种子，只改一个因素，记录验证误差。</li>
+</ul>
+<h2 id="用一条记录试运行"><a href="#用一条记录试运行" class="headerlink" title="用一条记录试运行"></a>用一条记录试运行</h2><ol>
+<li>从 <a target="_blank" rel="noopener" href="https://www.zotero.org/download/">Zotero 官网</a>安装客户端和浏览器连接器，建一个测试分类。在出版方的论文详情页保存条目，核对保存下来的是期刊文章或会议论文，避免只留下网页标题。</li>
+<li>按 <a target="_blank" rel="noopener" href="https://github.com/dvanoni/notero">Notero 项目的安装说明</a>选择与本机 Zotero 版本匹配的发行版。新建一个单独的 Notion 文献数据库，按说明配置连接，只开放测试需要的页面。</li>
+<li>选择测试分类作为同步范围。先检查 Notion 是否出现一条记录，再修正 Zotero 中的一个字段，重新同步。核对记录条数、字段变化，以及自己写的笔记是否保留。</li>
+<li>换一台设备打开笔记中的链接。能到达条目却打不开 PDF，说明还要单独处理附件同步。数据库里有标题并不代表附件已有备份。</li>
+</ol>
+<h2 id="排错顺序"><a href="#排错顺序" class="headerlink" title="排错顺序"></a>排错顺序</h2><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>优先检查</th>
+<th>验证方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>没有新记录</td>
+<td>分类范围与数据库授权</td>
+<td>将一条新条目放入测试分类</td>
+</tr>
+<tr>
+<td>同文出现两次</td>
+<td>是否分别导入了预印本与正式版</td>
+<td>对照 DOI、作者和版本再决定是否合并</td>
+</tr>
+<tr>
+<td>作者或年份不对</td>
+<td>源条目的类型和元数据</td>
+<td>先修正源条目，再观察同一行是否更新</td>
+</tr>
+<tr>
+<td>笔记被覆盖</td>
+<td>自动写入的字段和手写字段是否重合</td>
+<td>在测试库中分列保存后再试</td>
+</tr>
+</tbody></table>
+<p>批量迁移前先导出文献库并另存附件。迁移后抽查一篇中文论文、一篇多作者论文和一篇带批注的 PDF。三类样本分别容易暴露编码、作者顺序和附件关联问题。</p>
 
                 
               </div>
@@ -389,7 +413,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>zotero 文献管理实战</div>
+      <div>Zotero 与 Notion 文献管理：从一篇论文开始验证同步</div>
       <div>https://blog.tjdata.site/posts/87767e37.html</div>
     </div>
     <div class="license-meta">
@@ -600,7 +624,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -654,21 +678,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/4e932249.html","description":"把智能体放在只有 A、B、终点三个位置的走廊里。在 A 向右到 B，奖励为 0。在 B 向右到终点，奖励为 10，回合结束。在 B 向左则回到 A，奖励为 −1。用这条走廊可以区分常被画在同一张图里的三个问题。 每一步记录了什么从 A 出发连续向右，得到两行经验。最后一列要单独记，因为终点之后不应再加未来奖励","headline":"CS285 强化学习框架：从一次走格子看懂策略、价值与环境","mainEntityOfPage":"https://blog.tjdata.site/posts/4e932249.html","datePublished":"2024-04-29T09:14:07.000Z","dateModified":"2026-12-13T09:01:24.466Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/4e932249.html"/>
   
@@ -21,27 +25,29 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta property="og:type" content="article">
-<meta property="og:title" content="CS285 深度强化学习Vol3 ｜ 整体框架">
+    <meta name="description" content="把智能体放在只有 A、B、终点三个位置的走廊里。在 A 向右到 B，奖励为 0。在 B 向右到终点，奖励为 10，回合结束。在 B 向左则回到 A，奖励为 −1。用这条走廊可以区分常被画在同一张图里的三个问题。 每一步记录了什么从 A 出发连续向右，得到两行经验。最后一列要单独记，因为终点之后不应再加未来奖励">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CS285 强化学习框架：从一次走格子看懂策略、价值与环境 - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/4e932249.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
+<meta property="og:description" content="把智能体放在只有 A、B、终点三个位置的走廊里。在 A 向右到 B，奖励为 0。在 B 向右到终点，奖励为 10，回合结束。在 B 向左则回到 A，奖励为 −1。用这条走廊可以区分常被画在同一张图里的三个问题。 每一步记录了什么从 A 出发连续向右，得到两行经验。最后一列要单独记，因为终点之后不应再加未来奖励">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d456cec8fea97724563ea98fa952f194_1440w.png">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T09:14:07.000Z">
-<meta property="article:modified_time" content="2024-04-29T11:45:10.000Z">
+<meta property="article:modified_time" content="2026-12-13T09:01:24.466Z">
 <meta property="article:author" content="chenlongxu">
-<meta property="article:tag" content="深度学习">
-<meta property="article:tag" content="强化学习">
 <meta property="article:tag" content="CS285">
+<meta property="article:tag" content="强化学习">
+<meta property="article:tag" content="深度学习">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d456cec8fea97724563ea98fa952f194_1440w.png">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
     <meta name="google-adsense-account" content="ca-pub-2726831600479482">
 
   
-  <title>CS285 深度强化学习Vol3 ｜ 整体框架 - Chenlong&#39;s blog</title>
+  <title>CS285 强化学习框架：从一次走格子看懂策略、价值与环境 - Chenlong&#39;s blog</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -75,11 +81,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -127,13 +137,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -154,6 +161,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -226,21 +245,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="CS285 深度强化学习Vol3 ｜ 整体框架"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>CS285 强化学习框架：从一次走格子看懂策略、价值与环境</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -258,7 +268,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          0 字
+          562 字
         
       </span>
     
@@ -269,7 +279,7 @@
         
         
         
-          1 分钟
+          5 分钟
         
       </span>
     
@@ -287,15 +297,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -315,12 +318,48 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">CS285 深度强化学习Vol3 ｜ 整体框架</h1>
+
             
             
               <div class="markdown-body">
                 
-                <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d456cec8fea97724563ea98fa952f194_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
+                <p>把智能体放在只有 A、B、终点三个位置的走廊里。在 A 向右到 B，奖励为 0。在 B 向右到终点，奖励为 10，回合结束。在 B 向左则回到 A，奖励为 −1。用这条走廊可以区分常被画在同一张图里的三个问题。</p>
+<h2 id="每一步记录了什么"><a href="#每一步记录了什么" class="headerlink" title="每一步记录了什么"></a>每一步记录了什么</h2><p>从 A 出发连续向右，得到两行经验。最后一列要单独记，因为终点之后不应再加未来奖励。</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>动作</th>
+<th align="right">即时奖励</th>
+<th>下一状态</th>
+<th>终止</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>右</td>
+<td align="right">0</td>
+<td>B</td>
+<td>否</td>
+</tr>
+<tr>
+<td>B</td>
+<td>右</td>
+<td align="right">10</td>
+<td>终点</td>
+<td>是</td>
+</tr>
+</tbody></table>
+<p>环境决定执行动作后去哪、拿多少奖励。策略决定在当前位置选什么动作。价值函数则估算按某个策略继续走，未来能拿多少折扣奖励。</p>
+<h2 id="从后往前算一遍"><a href="#从后往前算一遍" class="headerlink" title="从后往前算一遍"></a>从后往前算一遍</h2><p>取折扣因子 0.9，策略总向右。站在 B，下一步拿到 10，所以 V(B) &#x3D; 10。站在 A，第一步什么也拿不到，第二步的 10 要打一次折，V(A) &#x3D; 0 + 0.9 × 10 &#x3D; 9。</p>
+<p>如果只在 B 的第一步向左，之后恢复向右呢？Q(B, 左) &#x3D; −1 + 0.9 × 9 &#x3D; 7.1。Q(B, 右) &#x3D; 10。两者相差 2.9，其中 1 来自惩罚，另外 1.9 来自推迟两步才拿到的奖励。</p>
+<h2 id="同一份数据能训练什么"><a href="#同一份数据能训练什么" class="headerlink" title="同一份数据能训练什么"></a>同一份数据能训练什么</h2><ul>
+<li>做<a href="/posts/f91d2a02.html">行为克隆</a>时，监督信号是示范者的动作。两行样本都向右，删掉奖励列仍然可以拟合，但没有看过偏离示范后的恢复过程。</li>
+<li>做价值估计时，用回报作为目标。若把第一行的即时奖励 0 直接当作 A 的价值，就漏掉了后面的 10。</li>
+<li>学习环境模型时，用状态和动作预测下一状态与奖励。只有上表两行数据，无法仅凭观察知道在 B 向左会怎样。</li>
+</ul>
+<h2 id="一个排错练习"><a href="#一个排错练习" class="headerlink" title="一个排错练习"></a>一个排错练习</h2><p>把折扣因子改为 0，A 和 B 的价值应分别是 0 和 10。若 A 仍为 9，检查训练目标是否读取了新的折扣参数。若 B 的价值随下一回合初始状态变化，检查终止标记和自动重置逻辑。</p>
+<p>继续阅读：<a href="/posts/409fbee8.html">算法分类</a> · <a href="/posts/f2288390.html">值函数</a> · <a href="/posts/7e704bf4.html">Q 学习</a> · <a target="_blank" rel="noopener" href="https://rail.eecs.berkeley.edu/deeprlcourse/">课程主页</a></p>
 
                 
               </div>
@@ -354,11 +393,11 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" class="print-no-link">#深度学习</a>
+        <a href="/tags/CS285/" class="print-no-link">#CS285</a>
       
         <a href="/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" class="print-no-link">#强化学习</a>
       
-        <a href="/tags/CS285/" class="print-no-link">#CS285</a>
+        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" class="print-no-link">#深度学习</a>
       
     </div>
   
@@ -370,7 +409,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>CS285 深度强化学习Vol3 ｜ 整体框架</div>
+      <div>CS285 强化学习框架：从一次走格子看懂策略、价值与环境</div>
       <div>https://blog.tjdata.site/posts/4e932249.html</div>
     </div>
     <div class="license-meta">
@@ -581,7 +620,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -635,21 +674,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

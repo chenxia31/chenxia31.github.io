@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/a3119115.html","description":"这里主要借鉴Tsinghua的2020fall&lt;数据结构与算法&gt;这本书，包含对于一些基本数据结构的探索，先从定义梳理，在整理题目，之后是实际训练。结合之前在程序设计或嵌入式中对于数据在实际存储的例子来学习可能会更好。从中也能体悟到算法一些含义 本次主要对图（Graph）的基本知识点，和一些实际应用","headline":"数据结构和算法设计 Vol2","mainEntityOfPage":"https://blog.tjdata.site/posts/a3119115.html","datePublished":"2024-04-29T08:38:41.000Z","dateModified":"2026-12-13T08:59:51.271Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/a3119115.html"/>
   
@@ -21,40 +25,20 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="这里主要借鉴Tsinghua的2020fall&lt;数据结构与算法&gt;这本书，包含对于一些基本数据结构的探索，先从定义梳理，在整理题目，之后是实际训练。结合之前在程序设计或嵌入式中对于数据在实际存储的例子来学习可能会更好。从中也能体悟到算法一些含义 本次主要对图（Graph）的基本知识点，和一些实际应用的算法进行描述，但是在另外一方面，图也不仅仅存在于数据结构中，在运筹学中对图也有相关的描述">
+    <meta name="description" content="这里主要借鉴Tsinghua的2020fall&lt;数据结构与算法&gt;这本书，包含对于一些基本数据结构的探索，先从定义梳理，在整理题目，之后是实际训练。结合之前在程序设计或嵌入式中对于数据在实际存储的例子来学习可能会更好。从中也能体悟到算法一些含义 本次主要对图（Graph）的基本知识点，和一些实际应用">
 <meta property="og:type" content="article">
-<meta property="og:title" content="数据结构和算法设计 Vol2">
+<meta property="og:title" content="数据结构和算法设计 Vol2 - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/a3119115.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="这里主要借鉴Tsinghua的2020fall&lt;数据结构与算法&gt;这本书，包含对于一些基本数据结构的探索，先从定义梳理，在整理题目，之后是实际训练。结合之前在程序设计或嵌入式中对于数据在实际存储的例子来学习可能会更好。从中也能体悟到算法一些含义 本次主要对图（Graph）的基本知识点，和一些实际应用的算法进行描述，但是在另外一方面，图也不仅仅存在于数据结构中，在运筹学中对图也有相关的描述">
+<meta property="og:description" content="这里主要借鉴Tsinghua的2020fall&lt;数据结构与算法&gt;这本书，包含对于一些基本数据结构的探索，先从定义梳理，在整理题目，之后是实际训练。结合之前在程序设计或嵌入式中对于数据在实际存储的例子来学习可能会更好。从中也能体悟到算法一些含义 本次主要对图（Graph）的基本知识点，和一些实际应用">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-7f8e5237259c925d67906127dc6440e1_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d55423bf03ac246770e7e9ec5859e078_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d0bf6d868d5fa0f8f947a5b88a4f6e23_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-73bcc73bb74fafe42c874d3035441960_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-3a64490ff0bfe85b8c81dad6e011c5f3_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-3e899cb521c1ac0d03a1b33c219ef61e_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-eca9e84f77339f9de049189d47825e0c_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-09530d19000494ddc864f0f2cb72f574_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-c2e79f28ed745cbf0dadb6161cc3e928_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-3c5062b5717ce3b3a4f34da227125fcc_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-7a527be03926e147f04d538ca5bdd4ab_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-9276e9a3f616942d0d5033def810d71e_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-f6f5a16c8a9aade41e700382fc170cc8_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-79e89290433cfffdbb4064dd9cbe4e39_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/image-20220423203235868.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/image-20220423194702621.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/image-20220423195949264.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-8066d8f9dfd90a17d86d80091faabaf5_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-dc151c272ee97c94f688589124d836f0_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-535005f5498a0f3c725c00cddfe32c1c_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-0d50fecaa4587ff1399b17cc5424f56b_1440w.jpg">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T08:38:41.000Z">
-<meta property="article:modified_time" content="2024-04-29T08:54:05.000Z">
+<meta property="article:modified_time" content="2026-12-13T08:59:51.271Z">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="图 graph">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-7f8e5237259c925d67906127dc6440e1_1440w.jpg">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -95,11 +79,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -147,13 +135,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -174,6 +159,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -246,21 +243,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="数据结构和算法设计 Vol2"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>数据结构和算法设计 Vol2</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -278,7 +266,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          5.6k 字
+          5.4k 字
         
       </span>
     
@@ -289,7 +277,7 @@
         
         
         
-          47 分钟
+          45 分钟
         
       </span>
     
@@ -307,15 +295,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -335,7 +316,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">数据结构和算法设计 Vol2</h1>
+
             
             
               <div class="markdown-body">
@@ -358,23 +339,19 @@
 <li>如果包含有向边和无向边，可以称为混合图mixed graph</li>
 </ul>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-7f8e5237259c925d67906127dc6440e1_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>度（Degree），对于任何一边e&#x3D;，可以称顶点u和v彼此邻接（adjacent），同时与边e彼此关联（incident）。在无向图中，与顶点v关联的边数称为v的度数（degree），记deg（v）；在有向图中，出边总数称为出度（out-degree）、入边总数称为（in-degree）</p>
 <p>简单图（Simple Graph），指的是不包含任何自环的图（Self-loop），自环指的是联接与同一顶点之间的边，在某些场景中具有特定意义，但在简单图中不讨论。</p>
 <p>通路（path）就是由m+1个顶点于m条边交替而成的一个序列，也就是说这些边依次首尾相连，其中沿途的边的总数m是通路的长度。注意通路中的边必须互异，但是顶点可能重复，当顶点都不相同称为简单通路（Simple path）</p>
 <p>环路（cycle）就是在通路的基础上加上起止顶点相同，对于不包含任何环路的有向图称为有向无环图（directed acrylic graph，DAG），如果环路中除了起点和终点的顶点相同，其他都是一样的称为简单环路（Simple  cycle）。一些特殊的环路，欧拉环路（Eulerian tour）是图中各边一次且恰好一次的环路；对偶的，哈密尔顿环路（Hamiltonian tour）是经过图中各顶点一次且恰好一次的环路</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d55423bf03ac246770e7e9ec5859e078_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>带权网络（weighted network，G（V，E，wt（）））需要通过一个权值函数，为每一边e指定一个权重weight，wt（e）指定边e的权重</p>
 <p>复杂度（complexity），在这个过程中n各顶点，最多有e&#x3D;O（n^2)来进行描述</p>
 <h2 id="1-2-抽象数据类型的实现"><a href="#1-2-抽象数据类型的实现" class="headerlink" title="1.2 抽象数据类型的实现"></a>1.2 抽象数据类型的实现</h2><p>也就是图（Graph）操作的一些方法，一般常见的实际方法，具体实现过程略过（看不懂，暂时觉得没必要）</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d0bf6d868d5fa0f8f947a5b88a4f6e23_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <h2 id="1-3-邻接矩阵-Adjacent-matrix"><a href="#1-3-邻接矩阵-Adjacent-matrix" class="headerlink" title="1.3 邻接矩阵 Adjacent matrix"></a>1.3 邻接矩阵 Adjacent matrix</h2><p>邻接矩阵是图（Graph）的ADT（Abstract Data Type），使用方阵A[n][n] 表示由n顶点构成的图，其中的每个单元负责描述顶点之间可能存在的邻接（Adjacent）关系</p>
 <p>对于无权图，存在和不存在使用0-1来表示</p>
 <p>对于带权网络，此时可以将矩阵中各单元从bool转换为int或者float类型，对于不存在的边使用0或者∞来代替</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-73bcc73bb74fafe42c874d3035441960_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p><strong>代码实现过程略过</strong></p>
 <h3 id="1-3-1-时间性能"><a href="#1-3-1-时间性能" class="headerlink" title="1.3.1 时间性能"></a>1.3.1 时间性能</h3><p>各顶点编号可以直接转换为其Adjacent matrix中对应的Rank，从而使得ADT中所有的静态操作接口的时间只需要O（1）时间</p>
 <p>另外边的静态和动态操作只需要O（1）的时间，代价是Adjacent matrix的空间冗余</p>
@@ -383,7 +360,6 @@
 <h2 id="1-4-邻接表（adjacent-list）"><a href="#1-4-邻接表（adjacent-list）" class="headerlink" title="1.4 邻接表（adjacent list）"></a>1.4 邻接表（adjacent list）</h2><p>在上述邻接矩阵（Adjacent matrix）的空间解释中可以看出其空间的仍存在改进的余地，在实际应用中处理的图所含有的边通常远远少于O（n^2)，比如在平面图之类的稀疏图（sparse graph）中，边数渐进不超过O（n），仅仅与顶点总数大致相当</p>
 <p>为了完善这种静态空间管理策略所导致的问题，因此可以使用图结构的另外一种表示与实现方式，可以将邻接矩阵转换称邻接表的方式，分别记录每个顶点的关联边（或者等价的邻接顶点）来构成邻接表（adjacent list）</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-3a64490ff0bfe85b8c81dad6e011c5f3_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <h3 id="1-4-1-时间复杂度分析"><a href="#1-4-1-时间复杂度分析" class="headerlink" title="1.4.1 时间复杂度分析"></a>1.4.1 时间复杂度分析</h3><p>复杂度分析，adjacent list中的列表等于顶点总数N，每条边在其中仅存放一次（for direct graph）或者两次（for undirected graph），因此空间总量为O(n+e),与图自身的规模相当，相比较adjacent matrix有很大的改进</p>
 <p>在空间性能的改进，相对应的是时间性能的降低为代价，比如判断顶点v与顶点u的边是否存在，需要O(n)时间</p>
 <p>与顶点相关的动态操作，顶点的插入操作可以在O（1）的时间内完成，顶点的删除操作需要遍历所有的adjacent list，需要O（e）时间</p>
@@ -395,24 +371,20 @@
 <p>各种图搜索之间的区别体现在边分类结果的不同，以及所得遍历树的结构差异，其决定因素在于搜索过程的每一步迭代，将依照何种策略来选取下一接受访问的顶点</p>
 <h3 id="1-5-1-广度优先搜索-breadth-first-search-BFS-越早被访问到的顶点，其邻居被优先选用"><a href="#1-5-1-广度优先搜索-breadth-first-search-BFS-越早被访问到的顶点，其邻居被优先选用" class="headerlink" title="1.5.1  广度优先搜索 breadth-first-search BFS 越早被访问到的顶点，其邻居被优先选用"></a>1.5.1  广度优先搜索 breadth-first-search BFS 越早被访问到的顶点，其邻居被优先选用</h3><p>搜索的过程：反复从前沿集（frontier）中找到最早被访问到顶点v，若其邻居均已访问到，则将其逐出前沿集，否则随意选出一个尚未访问到的邻居，并将其加入到前沿集（frontier）</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-3e899cb521c1ac0d03a1b33c219ef61e_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>由于每一步迭代都有一个顶点被访问，因此最多迭代O（n），另一方面因为不会泄漏每个刚被访问顶点的任何邻居，因此对应无向图（undirected graph）必能覆盖s所属的连通分量（connected component），对于有向图必能覆盖以s为起点的可达分量（reachable component）</p>
 <figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><code class="hljs php"><span class="hljs-comment">// 图的广度优先搜索算法</span><br><span class="hljs-keyword">void</span> <span class="hljs-title class_">Graph</span>::<span class="hljs-title function_ invoke__">bfs</span>(<span class="hljs-keyword">int</span> s)&#123; <span class="hljs-comment">//assert 0,n</span><br><span class="hljs-title function_ invoke__">reset</span>();<br><span class="hljs-keyword">int</span> clock=<span class="hljs-number">0</span>;<br><span class="hljs-keyword">int</span> v=s; <span class="hljs-comment">//初始化</span><br><span class="hljs-keyword">do</span><br>    <span class="hljs-keyword">if</span> (UNDISCOVERED == <span class="hljs-title function_ invoke__">status</span>(v))<span class="hljs-comment">// 一旦遇到尚未发现的顶点</span><br>        <span class="hljs-title function_ invoke__">BFS</span>(v,clock);<br><span class="hljs-keyword">while</span> (s !=(v=(++v %n))<span class="hljs-comment">// 按照序号检查</span><br><br><span class="hljs-keyword">void</span> <span class="hljs-title class_">Graph</span>::<span class="hljs-title function_ invoke__">BFS</span>(<span class="hljs-keyword">int</span> v, <span class="hljs-keyword">int</span>&amp; clock)&#123;<br>    Queue Q;<span class="hljs-comment">//辅助队列</span><br>    <span class="hljs-title function_ invoke__">status</span>(V)=DISCOVERED;<br>    Q.<span class="hljs-title function_ invoke__">enqueue</span>(v);<span class="hljs-comment">//初始化起点</span><br>    <span class="hljs-keyword">while</span>(!Q.<span class="hljs-keyword">empty</span>())&#123;<br>        <span class="hljs-keyword">int</span> v=Q.<span class="hljs-title function_ invoke__">dequeue</span>();<br>        <span class="hljs-title function_ invoke__">dTime</span>(v)=++clock;<span class="hljs-comment">//取出队首顶点v</span><br>        <span class="hljs-keyword">for</span>(u=<span class="hljs-title function_ invoke__">firstNbr</span>(v);-<span class="hljs-number">1</span>&lt;u;u=<span class="hljs-title function_ invoke__">nextNbr</span>(v,u))<br>            <span class="hljs-keyword">if</span>(<span class="hljs-title function_ invoke__">status</span>(u)==UNDISCOVERED)&#123;<br>                <span class="hljs-title function_ invoke__">status</span>(u)=DSICOVERED;<br>                Q.<span class="hljs-title function_ invoke__">enqueue</span>(u);<span class="hljs-comment">//发现顶点</span><br>                <span class="hljs-title function_ invoke__">type</span>(v,u)=TREE;<br>                <span class="hljs-built_in">parent</span>(u)=v;<br>            &#125;<span class="hljs-keyword">else</span><br>                <span class="hljs-title function_ invoke__">type</span>(v,u)=CROSS;<br>    &#125;<br>    <span class="hljs-title function_ invoke__">status</span>(v)=VISITED<br>&#125;<br><br>&#125;<br></code></pre></td></tr></table></figure>
 
 <p>### 1.5.2 深度优先搜索 depth-first-search，DFS 优先选取最后一个被访问到的顶点的邻居</p>
 <p>以顶点s为基点的DFS搜索，首先访问顶点s，再从s所有尚未访问到的邻居中任取其一，并以之为基点，递归地执行DFS搜索，故各顶点被访问到的次序，类似与树的先序遍历，而各顶点被访问完毕的次序，则类似于树的后序遍历</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-eca9e84f77339f9de049189d47825e0c_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <h2 id="0x02-交通运筹学中的图"><a href="#0x02-交通运筹学中的图" class="headerlink" title="0x02 交通运筹学中的图"></a>0x02 交通运筹学中的图</h2><h2 id="2-1-交通中图的例子"><a href="#2-1-交通中图的例子" class="headerlink" title="2.1 交通中图的例子"></a>2.1 交通中图的例子</h2><ul>
 <li>轨道交通中的图</li>
 </ul>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-09530d19000494ddc864f0f2cb72f574_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <ul>
 <li>18世纪哥尼斯堡城的，普雷格尔的两岸和河中两个岛之前有七座桥</li>
 </ul>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-c2e79f28ed745cbf0dadb6161cc3e928_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <ul>
 <li>经典的收发问题</li>
 </ul>
@@ -445,7 +417,6 @@
 <li>同构图，如下图，顶点和边是相等的，由于同构图被认为是相同的，这就给我们在网络规划中建立网络模型带来许多方便，当我们使用几何图来构建网络模型时，点的位置可以任意布置。边的长短曲直可以任意，因此需要尽量设计这种反应问题清晰、简练的几何图</li>
 </ul>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-3c5062b5717ce3b3a4f34da227125fcc_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <ul>
 <li>链，若Q是有向图D的基本图G中的一条链，则Q为D的一条链</li>
 <li>初等链，若Q是有向图D的基本图G的一条初等链，则Q被称为D的一条初等链</li>
@@ -455,15 +426,12 @@
 </ul>
 <h2 id="2-4-基本概念–矩阵表示"><a href="#2-4-基本概念–矩阵表示" class="headerlink" title="2.4 基本概念–矩阵表示"></a>2.4 基本概念–矩阵表示</h2><p>关联矩阵，行表示顶点，列表示边，使用1表示是否链接</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-7a527be03926e147f04d538ca5bdd4ab_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>邻接矩阵，行表示顶点，列表示顶点，使用数目表示两个顶点之间的链接数量</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-9276e9a3f616942d0d5033def810d71e_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <h2 id="2-5-树"><a href="#2-5-树" class="headerlink" title="2.5 树"></a>2.5 树</h2><p>不做赘述</p>
 <h2 id="0x03-数据结构中图的应用"><a href="#0x03-数据结构中图的应用" class="headerlink" title="0x03 数据结构中图的应用"></a>0x03 数据结构中图的应用</h2><h2 id="3-1-拓扑排序（topological-sorting）"><a href="#3-1-拓扑排序（topological-sorting）" class="headerlink" title="3.1 拓扑排序（topological sorting）"></a>3.1 拓扑排序（topological sorting）</h2><p>以教材的编写实际问题为例子，作者可以借助有向图的结构整理出相关知识点之间的依赖关系，因向量是散列表和查找表的基础知识点，等等得到一份有向图，在这个基础上如何将这个有向图（undirected graph）来得到具有前端的顺序的额拓扑排序（topological sorting）</p>
 <p>相容：每一个顶点都不会通过边，指向其在此序列中的前驱顶点，这样的一个线性序列，称作原图的拓扑序列</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-f6f5a16c8a9aade41e700382fc170cc8_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>针对有向无环图（directed noloop graph），问题在于topological sorting是否必然存在，如果存在是否唯一？</p>
 <p>同理，有限偏序集中也必然存在极小元素（同样，未必唯一）。该元素作为顶点，出度必然 为零比如图6.10(b)中的顶点D和F。而在对有向无环图的DFS搜索中，首先因访问完成而转 换至VISITED状态的顶点m，也必然具有这一性质；反之亦然。</p>
 <p>166</p>
@@ -471,7 +439,6 @@
 <p>此外，DFS搜索善于检测环路的特性，恰好可以用来判别输入是否为有向无环图。具体地， 搜索过程中一旦发现后向边，即可终止算法并报告“因非DAG而无法拓扑排序”。</p>
 <h2 id="3-2-双连通域分解"><a href="#3-2-双连通域分解" class="headerlink" title="3.2 双连通域分解"></a>3.2 双连通域分解</h2><p>考查无向图G。若删除顶点v后G所包含的连通域增多，则v称作切割节点（cut vertex）或 关节点（articulation point）。如图6.13中的C即是一个关节点它的删除将导致连通域 增加两块。反之，不含任何关节点的图称作双连通图。任一无向图都可视作由若干个极大的双连 通子图组合而成，这样的每一子图都称作原图的一个双连通域（bi-connected component）。 例如图6.14(a)中的无向图，可分解为如图(b)所示的三个双连通域。</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-79e89290433cfffdbb4064dd9cbe4e39_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <h2 id="3-3-优先级搜索"><a href="#3-3-优先级搜索" class="headerlink" title="3.3 优先级搜索"></a>3.3 优先级搜索</h2><p>上面的图搜索应用虽然各有特点，但是其基本框架缺基本相似，总体而言都是通过迭代逐步发现各顶点，将其纳入遍历树中并做相应处理，同时根据应用问题的需求适当给出解答，各算法在功能上的差异，主要体现在每一步迭代中对新顶点的选取策略不同，比如BFS搜索会优先考察更早被发现的顶点，而DFS会更侧重于最后被发现的顶点</p>
 <p>总结上述策略，可以看出其本质上是给所有顶点赋予不同的优先级，随着算法的推进不断调整，而每一步迭代所选取的顶点都是当时的优先级最高者，按照这样的理解，可以将BFS和DFS纳入统一的框架，称为PFS（priority-first search）</p>
 <p>在实际应用中，引导优化方向的指标，往往对应于某种有限的资源或成本（比如通讯带宽、机票价格等）因此这里不妨约定优先级越大顶点的优先级越低</p>
@@ -499,22 +466,18 @@
 <li>网络流</li>
 </ul>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-8066d8f9dfd90a17d86d80091faabaf5_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <ul>
 <li>割</li>
 </ul>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-dc151c272ee97c94f688589124d836f0_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <ul>
 <li>最小割</li>
 </ul>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-535005f5498a0f3c725c00cddfe32c1c_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <ul>
 <li>最大流</li>
 </ul>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-0d50fecaa4587ff1399b17cc5424f56b_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <h2 id="4-7-最大流（4-6）"><a href="#4-7-最大流（4-6）" class="headerlink" title="4.7 最大流（4.6）"></a>4.7 最大流（4.6）</h2><h2 id="4-8-最小代价流问题（4-6）"><a href="#4-8-最小代价流问题（4-6）" class="headerlink" title="4.8 最小代价流问题（4.6）"></a>4.8 最小代价流问题（4.6）</h2>
                 
               </div>
@@ -771,7 +734,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -825,21 +788,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/d416a183.html","description":"二叉树中三种遍历方式：前序遍历、后序遍历和中序遍历；在普通二叉搜索树中的搜索search、插入insert、删除remove中的算法效率或者说复杂度和树的深度有关。因此在树的等价交换和基本操作的基础上，提出了平衡二叉树（BBST，Balanced binary search tree）的概念，由此延伸得到AV","headline":"数据结构和算法设计 Vol3","mainEntityOfPage":"https://blog.tjdata.site/posts/d416a183.html","datePublished":"2024-04-29T08:38:44.000Z","dateModified":"2026-12-13T08:59:51.284Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/d416a183.html"/>
   
@@ -21,33 +25,21 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="二叉树中三种遍历方式：前序遍历、后序遍历和中序遍历；在普通二叉搜索树中的搜索search、插入insert、删除remove中的算法效率或者说复杂度和树的深度有关。因此在树的等价交换和基本操作的基础上，提出了平衡二叉树（BBST，Balanced binary search tree）的概念，由此延伸得到AVL、伸展树（Splay tree）、B树、红黑树、KD-树的概念，并可以看到这些在实际生活">
+    <meta name="description" content="二叉树中三种遍历方式：前序遍历、后序遍历和中序遍历；在普通二叉搜索树中的搜索search、插入insert、删除remove中的算法效率或者说复杂度和树的深度有关。因此在树的等价交换和基本操作的基础上，提出了平衡二叉树（BBST，Balanced binary search tree）的概念，由此延伸得到AV">
 <meta property="og:type" content="article">
-<meta property="og:title" content="数据结构和算法设计 Vol3">
+<meta property="og:title" content="数据结构和算法设计 Vol3 - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/d416a183.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="二叉树中三种遍历方式：前序遍历、后序遍历和中序遍历；在普通二叉搜索树中的搜索search、插入insert、删除remove中的算法效率或者说复杂度和树的深度有关。因此在树的等价交换和基本操作的基础上，提出了平衡二叉树（BBST，Balanced binary search tree）的概念，由此延伸得到AVL、伸展树（Splay tree）、B树、红黑树、KD-树的概念，并可以看到这些在实际生活">
+<meta property="og:description" content="二叉树中三种遍历方式：前序遍历、后序遍历和中序遍历；在普通二叉搜索树中的搜索search、插入insert、删除remove中的算法效率或者说复杂度和树的深度有关。因此在树的等价交换和基本操作的基础上，提出了平衡二叉树（BBST，Balanced binary search tree）的概念，由此延伸得到AV">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-e034dd6b3af2fa7a976adbb6b61ca50c_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-acad6074bf8ffd1f320a402499d4aa4c_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-a22dbcfb4b387c3184bec913ea3f211c_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-5d9253a7a9325895531537614c476ca3_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-953b2444f355cac74f23b59085acb090_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-cf8df58728c8ca6daf5e39e9a305684e_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-4503e8914079cf613df6dd7a1b23740b_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-b5608983626d2ddc209de34cfda228e8_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-eee0f2d5e3d18221f28f22575828bdd5_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-629e73c3dde09316fc07a5325b8b2d15_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-a1e602f68196efaecacdfd80cc9e558e_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-ebb252aab56216a47855577065619060_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-5384ce42123e409bad5fc4f0d6a1e58b_1440w.jpg">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T08:38:44.000Z">
-<meta property="article:modified_time" content="2024-04-29T08:54:05.000Z">
+<meta property="article:modified_time" content="2026-12-13T08:59:51.284Z">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="数据结构">
 <meta property="article:tag" content="算法设计">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-e034dd6b3af2fa7a976adbb6b61ca50c_1440w.jpg">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -88,11 +80,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -140,13 +136,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -167,6 +160,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -239,21 +244,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="数据结构和算法设计 Vol3"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>数据结构和算法设计 Vol3</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -271,7 +267,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          4.4k 字
+          4.2k 字
         
       </span>
     
@@ -282,7 +278,7 @@
         
         
         
-          37 分钟
+          36 分钟
         
       </span>
     
@@ -300,15 +296,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -328,7 +317,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">数据结构和算法设计 Vol3</h1>
+
             
             
               <div class="markdown-body">
@@ -337,7 +326,6 @@
 <h2 id="0x01-二叉树的遍历traversal"><a href="#0x01-二叉树的遍历traversal" class="headerlink" title="0x01 二叉树的遍历traversal"></a>0x01 二叉树的遍历traversal</h2><p>对二叉树的访问可以抽象为如下形式：按照某种约定的次序，对节点访问且仅一次。遍历之于二叉树的意义，同样在于为相关算法的实现提供通用的框架，此外这一过程等效于将半线性的树形结构转换为线性结构，但是二叉树不在属于线性结构，因此遍历过程更为复杂。</p>
 <h3 id="1-1-递归式遍历-recursively-traversal"><a href="#1-1-递归式遍历-recursively-traversal" class="headerlink" title="1.1 递归式遍历 recursively traversal"></a>1.1 递归式遍历 recursively traversal</h3><p>二叉树本身并不具有天然的全局次序，故为实现遍历，首选需要在各节点与其孩子之间约定某种局部次序，从而间接定义全局次序。分为左（L，left）、右（R，right）、节点（R，root），因此分为VLR、LVR、LRV三中心选择，也就是先序遍历（preorder）、中序遍历（inorder）、后序遍历（postorder）</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-e034dd6b3af2fa7a976adbb6b61ca50c_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <ul>
 <li>先序遍历（preorder）</li>
 </ul>
@@ -346,23 +334,19 @@
 <figure class="highlight scss"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs scss">def <span class="hljs-built_in">travPre_R</span>(set,visit):<br>    <span class="hljs-built_in">if</span>(!x) return;<br>    <span class="hljs-built_in">visit</span>(x.data);<br>    <span class="hljs-built_in">travPre_R</span>(X.lc,visit)<br>    <span class="hljs-built_in">travPre_R</span>(x.rc,visit)<br></code></pre></td></tr></table></figure>
 
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-acad6074bf8ffd1f320a402499d4aa4c_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <ul>
 <li>中序遍历（inorder）</li>
 </ul>
 <p>各节点在中序遍历序列中</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-a22dbcfb4b387c3184bec913ea3f211c_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <ul>
 <li>后序遍历（postorder）</li>
 </ul>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-5d9253a7a9325895531537614c476ca3_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>递归遍历算法和迭代遍历算法都需要渐进的线性时间，而且相对而言，前者更加简明；但是迭代算法的时间和空间复杂度的常系数相比较递归更小，同时从迭代遍历完成可以加深对相关过程和技巧的理解</p>
 <h3 id="1-2-递归式遍历-recursively-traversal"><a href="#1-2-递归式遍历-recursively-traversal" class="headerlink" title="1.2 递归式遍历 recursively traversal"></a>1.2 递归式遍历 recursively traversal</h3><p>比较难，但可以加深理解</p>
 <p>先序遍历可以分解为两段，沿着最左侧通路自上而下的访问各节点，以及自底向上遍历的对应右子树</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-953b2444f355cac74f23b59085acb090_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <h3 id="1-3-一些算法的实现"><a href="#1-3-一些算法的实现" class="headerlink" title="1.3 一些算法的实现"></a>1.3 一些算法的实现</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-comment"># Definition for a binary tree node.</span><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">TreeNode</span>:<br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, val=<span class="hljs-number">0</span>, left=<span class="hljs-literal">None</span>, right=<span class="hljs-literal">None</span></span>):<br>        <span class="hljs-variable language_">self</span>.val = val<br>        <span class="hljs-variable language_">self</span>.left = left<br>        <span class="hljs-variable language_">self</span>.right = right<br><br><span class="hljs-comment"># 题目debug地址：https://leetcode-cn.com/problems/binary-tree-inorder-traversal/</span><br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:<br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">inorderTraversal</span>(<span class="hljs-params">self, root</span>):<br>        <span class="hljs-string">&#x27;&#x27;&#x27;</span><br><span class="hljs-string">        题目描述：给定一个二叉树的根节点root，返回它的中序遍历</span><br><span class="hljs-string">        二叉树的遍历分为深度遍历和广度遍历</span><br><span class="hljs-string">        深度遍历分为前序、中序和后序三种遍历方法</span><br><span class="hljs-string">        - 前序，根节点、左子树、右子树</span><br><span class="hljs-string">        - 中序，左子树、根节点、右子树</span><br><span class="hljs-string">        - 后序，左子树、右子树、根节点</span><br><span class="hljs-string">        广度遍历就是常说的层次遍历的方法</span><br><span class="hljs-string"></span><br><span class="hljs-string"></span><br><span class="hljs-string">        :param root:</span><br><span class="hljs-string">        :return:</span><br><span class="hljs-string">        &#x27;&#x27;&#x27;</span><br>        stack,ret=[],[]<br>        <span class="hljs-comment"># 设计一个栈作为中间变量</span><br>        <span class="hljs-comment"># ret为最终结果</span><br>        cur=root <span class="hljs-comment"># 初始化最初的值为cur</span><br>        <span class="hljs-keyword">while</span> stack <span class="hljs-keyword">or</span> cur:<br>            <span class="hljs-comment"># 当stack为空并且cur为空停止，也就是所有都遍历完，同时也不存在左子树</span><br>            <span class="hljs-keyword">if</span> cur:<br>                <span class="hljs-comment"># 如果当前节点非空，则取这个节点到stack中</span><br>                <span class="hljs-comment"># 将当前节点设置为节点的left node</span><br>                stack.append(cur)<br>                cur=cur.left<br>            <span class="hljs-keyword">else</span>:<br>                <span class="hljs-comment"># 如果stack非空，但是当前节点为空。说明遍历到最左边的</span><br>                <span class="hljs-comment"># 取当前节点的上一个</span><br>                cur=stack.pop()<br>                ret.append(cur.val)<br>                cur=cur.right<br>        <span class="hljs-keyword">return</span> ret<br></code></pre></td></tr></table></figure>
 
 <h2 id="0x02-二叉搜索树（Binary-Search-tree"><a href="#0x02-二叉搜索树（Binary-Search-tree" class="headerlink" title="0x02 二叉搜索树（Binary Search tree)"></a>0x02 二叉搜索树（Binary Search tree)</h2><p>二叉搜索树是满足顺序性的二叉树</p>
@@ -370,7 +354,6 @@
 <p> 任一节点r的左右子树中，所有的节点（若存在）均不大于（不小于）r 为回避边界情况，暂定假设所有节点不想等，因此可以简化为 任意节点r的左（右）子树中，所有的节点（若存在）均小于（大于）r </p>
 </blockquote>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-cf8df58728c8ca6daf5e39e9a305684e_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>从本章开始，讨论的重点将逐步转向查找技术，实际上在之前的章节已经就此做过一些讨论，比如在vector和list等结果中，已经给出了对应的ADT结构，但是遗憾的是这种接口的效率无法令人满意。</p>
 <p>比如vector向量模版，针对无序和有序向量的查找提供了find()和search（）接口。前者的实现策略是将目标对象与向量存放的对象逐个对比，硬刺需要O(n)时间，后者利用二分查找策略可以确保O(logN)时间内完成单次查找，但是一旦向量本身需要修改，无论是插入还是删除，在最坏情况下每次需要O（n）的时间。</p>
 <p>所以对于线性结构来说，既要求对象集合的组成可以高效率地动态调整，同时也要求能够高效率查找，lInear data structure很难胜任，<strong>那么高效率的动态修改和高效率的静态查找能否同时兼顾，如有可能又应该采用什么样的数据结构？</strong></p>
@@ -379,20 +362,16 @@
 <p> 本章首先介绍树式查找的总体构思、基本算法以及数据结构，通过对二分查找策略的抽象与推广来定义并实现二叉搜索树（Binary search tree)结构，虽然在最坏情况下渐进时间复杂度与之前并无实质性改变，但是这给出来一种基于半线性的树形结构。 之后提出理想平衡和适度平衡等概念，并相应引入和实现AVL树这种典型的平衡二叉搜索树（Balanced binary search tree)，借助精巧的平衡调整算法，AVL树可以保证即使在最坏情况下，单次动态修改和静态查找也可以在O(logN)的时间内完成，在之后的选择中给出balanced m-way search trees </p>
 </blockquote>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-4503e8914079cf613df6dd7a1b23740b_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <h3 id="2-1-查找算法（Search）"><a href="#2-1-查找算法（Search）" class="headerlink" title="2.1 查找算法（Search）"></a>2.1 查找算法（Search）</h3><p>采用减而治之的思路与策略，执行的过程可以描述为</p>
 <p>从树根出发，逐步缩小查找范围，直到发现目标或缩小到空树。节点的插入和删除操作，都需要首先调用查找算法，并根据查找结果确定后序的处理方式，因此这里引用方式传递子树根节点，为后续操作提供必要的信息</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-b5608983626d2ddc209de34cfda228e8_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>效率：在二叉搜索树的每一层，查找算法至多访问一个节点，且只需常数时间，因此总体所需要时间应线性正比于查找路径的长度，或最终返回节点的深度，在最坏的情况下可以达到\omiga n的复杂度；由此我们得到汽水，若要控制单次查找在最坏情况下的运行时间，需要从二叉搜索树的高度入手，后面讨论的平衡二叉搜索树正是基于这个思路的改进</p>
 <h3 id="2-2-插入算法（Insert）"><a href="#2-2-插入算法（Insert）" class="headerlink" title="2.2 插入算法（Insert）"></a>2.2 插入算法（Insert）</h3><p>一般在二叉搜索树中插入新节点e的过程，可以描述为函数insert(): 它的过程是首先调用search() 查找e，如果返回位置非空，则说明已有雷同节点从，插入操作失败，否则x必然是_hot节点的某一个空孩子，于是创建这个孩子并存入e，之后更新全树的规模记录，并调用updateHeightAbove（）来更新x和历代祖先的高度</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-eee0f2d5e3d18221f28f22575828bdd5_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p><strong>效率</strong>： 主要小孩在对算法search()和updateHeightAbove()的调用，时间复杂度同样取决与新节点的深度，在最坏情况下不超过全树的高度</p>
 <h3 id="2-3-删除算法（Remove）"><a href="#2-3-删除算法（Remove）" class="headerlink" title="2.3 删除算法（Remove）"></a>2.3 删除算法（Remove）</h3><p>从二叉搜索树中删除节点，首先需要调用BST::search（）来判断目标点是否的确存在树中，如果存在则需要返回其位置，方能对其进行具体实施删除操作，在删除的过程中分为单分支情况和双分支情况</p>
 <p><strong>效率</strong>： 删除操作所需要的时间主要消耗在对search()、succ（）和updateHeightAbove（） 的调用，在树中的任何高度，它们都至多消耗O（1）时间，故总体的渐进时间复杂度也不会超过全树的高度</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-629e73c3dde09316fc07a5325b8b2d15_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <h2 id="0x03-平衡二叉搜索树（Balanced-binary-search-tree）"><a href="#0x03-平衡二叉搜索树（Balanced-binary-search-tree）" class="headerlink" title="0x03 平衡二叉搜索树（Balanced binary search tree）"></a>0x03 平衡二叉搜索树（Balanced binary search tree）</h2><h3 id="3-1-树高和性能"><a href="#3-1-树高和性能" class="headerlink" title="3.1 树高和性能"></a>3.1 树高和性能</h3><p>根据对二叉搜索树的实现与分析，search()、insert()和remove（）等主要接口的运行时间，均线性正比于二叉搜索树的高度，在最坏情况下，二叉搜索树可能彻底退化为列表，此时查找效率甚至会降低O(n)，因此如果不能有效控制树高，实际性能比之前的向量和列表并没有明显的区别。</p>
 <p>为了描述出现这种最坏的情况的概率，这里使用平均复杂度的概念来看二叉搜索树的性能，使用两种常见的随机统计口径来进行分析</p>
 <ul>
@@ -415,7 +394,6 @@
 <p>虽然二叉搜索树可以转换为理想平衡的完全二叉树，但是这种转换也是需要时间的，如何实现这种局部失衡的调整的同时来保证修复的速度？</p>
 <h3 id="3-4-旋转调整"><a href="#3-4-旋转调整" class="headerlink" title="3.4 旋转调整"></a>3.4 旋转调整</h3><p>最基本的修复手段就是通过围绕特定节点的选装来实现等价前提下的局部拓扑调整，也就是单旋和双旋，zig和zag</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-a1e602f68196efaecacdfd80cc9e558e_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>zig和zag均属于局部操作，仅涉及常熟个节点及其之间的链接关系，故可以在常数时间内完成，在后面实现各种二叉搜索数平衡化算法是支撑性的基本操作。</p>
 <h2 id="0x04-平衡二叉搜索树（BBST，Balanced-binary-search-tree）的总结"><a href="#0x04-平衡二叉搜索树（BBST，Balanced-binary-search-tree）的总结" class="headerlink" title="0x04 平衡二叉搜索树（BBST，Balanced binary search tree）的总结"></a>0x04 平衡二叉搜索树（BBST，Balanced binary search tree）的总结</h2><p>本来直接看AVL的，但是由于太难了，不如在此对这一类的平衡二叉搜索树做一个总结，防止以后概念的混淆，同时在学习这些BBST的时候要注意基本概念产生的树的深度和算法（基本操作insert()、remove()、search() 之间的关</p>
 <ul>
@@ -427,7 +405,6 @@
 </ul>
 <h3 id="4-1-AVL树"><a href="#4-1-AVL树" class="headerlink" title="4.1 AVL树"></a>4.1 AVL树</h3><p>在二叉查找树中，任一节点对应的两棵子树的最大高度差为 1，这样的二叉查找树称为平衡二叉树</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-ebb252aab56216a47855577065619060_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>特点：</p>
 <p>尽管可以保证最坏情况下的单次操作速度，但需在节点中嵌入平衡因子等标识；更重要的是，删除操作之后的重平衡可能需做多 达(logn)次旋转，从而频繁地导致全树整体拓扑结构的大幅度变化。</p>
 <p>保持树平衡的目的是可以控制查找、插入和删除在平均和最坏情况下的时间复杂度都是O(log n)，相比普通二叉树最坏情况的时间复杂度是 O(n) ，AVL树把最坏情况的复杂度控制在可接受范围，非常合适对算法执行时间敏感类的应用。</p>
@@ -443,7 +420,6 @@
 <p>而节点的路径长度决定着对节点的查询效率，这样我们确保了，最坏情况下的查找、插入、删除操作的时间复杂度不超过O(log n)，并且有较高的插入和删除效率。</p>
 <h3 id="4-5-KD-树结构"><a href="#4-5-KD-树结构" class="headerlink" title="4.5 KD-树结构"></a>4.5 KD-树结构</h3><p>需要在理解多维查询的基础上查询</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-5384ce42123e409bad5fc4f0d6a1e58b_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>添加图片注释，不超过 140 字（可选）</p>
 <p>循着上一节采用平衡二叉搜索树实现一维查询的构思，可以将待查询的二维点集组织为所谓 的kd-树（kd-tree）⑥结构。在任何的维度下，kd-树都是一棵递归定义的平衡二叉搜索树。</p>
 
                 
@@ -703,7 +679,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -757,21 +733,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/f91d2a02.html","description":"目标是明白RL中的一些定义（definition）和记号（notation），主要是从MDP的定义，然后模仿学习（Imitation learning）和$\\epsilon$-greedy 学习的角度介绍了强化学习中的case 0x01 Definition of Sequential decision pr","headline":"CS285 动手学强化学习 Vol2 ｜ 行为克隆","mainEntityOfPage":"https://blog.tjdata.site/posts/f91d2a02.html","datePublished":"2024-04-29T09:14:06.000Z","dateModified":"2026-12-13T08:59:51.266Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/f91d2a02.html"/>
   
@@ -21,28 +25,23 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="目标是明白RL中的一些定义（definition）和记号（notation），主要是从MDP的定义，然后模仿学习（Imitation learning）和$\epsilon$-greedy 学习的角度介绍了强化学习中的case 0x01 Definition of Sequential decision problem1.1 概率论关于概率论的记号，与研一课程《应用统计》不一样。我猜想多是具有另外">
+    <meta name="description" content="目标是明白RL中的一些定义（definition）和记号（notation），主要是从MDP的定义，然后模仿学习（Imitation learning）和$\epsilon$-greedy 学习的角度介绍了强化学习中的case 0x01 Definition of Sequential decision pr">
 <meta property="og:type" content="article">
-<meta property="og:title" content="CS285 动手学强化学习 Vol2 ｜ 行为克隆">
+<meta property="og:title" content="CS285 动手学强化学习 Vol2 ｜ 行为克隆 - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/f91d2a02.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="目标是明白RL中的一些定义（definition）和记号（notation），主要是从MDP的定义，然后模仿学习（Imitation learning）和$\epsilon$-greedy 学习的角度介绍了强化学习中的case 0x01 Definition of Sequential decision problem1.1 概率论关于概率论的记号，与研一课程《应用统计》不一样。我猜想多是具有另外">
+<meta property="og:description" content="目标是明白RL中的一些定义（definition）和记号（notation），主要是从MDP的定义，然后模仿学习（Imitation learning）和$\epsilon$-greedy 学习的角度介绍了强化学习中的case 0x01 Definition of Sequential decision pr">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-a0d841a06baab792fc426f4fc43be778_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-38d4d39342882e3ac031339af4c04a6d_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-76fb851f4b6e2f3ab63a30888b9dd6dc_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-36f4115a54d2f615fcf2c58774f449ab_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-7f16838a6bc80679b3114c0d64890f8a_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-19ae0ebf6d7173799524279d4076f973_1440w.jpg">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T09:14:06.000Z">
-<meta property="article:modified_time" content="2024-04-29T11:45:10.000Z">
+<meta property="article:modified_time" content="2026-12-13T08:59:51.266Z">
 <meta property="article:author" content="chenlongxu">
-<meta property="article:tag" content="深度学习">
-<meta property="article:tag" content="强化学习">
-<meta property="article:tag" content="CS285">
 <meta property="article:tag" content="行为克隆">
+<meta property="article:tag" content="CS285">
+<meta property="article:tag" content="强化学习">
+<meta property="article:tag" content="深度学习">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-a0d841a06baab792fc426f4fc43be778_1440w.jpg">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -83,11 +82,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -135,13 +138,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -162,6 +162,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -234,21 +246,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="CS285 动手学强化学习 Vol2 ｜ 行为克隆"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>CS285 动手学强化学习 Vol2 ｜ 行为克隆</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -295,15 +298,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -323,7 +319,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">CS285 动手学强化学习 Vol2 ｜ 行为克隆</h1>
+
             
             
               <div class="markdown-body">
@@ -345,7 +341,6 @@
 </ol>
 <p>在不明白目标情况下，不如去看一种简单的方式是如何学习的</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-a0d841a06baab792fc426f4fc43be778_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024152834540</p>
 <p>PS：强化学习的记号通常认为是研究运筹或动态规划（Dynamic programming）的Richard Bellman和研究自动控制的Lev Pontryagin不同的发展。</p>
 <h3 id="0x02-Imitation-Learning"><a href="#0x02-Imitation-Learning" class="headerlink" title="0x02 Imitation Learning"></a><strong>0x02 Imitation Learning</strong></h3><p>在Lecture01中虽然对比了强化学习（reinforcement learning）与监督学习（supervised learning）之间的差别，但是我们依旧会发现两者之间相似的地方</p>
 <p><strong>给出一个state或者observation，来输出一个action</strong></p>
@@ -363,11 +358,9 @@
 <p><strong>Does it ok？yes，but more data</strong></p>
 <p>但是在具有很多数据的情况下是可以实现的，比如*<strong>*</strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1604.07316"><strong>End to End Learning for Self-Driving Cars</strong></a><strong>文章中收集了足够多的数据来实现运行的稳定性</strong></p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-76fb851f4b6e2f3ab63a30888b9dd6dc_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024152923468</p>
 <p><strong>How we make it more offen？</strong></p>
 <p>我们分析之间之前不同 trajectory产生偏差的原因是由于$p_{data}(o_t)!&#x3D;p_{\pi_{\theta}}(o_t)$,因此我们希望用某种方式来保证，因此可以使用 DAgger（Dataset Aggregation）：</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-36f4115a54d2f615fcf2c58774f449ab_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024152938796</p>
 <p>但是第一点：人工标记本身就不可靠，因为我们在相同的场景下也会出现不同的行为，同时我们的动作会和一定的记忆有关；第二点我们在复杂场景中很难准确给出新的state的action，所以本质上我们依旧需要学习机器，我们需要序列学习的概念</p>
 <p>当然我们可以使用CNN+RNN的特点，他们依旧只是复杂的模仿学习，并没有解决分布不匹配的问题。总是我们用DAgger来解决这样的问题，依旧只是在特定场景下具有可能性。</p>
 <h3 id="0x03-A-little-bit-of-theory-for-imitation-learning"><a href="#0x03-A-little-bit-of-theory-for-imitation-learning" class="headerlink" title="0x03 A little bit of theory for imitation learning"></a><strong>0x03 A little bit of theory</strong> for imitation learning</h3><p><strong>可以不看，因为看不懂！</strong></p>
@@ -377,12 +370,10 @@
 <p>$r(s,a)&#x3D;log p(a&#x3D;\pi^*_{\theta}(s))$y</p>
 <p>因此在采样错误率低于一定程度之下，我们可以得到</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-7f16838a6bc80679b3114c0d64890f8a_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024152956985</p>
 <p>改进之后我们有需要其他的方式来学习，这种主要是生成模型了～</p>
 <h3 id="3-1-生成对抗模型学习（generative-adverbial-imitation-learning）"><a href="#3-1-生成对抗模型学习（generative-adverbial-imitation-learning）" class="headerlink" title="3.1 生成对抗模型学习（generative adverbial imitation learning）"></a>3.1 生成对抗模型学习（generative adverbial imitation learning）</h3><p>摘自<a target="_blank" rel="noopener" href="https://hrl.boyuai.com/chapter/3/%E6%A8%A1%E4%BB%BF%E5%AD%A6%E4%B9%A0">动手学强化学习</a></p>
 <p>（generative adversarial imitation learning，GAIL）是 2016 年由斯坦福大学研究团队提出的基于生成式对抗网络的模仿学习，它诠释了生成式对抗网络的本质其实就是模仿学习。GAIL 实质上是模仿了专家策略的占用度量即尽量使得策略在环境中的所有状态动作对的占用度量和专家策略的占用度量一致。为了达成这个目标，策略需要和环境进行交互，收集下一个状态的信息并进一步做出动作。这一点和 BC 不同，BC 完全不需要和环境交互。GAIL 算法中有一个判别器和一个策略，策略就相当于是生成式对抗网络中的<strong>生成器</strong>（generator），给定一个状态，策略会输出这个状态下应该采取的动作，而<strong>判别器</strong>（discriminator）将状态动作对作为输入，输出一个 0 到 1 之间的实数，表示判别器认为该状态动作对是来自智能体策略而非专家的概率。判别器的目标是尽量将专家数据的输出靠近 0，将模仿者策略的输出靠近 1，这样就可以将两组数据分辨开来。</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-19ae0ebf6d7173799524279d4076f973_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221024153011985</p>
 <h3 id="0x04-总结"><a href="#0x04-总结" class="headerlink" title="0x04 总结"></a><strong>0x04 总结</strong></h3><p>Lecture02主要还是利用imitation learning介绍了</p>
 <ol>
 <li>监督学习用于强化学习的局限性</li>
@@ -422,13 +413,13 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" class="print-no-link">#深度学习</a>
-      
-        <a href="/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" class="print-no-link">#强化学习</a>
+        <a href="/tags/%E8%A1%8C%E4%B8%BA%E5%85%8B%E9%9A%86/" class="print-no-link">#行为克隆</a>
       
         <a href="/tags/CS285/" class="print-no-link">#CS285</a>
       
-        <a href="/tags/%E8%A1%8C%E4%B8%BA%E5%85%8B%E9%9A%86/" class="print-no-link">#行为克隆</a>
+        <a href="/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" class="print-no-link">#强化学习</a>
+      
+        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" class="print-no-link">#深度学习</a>
       
     </div>
   
@@ -485,9 +476,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/posts/4e932249.html" title="CS285 深度强化学习Vol3 ｜ 整体框架">
+                      <a href="/posts/4e932249.html" title="CS285 强化学习框架：从一次走格子看懂策略、价值与环境">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">CS285 深度强化学习Vol3 ｜ 整体框架</span>
+                        <span class="hidden-mobile">CS285 强化学习框架：从一次走格子看懂策略、价值与环境</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -651,7 +642,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -705,21 +696,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

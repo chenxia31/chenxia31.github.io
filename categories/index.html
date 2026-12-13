@@ -1,15 +1,17 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/categories/"/>
   
@@ -23,11 +25,12 @@
   
     <meta name="description" content="Chenlong 的个人技术博客，分享编程、数据科学、AI 技术实践与学习笔记，涵盖 Python、Hexo、网站架构、机器学习等内容。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="分类">
-<meta property="og:url" content="https://blog.tjdata.site/categories/index.html">
+<meta property="og:title" content="分类 - Chenlong&#39;s blog">
+<meta property="og:url" content="https://blog.tjdata.site/categories/">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
 <meta property="og:description" content="Chenlong 的个人技术博客，分享编程、数据科学、AI 技术实践与学习笔记，涵盖 Python、Hexo、网站架构、机器学习等内容。">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="技术博客">
 <meta property="article:tag" content="Python">
@@ -37,6 +40,7 @@
 <meta property="article:tag" content="编程">
 <meta property="article:tag" content="Hexo">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -71,11 +75,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -123,13 +131,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 60vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -150,6 +155,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -222,27 +239,13 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="分类"></span>
-          
-        </div>
-
-        
-      </div>
-
-      
-    </div>
-  </div>
-</div>
-
+    <div class="mono prompt"><a href="/">~/</a> categories/</div>
+    <h1>分类</h1>
+    
+  
 </div>
 
   </header>
@@ -313,19 +316,19 @@
     
       
       
-        <a href="/posts/29675.html" title="阅读 Casual inference_总结中"
+        <a href="/posts/29675.html" title="因果推断读书笔记（中）"
            class="list-group-item list-group-item-action
            ">
-          <span class="category-post">阅读 Casual inference_总结中</span>
+          <span class="category-post">因果推断读书笔记（中）</span>
         </a>
       
     
       
       
-        <a href="/posts/29337.html" title="阅读 Casual inference 总结上"
+        <a href="/posts/29337.html" title="因果推断读书笔记（上）"
            class="list-group-item list-group-item-action
            ">
-          <span class="category-post">阅读 Casual inference 总结上</span>
+          <span class="category-post">因果推断读书笔记（上）</span>
         </a>
       
     
@@ -513,10 +516,10 @@
     
       
       
-        <a href="/posts/49689.html" title="20206年工作随想_保持生活的热爱"
+        <a href="/posts/49689.html" title="2026 年工作随想：保持生活的热爱"
            class="list-group-item list-group-item-action
            ">
-          <span class="category-post">20206年工作随想_保持生活的热爱</span>
+          <span class="category-post">2026 年工作随想：保持生活的热爱</span>
         </a>
       
     
@@ -585,10 +588,10 @@
     
       
       
-        <a href="/posts/564f7d50.html" title="北京西二旗租房攻略"
+        <a href="/posts/564f7d50.html" title="北京西二旗租房攻略：短租预算与通勤怎么比较"
            class="list-group-item list-group-item-action
            ">
-          <span class="category-post">北京西二旗租房攻略</span>
+          <span class="category-post">北京西二旗租房攻略：短租预算与通勤怎么比较</span>
         </a>
       
     
@@ -876,171 +879,6 @@
     
     <div class="category row nomargin-x">
       <a class="category-item collapsed
-          list-group-item category-item-action col-10 col-md-11 col-xm-11" title="推荐系统"
-        id="heading-b89d9a904b3b7c6f47d8363671ec6140" role="tab" data-toggle="collapse" href="#collapse-b89d9a904b3b7c6f47d8363671ec6140"
-        aria-expanded="false"
-      >
-        推荐系统
-        <span class="list-group-count"></span>
-        <i class="iconfont icon-arrowright"></i>
-      </a>
-      
-        <a href="/categories/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" class="category-count col-2 col-md-1 col-xm-1">
-          <i class="iconfont icon-articles"></i>
-          <span>11</span>
-        </a>
-      
-      <div class="category-collapse collapse " id="collapse-b89d9a904b3b7c6f47d8363671ec6140"
-           role="tabpanel" aria-labelledby="heading-b89d9a904b3b7c6f47d8363671ec6140">
-        
-        
-          
-          
-  <div class="category-post-list">
-    
-    
-  </div>
-
-          
-  
-    
-    
-    
-    <div class="category-sub row nomargin-x">
-      <a class="category-subitem collapsed
-          list-group-item category-item-action col-10 col-md-11 col-xm-11" title="工业架构"
-        id="heading-3d39f7fadaa69b246d0fd7b1517f8999" role="tab" data-toggle="collapse" href="#collapse-3d39f7fadaa69b246d0fd7b1517f8999"
-        aria-expanded="false"
-      >
-        工业架构
-        <span class="list-group-count"></span>
-        <i class="iconfont icon-arrowright"></i>
-      </a>
-      
-        <a href="/categories/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/%E5%B7%A5%E4%B8%9A%E6%9E%B6%E6%9E%84/" class="category-count col-2 col-md-1 col-xm-1">
-          <i class="iconfont icon-articles"></i>
-          <span>11</span>
-        </a>
-      
-      <div class="category-collapse collapse " id="collapse-3d39f7fadaa69b246d0fd7b1517f8999"
-           role="tabpanel" aria-labelledby="heading-3d39f7fadaa69b246d0fd7b1517f8999">
-        
-        
-          
-  <div class="category-post-list">
-    
-    
-      
-      
-        <a href="/posts/recsys-industrial-index.html" title="《推荐系统：工业架构与核心算法》系列"
-           class="list-group-item list-group-item-action
-           ">
-          <span class="category-post">《推荐系统：工业架构与核心算法》系列</span>
-        </a>
-      
-    
-      
-      
-        <a href="/posts/recsys-industrial-02-overview.html" title="《推荐系统：工业架构与核心算法》第1章 推荐系统概述"
-           class="list-group-item list-group-item-action
-           ">
-          <span class="category-post">《推荐系统：工业架构与核心算法》第1章 推荐系统概述</span>
-        </a>
-      
-    
-      
-      
-        <a href="/posts/recsys-industrial-03-architecture.html" title="《推荐系统：工业架构与核心算法》第2章 推荐系统架构"
-           class="list-group-item list-group-item-action
-           ">
-          <span class="category-post">《推荐系统：工业架构与核心算法》第2章 推荐系统架构</span>
-        </a>
-      
-    
-      
-      
-        <a href="/posts/recsys-industrial-05-retrieval.html" title="《推荐系统：工业架构与核心算法》第4章 召回与过滤模块"
-           class="list-group-item list-group-item-action
-           ">
-          <span class="category-post">《推荐系统：工业架构与核心算法》第4章 召回与过滤模块</span>
-        </a>
-      
-    
-      
-      
-        <a href="/posts/recsys-industrial-04-evaluation.html" title="《推荐系统：工业架构与核心算法》第3章 推荐系统评价体系"
-           class="list-group-item list-group-item-action
-           ">
-          <span class="category-post">《推荐系统：工业架构与核心算法》第3章 推荐系统评价体系</span>
-        </a>
-      
-    
-      
-      
-        <a href="/posts/recsys-industrial-06-pre-ranking.html" title="《推荐系统：工业架构与核心算法》第5章 粗排模块"
-           class="list-group-item list-group-item-action
-           ">
-          <span class="category-post">《推荐系统：工业架构与核心算法》第5章 粗排模块</span>
-        </a>
-      
-    
-      
-      
-        <a href="/posts/recsys-industrial-07-ranking.html" title="《推荐系统：工业架构与核心算法》第6章 精排模块"
-           class="list-group-item list-group-item-action
-           ">
-          <span class="category-post">《推荐系统：工业架构与核心算法》第6章 精排模块</span>
-        </a>
-      
-    
-      
-      
-        <a href="/posts/recsys-industrial-01-intro.html" title="《推荐系统：工业架构与核心算法》前言"
-           class="list-group-item list-group-item-action
-           ">
-          <span class="category-post">《推荐系统：工业架构与核心算法》前言</span>
-        </a>
-      
-    
-      
-      
-        <a href="/posts/recsys-industrial-08-re-ranking.html" title="《推荐系统：工业架构与核心算法》第7章 重排模块"
-           class="list-group-item list-group-item-action
-           ">
-          <span class="category-post">《推荐系统：工业架构与核心算法》第7章 重排模块</span>
-        </a>
-      
-    
-      
-      
-        <a href="/posts/recsys-industrial-09-mixing.html" title="《推荐系统：工业架构与核心算法》第8章 混排模块"
-           class="list-group-item list-group-item-action
-           ">
-          <span class="category-post">《推荐系统：工业架构与核心算法》第8章 混排模块</span>
-        </a>
-      
-    
-      
-      
-        <a href="/categories/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/%E5%B7%A5%E4%B8%9A%E6%9E%B6%E6%9E%84/" class="list-group-item list-group-item-action">
-          <span class="category-post">More...</span>
-        </a>
-        
-  </div>
-
-        
-      </div>
-    </div>
-  
-        
-      </div>
-    </div>
-  
-    
-    
-    
-    <div class="category row nomargin-x">
-      <a class="category-item collapsed
           list-group-item category-item-action col-10 col-md-11 col-xm-11" title="交通工程"
         id="heading-c7aea00ba0e6a30cf200f6a13cbb1988" role="tab" data-toggle="collapse" href="#collapse-c7aea00ba0e6a30cf200f6a13cbb1988"
         aria-expanded="false"
@@ -1245,48 +1083,6 @@
     
     <div class="category row nomargin-x">
       <a class="category-item collapsed
-          list-group-item category-item-action col-10 col-md-11 col-xm-11" title="数码折腾"
-        id="heading-932bed6911e6af508a87fbecdcd6d7b6" role="tab" data-toggle="collapse" href="#collapse-932bed6911e6af508a87fbecdcd6d7b6"
-        aria-expanded="false"
-      >
-        数码折腾
-        <span class="list-group-count"></span>
-        <i class="iconfont icon-arrowright"></i>
-      </a>
-      
-        <a href="/categories/%E6%95%B0%E7%A0%81%E6%8A%98%E8%85%BE/" class="category-count col-2 col-md-1 col-xm-1">
-          <i class="iconfont icon-articles"></i>
-          <span>1</span>
-        </a>
-      
-      <div class="category-collapse collapse " id="collapse-932bed6911e6af508a87fbecdcd6d7b6"
-           role="tabpanel" aria-labelledby="heading-932bed6911e6af508a87fbecdcd6d7b6">
-        
-        
-          
-  <div class="category-post-list">
-    
-    
-      
-      
-        <a href="/posts/7318.html" title="苹果 iOS 签名安装全指南：开发者证书拼车、自签 IPA、破解资源站"
-           class="list-group-item list-group-item-action
-           ">
-          <span class="category-post">苹果 iOS 签名安装全指南：开发者证书拼车、自签 IPA、破解资源站</span>
-        </a>
-      
-    
-  </div>
-
-        
-      </div>
-    </div>
-  
-    
-    
-    
-    <div class="category row nomargin-x">
-      <a class="category-item collapsed
           list-group-item category-item-action col-10 col-md-11 col-xm-11" title="书籍阅读"
         id="heading-44100237e2b2102e4dfea2cbf659904f" role="tab" data-toggle="collapse" href="#collapse-44100237e2b2102e4dfea2cbf659904f"
         aria-expanded="false"
@@ -1311,10 +1107,10 @@
     
       
       
-        <a href="/posts/5046688.html" title="《Refactoring UI》：给开发者的界面设计硬规则"
+        <a href="/posts/5046688.html" title="《Refactoring UI》读书笔记：重排一个博客首页"
            class="list-group-item list-group-item-action
            ">
-          <span class="category-post">《Refactoring UI》：给开发者的界面设计硬规则</span>
+          <span class="category-post">《Refactoring UI》读书笔记：重排一个博客首页</span>
         </a>
       
     
@@ -1366,6 +1162,84 @@
       </div>
     </div>
   
+    
+    
+    
+    <div class="category row nomargin-x">
+      <a class="category-item collapsed
+          list-group-item category-item-action col-10 col-md-11 col-xm-11" title="推荐系统"
+        id="heading-b89d9a904b3b7c6f47d8363671ec6140" role="tab" data-toggle="collapse" href="#collapse-b89d9a904b3b7c6f47d8363671ec6140"
+        aria-expanded="false"
+      >
+        推荐系统
+        <span class="list-group-count"></span>
+        <i class="iconfont icon-arrowright"></i>
+      </a>
+      
+        <a href="/categories/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" class="category-count col-2 col-md-1 col-xm-1">
+          <i class="iconfont icon-articles"></i>
+          <span>1</span>
+        </a>
+      
+      <div class="category-collapse collapse " id="collapse-b89d9a904b3b7c6f47d8363671ec6140"
+           role="tabpanel" aria-labelledby="heading-b89d9a904b3b7c6f47d8363671ec6140">
+        
+        
+          
+          
+  <div class="category-post-list">
+    
+    
+  </div>
+
+          
+  
+    
+    
+    
+    <div class="category-sub row nomargin-x">
+      <a class="category-subitem collapsed
+          list-group-item category-item-action col-10 col-md-11 col-xm-11" title="工业架构"
+        id="heading-3d39f7fadaa69b246d0fd7b1517f8999" role="tab" data-toggle="collapse" href="#collapse-3d39f7fadaa69b246d0fd7b1517f8999"
+        aria-expanded="false"
+      >
+        工业架构
+        <span class="list-group-count"></span>
+        <i class="iconfont icon-arrowright"></i>
+      </a>
+      
+        <a href="/categories/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/%E5%B7%A5%E4%B8%9A%E6%9E%B6%E6%9E%84/" class="category-count col-2 col-md-1 col-xm-1">
+          <i class="iconfont icon-articles"></i>
+          <span>1</span>
+        </a>
+      
+      <div class="category-collapse collapse " id="collapse-3d39f7fadaa69b246d0fd7b1517f8999"
+           role="tabpanel" aria-labelledby="heading-3d39f7fadaa69b246d0fd7b1517f8999">
+        
+        
+          
+  <div class="category-post-list">
+    
+    
+      
+      
+        <a href="/posts/recsys-industrial-index.html" title="推荐系统排障笔记：点击率上升，为什么收藏反而少了？"
+           class="list-group-item list-group-item-action
+           ">
+          <span class="category-post">推荐系统排障笔记：点击率上升，为什么收藏反而少了？</span>
+        </a>
+      
+    
+  </div>
+
+        
+      </div>
+    </div>
+  
+        
+      </div>
+    </div>
+  
 </div>
 
 
@@ -1413,7 +1287,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -1467,21 +1341,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/9be9aaa.html","description":"在目前没有足够做的经验或者说是机器学习素养的情况下来看这种文章无疑是一种折磨，因此过一遍概念就over惹，同时记录一下文献管理中的一些经验 01 计算学习理论计算学习理论希望回答 在什么样的条件下成功的学习是可能的 在什么条件下某个特定的学习算法可以保证成功运行 在可能近似正确（probably approx","headline":"CS229机器学习 学习理论总结 ｜Vol9","mainEntityOfPage":"https://blog.tjdata.site/posts/9be9aaa.html","datePublished":"2024-04-29T08:38:38.000Z","dateModified":"2026-12-13T08:59:51.267Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/9be9aaa.html"/>
   
@@ -21,25 +25,21 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="在目前没有足够做的经验或者说是机器学习素养的情况下来看这种文章无疑是一种折磨，因此过一遍概念就over惹，同时记录一下文献管理中的一些经验 01 计算学习理论计算学习理论希望回答  在什么样的条件下成功的学习是可能的 在什么条件下某个特定的学习算法可以保证成功运行  在可能近似正确（probably approximately correct，PAC）下，我们确定若干假设类别，判断它们能否从多项式">
+    <meta name="description" content="在目前没有足够做的经验或者说是机器学习素养的情况下来看这种文章无疑是一种折磨，因此过一遍概念就over惹，同时记录一下文献管理中的一些经验 01 计算学习理论计算学习理论希望回答 在什么样的条件下成功的学习是可能的 在什么条件下某个特定的学习算法可以保证成功运行 在可能近似正确（probably approx">
 <meta property="og:type" content="article">
-<meta property="og:title" content="CS229机器学习 学习理论总结 ｜Vol9">
+<meta property="og:title" content="CS229机器学习 学习理论总结 ｜Vol9 - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/9be9aaa.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="在目前没有足够做的经验或者说是机器学习素养的情况下来看这种文章无疑是一种折磨，因此过一遍概念就over惹，同时记录一下文献管理中的一些经验 01 计算学习理论计算学习理论希望回答  在什么样的条件下成功的学习是可能的 在什么条件下某个特定的学习算法可以保证成功运行  在可能近似正确（probably approximately correct，PAC）下，我们确定若干假设类别，判断它们能否从多项式">
+<meta property="og:description" content="在目前没有足够做的经验或者说是机器学习素养的情况下来看这种文章无疑是一种折磨，因此过一遍概念就over惹，同时记录一下文献管理中的一些经验 01 计算学习理论计算学习理论希望回答 在什么样的条件下成功的学习是可能的 在什么条件下某个特定的学习算法可以保证成功运行 在可能近似正确（probably approx">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-5db0e69419713fe1c2aeac8b36f4e015_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d573fc13effe96fc3442050468ce2da9_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-903182e8c2a0fcf1b4f96a4825753f48_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-87986e8984f280d16b993aa0f44eb883_1440w.jpg">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-38baae2e2c0e9b5c645cbf09588432de_1440w.jpg">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T08:38:38.000Z">
-<meta property="article:modified_time" content="2024-04-29T08:55:09.000Z">
+<meta property="article:modified_time" content="2026-12-13T08:59:51.267Z">
 <meta property="article:author" content="chenlongxu">
-<meta property="article:tag" content="CS229">
 <meta property="article:tag" content="机器学习">
+<meta property="article:tag" content="CS229">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-5db0e69419713fe1c2aeac8b36f4e015_1440w.jpg">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -80,11 +80,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -132,13 +136,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -159,6 +160,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -231,21 +244,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="CS229机器学习 学习理论总结 ｜Vol9"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>CS229机器学习 学习理论总结 ｜Vol9</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -274,7 +278,7 @@
         
         
         
-          11 分钟
+          10 分钟
         
       </span>
     
@@ -292,15 +296,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -320,7 +317,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">CS229机器学习 学习理论总结 ｜Vol9</h1>
+
             
             
               <div class="markdown-body">
@@ -336,7 +333,6 @@
 <p>为了描述学习器L输出的假设h对真实目标的逼近成句，我们定义真实错误率（true error）,注意这里的真实错误率的定义是在整个实例的分布上，而不只是训练样例上，因为它是在实际应用此假设h后遇到的真实错误率</p>
 <p>$error(h)&#x3D;Pr[c(x)~&#x3D;h(x)]$</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-5db0e69419713fe1c2aeac8b36f4e015_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20220403173130140</p>
 <p>这个错误率的分布依赖于未知的概率分布，这个概率分布是和假设空间相关的；另外一方面h对于c的错误率不能直接由学习器观察到</p>
 <p><strong>我们的目的是刻画一个：能够从合理数量的随机抽样训练样例中通过合理的计算来得到一个可靠的假设</strong>，那我们如何来描述这种可学习性？我们当然希望所有的真实错误率都为0，但是这样是不现实的（思维辩证就知道不合适），因此我们可以从这两个角度看</p>
 <ol>
@@ -345,15 +341,11 @@
 </ol>
 <p>一些PAC的定义：</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-d573fc13effe96fc3442050468ce2da9_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20220403175054274</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-903182e8c2a0fcf1b4f96a4825753f48_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20220403175125351</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-87986e8984f280d16b993aa0f44eb883_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20220403175202889</p>
 <p>在PAC学习定义之外，我们可以看出模型的可学习性很大程度由所需要的数据集数量确定，随着问题规模的增长所需要的训练样例的增长被称为该学习问题的样本复杂度（sample complexity）</p>
 <p>对于一个假设空间如何确定和数据集之间的关系，可以用$\epsilon-exhousted$来刻画，表示于训练样例一致的所有假设的真实错误率都恰好小于$\epsilon$</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-38baae2e2c0e9b5c645cbf09588432de_1440w.jpg" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20220403175841000</p>
 <p>由此计算的得到需要的训练实际例子</p>
 <p>$m&gt;&#x3D;1&#x2F;(\epsilon)(In|H|+in(1&#x2F;\sigma ))$</p>
 <p>同样对于一个假设空间的复杂程度，可以使用Vapnik-Chervonenkis维度来证明模型的相关复杂程度</p>
@@ -419,9 +411,9 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/CS229/" class="print-no-link">#CS229</a>
-      
         <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="print-no-link">#机器学习</a>
+      
+        <a href="/tags/CS229/" class="print-no-link">#CS229</a>
       
     </div>
   
@@ -644,7 +636,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -698,21 +690,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

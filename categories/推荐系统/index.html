@@ -1,15 +1,17 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/categories/推荐系统/"/>
   
@@ -21,13 +23,14 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="Chenlong 的个人技术博客，分享编程、数据科学、AI 技术实践与学习笔记，涵盖 Python、Hexo、网站架构、机器学习等内容。">
+    <meta name="description" content="分类 - 推荐系统 · 推荐系统排障笔记：点击率上升，为什么收藏反而少了？">
 <meta property="og:type" content="website">
-<meta property="og:title" content="分类 - 推荐系统">
-<meta property="og:url" content="https://blog.tjdata.site/categories/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/index.html">
+<meta property="og:title" content="分类 - 推荐系统 - Chenlong&#39;s blog">
+<meta property="og:url" content="https://blog.tjdata.site/categories/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="Chenlong 的个人技术博客，分享编程、数据科学、AI 技术实践与学习笔记，涵盖 Python、Hexo、网站架构、机器学习等内容。">
+<meta property="og:description" content="分类 - 推荐系统 · 推荐系统排障笔记：点击率上升，为什么收藏反而少了？">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="技术博客">
 <meta property="article:tag" content="Python">
@@ -37,6 +40,7 @@
 <meta property="article:tag" content="编程">
 <meta property="article:tag" content="Hexo">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -71,11 +75,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -123,13 +131,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 60vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -150,6 +155,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -222,27 +239,13 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="分类 - 推荐系统"></span>
-          
-        </div>
-
-        
-      </div>
-
-      
-    </div>
-  </div>
-</div>
-
+    <div class="mono prompt"><a href="/">~/</a> categories/推荐系统/</div>
+    <h1>分类 - 推荐系统</h1>
+    
+  
 </div>
 
   </header>
@@ -259,7 +262,7 @@
                 
 
 <div class="list-group">
-  <p class="h4">共计 11 篇文章</p>
+  <p class="h4">共计 1 篇文章</p>
   <hr>
   
   
@@ -269,71 +272,11 @@
     
     <a href="/posts/recsys-industrial-index.html" class="list-group-item list-group-item-action">
       <time>07-25</time>
-      <div class="list-group-item-title">《推荐系统：工业架构与核心算法》系列</div>
-    </a>
-  
-    
-    <a href="/posts/recsys-industrial-02-overview.html" class="list-group-item list-group-item-action">
-      <time>07-25</time>
-      <div class="list-group-item-title">《推荐系统：工业架构与核心算法》第1章 推荐系统概述</div>
-    </a>
-  
-    
-    <a href="/posts/recsys-industrial-03-architecture.html" class="list-group-item list-group-item-action">
-      <time>07-25</time>
-      <div class="list-group-item-title">《推荐系统：工业架构与核心算法》第2章 推荐系统架构</div>
-    </a>
-  
-    
-    <a href="/posts/recsys-industrial-05-retrieval.html" class="list-group-item list-group-item-action">
-      <time>07-25</time>
-      <div class="list-group-item-title">《推荐系统：工业架构与核心算法》第4章 召回与过滤模块</div>
-    </a>
-  
-    
-    <a href="/posts/recsys-industrial-04-evaluation.html" class="list-group-item list-group-item-action">
-      <time>07-25</time>
-      <div class="list-group-item-title">《推荐系统：工业架构与核心算法》第3章 推荐系统评价体系</div>
-    </a>
-  
-    
-    <a href="/posts/recsys-industrial-06-pre-ranking.html" class="list-group-item list-group-item-action">
-      <time>07-25</time>
-      <div class="list-group-item-title">《推荐系统：工业架构与核心算法》第5章 粗排模块</div>
-    </a>
-  
-    
-    <a href="/posts/recsys-industrial-07-ranking.html" class="list-group-item list-group-item-action">
-      <time>07-25</time>
-      <div class="list-group-item-title">《推荐系统：工业架构与核心算法》第6章 精排模块</div>
-    </a>
-  
-    
-    <a href="/posts/recsys-industrial-01-intro.html" class="list-group-item list-group-item-action">
-      <time>07-25</time>
-      <div class="list-group-item-title">《推荐系统：工业架构与核心算法》前言</div>
-    </a>
-  
-    
-    <a href="/posts/recsys-industrial-08-re-ranking.html" class="list-group-item list-group-item-action">
-      <time>07-25</time>
-      <div class="list-group-item-title">《推荐系统：工业架构与核心算法》第7章 重排模块</div>
-    </a>
-  
-    
-    <a href="/posts/recsys-industrial-09-mixing.html" class="list-group-item list-group-item-action">
-      <time>07-25</time>
-      <div class="list-group-item-title">《推荐系统：工业架构与核心算法》第8章 混排模块</div>
+      <div class="list-group-item-title">推荐系统排障笔记：点击率上升，为什么收藏反而少了？</div>
     </a>
   
 </div>
 
-
-  <nav aria-label="navigation">
-    <span class="pagination" id="pagination">
-      <span class="page-number current">1</span><a class="page-number" href="/categories/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/page/2/#board">2</a><a class="extend next" rel="next" href="/categories/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/page/2/#board"><i class="iconfont icon-arrowright"></i></a>
-    </span>
-  </nav>
 
 
 
@@ -382,7 +325,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -436,21 +379,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

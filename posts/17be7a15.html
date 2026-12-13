@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/17be7a15.html","description":"主要介绍演员评论家过程,从最基础的Policy Gradient中剖析如何拟合Policy Evaluation的部分，并推导得到Actor- Critic算法。可以看出从之前直观的Policy，到利用state- value或者action- state- value进行近似。这个过程中采样结果与理论推导的","headline":"CS285 深度强化学习 Vol6 ｜ Actor Critic","mainEntityOfPage":"https://blog.tjdata.site/posts/17be7a15.html","datePublished":"2024-04-29T09:14:10.000Z","dateModified":"2026-12-13T08:59:51.270Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/17be7a15.html"/>
   
@@ -21,28 +25,23 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="主要介绍演员评论家过程,从最基础的Policy Gradient中剖析如何拟合Policy Evaluation的部分，并推导得到Actor- Critic算法。可以看出从之前直观的Policy，到利用state- value或者action- state- value进行近似。这个过程中采样结果与理论推导的权衡贯穿理论推导过程。在这个基础上也会引来下一节Lecture07关于value func">
+    <meta name="description" content="主要介绍演员评论家过程,从最基础的Policy Gradient中剖析如何拟合Policy Evaluation的部分，并推导得到Actor- Critic算法。可以看出从之前直观的Policy，到利用state- value或者action- state- value进行近似。这个过程中采样结果与理论推导的">
 <meta property="og:type" content="article">
-<meta property="og:title" content="CS285 深度强化学习 Vol6 ｜ Actor Critic">
+<meta property="og:title" content="CS285 深度强化学习 Vol6 ｜ Actor Critic - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/17be7a15.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="主要介绍演员评论家过程,从最基础的Policy Gradient中剖析如何拟合Policy Evaluation的部分，并推导得到Actor- Critic算法。可以看出从之前直观的Policy，到利用state- value或者action- state- value进行近似。这个过程中采样结果与理论推导的权衡贯穿理论推导过程。在这个基础上也会引来下一节Lecture07关于value func">
+<meta property="og:description" content="主要介绍演员评论家过程,从最基础的Policy Gradient中剖析如何拟合Policy Evaluation的部分，并推导得到Actor- Critic算法。可以看出从之前直观的Policy，到利用state- value或者action- state- value进行近似。这个过程中采样结果与理论推导的">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-209a6e8999170497ed50b7b1c7cd206c_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-2cda1544d77e3696538b4c8fe0bb07b3_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-c37d557a80278d775e0c117b99078ee8_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-7dbe4021a21bc7b9ede2bbb084673a2c_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-9824bd3e57bf1e7dd26d6f74b886af0a_1440w.png">
-<meta property="og:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-b0a10e263038b5313485c3235f2750b9_1440w.png">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T09:14:10.000Z">
-<meta property="article:modified_time" content="2024-04-29T11:45:10.000Z">
+<meta property="article:modified_time" content="2026-12-13T08:59:51.270Z">
 <meta property="article:author" content="chenlongxu">
-<meta property="article:tag" content="深度学习">
-<meta property="article:tag" content="强化学习">
 <meta property="article:tag" content="CS285">
+<meta property="article:tag" content="强化学习">
+<meta property="article:tag" content="深度学习">
 <meta property="article:tag" content="Actor critic 算法">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-209a6e8999170497ed50b7b1c7cd206c_1440w.png">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -83,11 +82,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -135,13 +138,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -162,6 +162,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -234,21 +246,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="CS285 深度强化学习 Vol6 ｜ Actor Critic"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>CS285 深度强化学习 Vol6 ｜ Actor Critic</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -295,15 +298,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -323,7 +319,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">CS285 深度强化学习 Vol6 ｜ Actor Critic</h1>
+
             
             
               <div class="markdown-body">
@@ -335,7 +331,7 @@
 <p>∇𝜃𝐽(𝜃)&#x3D;1𝑁Σ𝑖&#x3D;1𝑁Σ𝑡&#x3D;1𝑇[∇𝜃𝑙𝑜𝑔𝜋𝜃(𝑎𝑖,𝑡|𝑠𝑖,𝑡)][Σ𝑡′&#x3D;𝑡𝑇𝑟(𝑠𝑡′𝑖,𝑎𝑡′𝑖)] </p>
 <p>&#x3D;∇𝜃𝐽(𝜃)&#x3D;1𝑁Σ𝑖&#x3D;1𝑁Σ𝑡&#x3D;1𝑇[∇𝜃𝑙𝑜𝑔𝜋𝜃(𝑎𝑖,𝑡|𝑠𝑖,𝑡)][𝑄^𝑖,𝑡] </p>
 <p>第三步：梯度上升</p>
-<h3 id="1-2-回顾梯度公式"><a href="#1-2-回顾梯度公式" class="headerlink" title="1.2 回顾梯度公式"></a>1.2 回顾梯度公式</h3><p>梯度公式中的log项目在REINFORCEMENT中已经详细推导过，相当于是LIkelihood的一种加权；而后面的 $𝑄^𝑖,𝑡$ 代表的是我们在轨迹 $𝜏𝑖$ 中时间t中状态 $𝑠𝑖,𝑡$ 采取 $𝑎𝑖,𝑡$ 所得到的后续state- action期望奖励（excepted reward）；下面是真实的reward to go，注意和采样时候的区别<a href="https://blog.tjdata.site/posts/d30aca79.html">CS285_Lecture06_Actor_Critic_Algorithms</a>梯度公式中的log项目在REINFORCEMENT中已经详细推导过，相当于是LIkelihood的一种加权；而后面的 $𝑄^𝑖,𝑡$ 代表的是我们在轨迹$\tau_i$中时间t中状态 $𝑠𝑖,𝑡$ 采取 $𝑎𝑖,𝑡$ 所得到的后续state- action期望奖励（excepted reward）；下面是真实的reward to go，注意和采样时候的区别</p>
+<h3 id="1-2-回顾梯度公式"><a href="#1-2-回顾梯度公式" class="headerlink" title="1.2 回顾梯度公式"></a>1.2 回顾梯度公式</h3><p>梯度公式中的log项目在REINFORCEMENT中已经详细推导过，相当于是LIkelihood的一种加权；而后面的 $𝑄^𝑖,𝑡$ 代表的是我们在轨迹 $𝜏𝑖$ 中时间t中状态 $𝑠𝑖,𝑡$ 采取 $𝑎𝑖,𝑡$ 所得到的后续state- action期望奖励（excepted reward）；下面是真实的reward to go，注意和采样时候的区别CS285_Lecture06_Actor_Critic_Algorithms梯度公式中的log项目在REINFORCEMENT中已经详细推导过，相当于是LIkelihood的一种加权；而后面的 $𝑄^𝑖,𝑡$ 代表的是我们在轨迹$\tau_i$中时间t中状态 $𝑠𝑖,𝑡$ 采取 $𝑎𝑖,𝑡$ 所得到的后续state- action期望奖励（excepted reward）；下面是真实的reward to go，注意和采样时候的区别</p>
 <p>（理论）（理论𝑠𝑡𝑎𝑡𝑒−𝑎𝑐𝑡𝑖𝑜𝑛−𝑣𝑎𝑙𝑢𝑒）𝑄(𝑠𝑡,𝑎𝑡)&#x3D;Σ𝑡′&#x3D;𝑡𝑇𝐸𝜋𝜃[𝑟(𝑠𝑡′,𝑎𝑡′)|𝑠𝑡,𝑎𝑡] </p>
 <p>不要忘记我们的baseline，它可以起到降低方差的作用。我们可以将baseline加到REINFORCEMENT算法中。同时可以设置成为一个与状态有关的值，详细见上一个Lecture</p>
 <p>（理论）（理论𝑠𝑡𝑎𝑡𝑒−𝑣𝑎𝑙𝑢𝑒）𝑉(𝑠𝑡)&#x3D;𝐸𝑎𝑡−𝜋𝜃(𝑎𝑡|𝑠𝑡)𝑄(𝑠𝑡,𝑎𝑡) </p>
@@ -354,7 +350,6 @@
 <p>如果我们只是从采样的方式来得到我们的估计，那么</p>
 <p>虽然不想理论推导那样的优秀，但是同样是有效的。注意这里的过程是我们从REINFORCEMENT里面单纯的使用采样结果，转向构建一个state- based- function，我们需要做的是根据样本拟合这样的函数。但是注意这里！！我们有了dataset（input，output），或许我们可以使用监督学习（supervised learning）来使用一种神经网络的方法来学习一种函数关系。所以接下来问题是【我们如何从少量的样本中得到足够好的数据】</p>
 <h3 id="0x03-从Evaluation到Actor-Critic"><a href="#0x03-从Evaluation到Actor-Critic" class="headerlink" title="0x03 从Evaluation到Actor- Critic"></a>0x03 从Evaluation到Actor- Critic</h3><h3 id="3-1-批量AC算法（actor-critic-algorithm）"><a href="#3-1-批量AC算法（actor-critic-algorithm）" class="headerlink" title="3.1 批量AC算法（actor- critic algorithm）"></a>3.1 批量AC算法（actor- critic algorithm）</h3><p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-209a6e8999170497ed50b7b1c7cd206c_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221031195007227</p>
 <p>如果我们使用这样的算法，我们会发现其实在轨迹之间都可以对state- value进行评估，但是这样求解得到的y是不一样的，在不同轨迹中因为状态变换不一样，如果最后都达到station状态是可以的，但是对于不平稳是不OK的，因为我们的label不准确，所以我们可以增加一个discount factor</p>
 <p>在这种情况下，如果我们采样Monte Carlo采样，计算梯度，哪一个是对的？</p>
 <p>如果只是从option1采样，我们得到的结果是从每一步重新开始做discount，这个是符合直觉的</p>
@@ -362,25 +357,20 @@
 <p>example：这里Sergey Levine尝试使用dead来解释option1和option2的区别，两者都是对的。</p>
 <p>所以总结我们的算法，我们可以分为batcc AC与online AC两种方法</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-2cda1544d77e3696538b4c8fe0bb07b3_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221031200710794</p>
 <h3 id="0x04-演员评论算法-Actor-Critics-Algorithm细节"><a href="#0x04-演员评论算法-Actor-Critics-Algorithm细节" class="headerlink" title="0x04 演员评论算法 Actor- Critics Algorithm细节"></a>0x04 演员评论算法 Actor- Critics Algorithm细节</h3><h3 id="4-1-拟合函数训练"><a href="#4-1-拟合函数训练" class="headerlink" title="4.1 拟合函数训练"></a>4.1 拟合函数训练</h3><p>我们可以选择用两个network来分别拟合state- value function与policy- state- action网络；但是在比较复杂的输入，比如游戏图片中我们往往需要使用convolution layer共享参数来减少网络的参数</p>
 <h3 id="4-2-在线AC训练"><a href="#4-2-在线AC训练" class="headerlink" title="4.2 在线AC训练"></a>4.2 在线AC训练</h3><p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-c37d557a80278d775e0c117b99078ee8_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221031201549764</p>
 <p>如果只是这样训练，相当于我们每次更新梯度使用批量batchsize&#x3D;1，所以非常差。我们从采样的角度出发，我们可以使用同步并行(synchronized parallel actor-critic) 或者异步平行（asynchronous parallel actor- critic）来多次采样，但是这样的损耗太大了，我们可以使用replay buffer来存储之前采样的数据。</p>
 <p>但是如果我们只是简单的从replay buffer中得到train-data，但是这样是没有效果的，因为不是同一个轨迹构成的policy gradient是没有效果的，所以这样的算法是不对的。所以我们会尝试将之间的抽样得到的state- value转换成为包括Q(s,a)的值</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-7dbe4021a21bc7b9ede2bbb084673a2c_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221031202523007</p>
 <p>所以在这里我们不再使用state- value，而是使用action- state- value</p>
 <h3 id="4-3-Baseline设置"><a href="#4-3-Baseline设置" class="headerlink" title="4.3 Baseline设置"></a>4.3 Baseline设置</h3><p>我们在Policy gradient引入一个常数，得到无偏差、但是高方差的梯度；在AC中我们使用 r+V（t+1）- V（t）来得到评估，这样会有一个低方差但是有偏的方程，所以我们如何在拟合价值函数过程中得到我们的梯度，也就是用Q-V来评估（称为蒙特卡洛方法），但是这样对采样数量要求高。</p>
 <p>我们可以考虑使用某种方式来结合两者，也就是采样N-step returns</p>
 <p>之后包括generalized advantage estimation推导可以发现$\gamma$可以有效的降低方差</p>
 <h3 id="0x05-review"><a href="#0x05-review" class="headerlink" title="0x05 review"></a>0x05 review</h3><p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-9824bd3e57bf1e7dd26d6f74b886af0a_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221031203538556</p>
 <h3 id="0x06-code"><a href="#0x06-code" class="headerlink" title="0x06 code"></a>0x06 code</h3><p>参考<a target="_blank" rel="noopener" href="https://hrl.boyuai.com/chapter/intro/">动手学强化学习</a></p>
 <figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br></pre></td><td class="code"><pre><code class="hljs css">import gym<br>import torch<br>import torch<span class="hljs-selector-class">.nn</span><span class="hljs-selector-class">.functional</span> as F<br>import numpy as np<br>import matplotlib<span class="hljs-selector-class">.pyplot</span> as plt<br>import rl_utils<br>class ActorCritic:<br>    def <span class="hljs-built_in">__init__</span>(self, state_dim, hidden_dim, action_dim, actor_lr, critic_lr,<br>                 gamma, device):<br>        # 策略网络<br>        self.actor = <span class="hljs-built_in">PolicyNet</span>(state_dim, hidden_dim, action_dim).<span class="hljs-built_in">to</span>(device)<br>        self.critic = <span class="hljs-built_in">ValueNet</span>(state_dim, hidden_dim).<span class="hljs-built_in">to</span>(device)  # 价值网络<br>        # 策略网络优化器<br>        self.actor_optimizer = torch.optim.<span class="hljs-built_in">Adam</span>(self.actor.<span class="hljs-built_in">parameters</span>(),<br>                                                lr=actor_lr)<br>        self.critic_optimizer = torch.optim.<span class="hljs-built_in">Adam</span>(self.critic.<span class="hljs-built_in">parameters</span>(),<br>                                                 lr=critic_lr)  # 价值网络优化器<br>        self.gamma = gamma<br>        self.device = device<br><br>    def <span class="hljs-built_in">take_action</span>(self, state):<br>        state = torch.<span class="hljs-built_in">tensor</span>([state], dtype=torch.float).<span class="hljs-built_in">to</span>(self.device)<br>        probs = self.<span class="hljs-built_in">actor</span>(state)<br>        action_dist = torch.distributions.<span class="hljs-built_in">Categorical</span>(probs)<br>        action = action_dist.<span class="hljs-built_in">sample</span>()<br>        return action.<span class="hljs-built_in">item</span>()<br><br>    def <span class="hljs-built_in">update</span>(self, transition_dict):<br>        states = torch.<span class="hljs-built_in">tensor</span>(transition_dict[<span class="hljs-string">&#x27;states&#x27;</span>],<br>                              dtype=torch.float).<span class="hljs-built_in">to</span>(self.device)<br>        actions = torch.<span class="hljs-built_in">tensor</span>(transition_dict[<span class="hljs-string">&#x27;actions&#x27;</span>]).<span class="hljs-built_in">view</span>(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>).<span class="hljs-built_in">to</span>(<br>            self.device)<br>        rewards = torch.<span class="hljs-built_in">tensor</span>(transition_dict[<span class="hljs-string">&#x27;rewards&#x27;</span>],<br>                               dtype=torch.float).<span class="hljs-built_in">view</span>(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>).<span class="hljs-built_in">to</span>(self.device)<br>        next_states = torch.<span class="hljs-built_in">tensor</span>(transition_dict[<span class="hljs-string">&#x27;next_states&#x27;</span>],<br>                                   dtype=torch.float).<span class="hljs-built_in">to</span>(self.device)<br>        dones = torch.<span class="hljs-built_in">tensor</span>(transition_dict[<span class="hljs-string">&#x27;dones&#x27;</span>],<br>                             dtype=torch.float).<span class="hljs-built_in">view</span>(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>).<span class="hljs-built_in">to</span>(self.device)<br><br>        # 时序差分目标<br>        td_target = rewards + self.gamma * self.<span class="hljs-built_in">critic</span>(next_states) * (<span class="hljs-number">1</span> -<br>                                                                       dones)<br>        td_delta = td_target - self.<span class="hljs-built_in">critic</span>(states)  # 时序差分误差<br>        log_probs = torch.<span class="hljs-built_in">log</span>(self.<span class="hljs-built_in">actor</span>(states).<span class="hljs-built_in">gather</span>(<span class="hljs-number">1</span>, actions))<br>        actor_loss = torch.<span class="hljs-built_in">mean</span>(-log_probs * td_delta.<span class="hljs-built_in">detach</span>())<br>        # 均方误差损失函数<br>        critic_loss = torch.<span class="hljs-built_in">mean</span>(<br>            F.<span class="hljs-built_in">mse_loss</span>(self.<span class="hljs-built_in">critic</span>(states), td_target.<span class="hljs-built_in">detach</span>()))<br>        self.actor_optimizer.<span class="hljs-built_in">zero_grad</span>()<br>        self.critic_optimizer.<span class="hljs-built_in">zero_grad</span>()<br>        actor_loss.<span class="hljs-built_in">backward</span>()  # 计算策略网络的梯度<br>        critic_loss.<span class="hljs-built_in">backward</span>()  # 计算价值网络的梯度<br>        self.actor_optimizer.<span class="hljs-built_in">step</span>()  # 更新策略网络的参数<br>        self.critic_optimizer.<span class="hljs-built_in">step</span>()  # 更新价值网络的参数<br>  actor_lr = <span class="hljs-number">1</span>e-<span class="hljs-number">3</span><br>critic_lr = <span class="hljs-number">1</span>e-<span class="hljs-number">2</span><br>num_episodes = <span class="hljs-number">1000</span><br>hidden_dim = <span class="hljs-number">128</span><br>gamma = <span class="hljs-number">0.98</span><br>device = torch.<span class="hljs-built_in">device</span>(<span class="hljs-string">&quot;cuda&quot;</span>) if torch.cuda.<span class="hljs-built_in">is_available</span>() else torch.<span class="hljs-built_in">device</span>(<br>    <span class="hljs-string">&quot;cpu&quot;</span>)<br><br>env_name = <span class="hljs-string">&#x27;CartPole-v0&#x27;</span><br>env_name=<span class="hljs-string">&#x27;MountainCar-v0&#x27;</span><br>env = gym.<span class="hljs-built_in">make</span>(env_name)<br>env.<span class="hljs-built_in">seed</span>(<span class="hljs-number">0</span>)<br>torch.<span class="hljs-built_in">manual_seed</span>(<span class="hljs-number">0</span>)<br>state_dim = env.observation_space.shape[<span class="hljs-number">0</span>]<br>action_dim = env.action_space.n<br>agent = <span class="hljs-built_in">ActorCritic</span>(state_dim, hidden_dim, action_dim, actor_lr, critic_lr,<br>                    gamma, device)<br><br>return_list = rl_utils.<span class="hljs-built_in">train_on_policy_agent</span>(env, agent, num_episodes)<br>episodes_list = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(return_list)))<br>plt.<span class="hljs-built_in">plot</span>(episodes_list, return_list)<br>plt.<span class="hljs-built_in">xlabel</span>(<span class="hljs-string">&#x27;Episodes&#x27;</span>)<br>plt.<span class="hljs-built_in">ylabel</span>(<span class="hljs-string">&#x27;Returns&#x27;</span>)<br>plt.<span class="hljs-built_in">title</span>(<span class="hljs-string">&#x27;Actor-Critic on &#123;&#125;&#x27;</span>.<span class="hljs-built_in">format</span>(env_name))<br>plt.<span class="hljs-built_in">show</span>()<br><br>mv_return = rl_utils.<span class="hljs-built_in">moving_average</span>(return_list, <span class="hljs-number">9</span>)<br>plt.<span class="hljs-built_in">plot</span>(episodes_list, mv_return)<br>plt.<span class="hljs-built_in">xlabel</span>(<span class="hljs-string">&#x27;Episodes&#x27;</span>)<br>plt.<span class="hljs-built_in">ylabel</span>(<span class="hljs-string">&#x27;Returns&#x27;</span>)<br>plt.<span class="hljs-built_in">title</span>(<span class="hljs-string">&#x27;Actor-Critic on &#123;&#125;&#x27;</span>.<span class="hljs-built_in">format</span>(env_name))<br>plt.<span class="hljs-built_in">show</span>()<br></code></pre></td></tr></table></figure>
 
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-b0a10e263038b5313485c3235f2750b9_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>image-20221031233251437</p>
 
                 
               </div>
@@ -414,11 +404,11 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" class="print-no-link">#深度学习</a>
+        <a href="/tags/CS285/" class="print-no-link">#CS285</a>
       
         <a href="/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" class="print-no-link">#强化学习</a>
       
-        <a href="/tags/CS285/" class="print-no-link">#CS285</a>
+        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" class="print-no-link">#深度学习</a>
       
         <a href="/tags/Actor-critic-%E7%AE%97%E6%B3%95/" class="print-no-link">#Actor critic 算法</a>
       
@@ -477,9 +467,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/posts/f2288390.html" title="CS285 深度强化学习 Vol7 ｜ 值函数">
+                      <a href="/posts/89c781fe.html" title="CS285 深度强化学习 Vol5 ｜ Policy gradient">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">CS285 深度强化学习 Vol7 ｜ 值函数</span>
+                        <span class="hidden-mobile">CS285 深度强化学习 Vol5 ｜ Policy gradient</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -487,8 +477,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/posts/89c781fe.html" title="CS285 深度强化学习 Vol5 ｜ Policy gradient">
-                        <span class="hidden-mobile">CS285 深度强化学习 Vol5 ｜ Policy gradient</span>
+                      <a href="/posts/409fbee8.html" title="CS285 深度强化学习 Vol4 ｜ 算法分类">
+                        <span class="hidden-mobile">CS285 深度强化学习 Vol4 ｜ 算法分类</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
@@ -643,7 +633,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -697,21 +687,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

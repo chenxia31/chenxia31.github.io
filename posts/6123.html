@@ -1,15 +1,19 @@
 
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=dark>
 
 
 
 <head>
   <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/6123.html","description":"该系列文章主要介绍下列基本概念： 数据仓库、数据湖、数据湖仓 云存储平台 AWS、Azure、Google cloud 优化数据存储 大数据手段 Apache Spark、Kafka 实时数据处理 ETL 事件驱动架构 EDA 其他 topic：数据关联、xAI、推理计算、无限存储、人类在环集成 帮助更好的理","headline":"2025 年度后数据工程需要了解的基本概念","mainEntityOfPage":"https://blog.tjdata.site/posts/6123.html","datePublished":"2025-01-23T02:20:53.000Z","dateModified":"2025-01-23T03:03:34.000Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/trace.svg">
   
     <link rel="canonical" href="https://blog.tjdata.site/posts/6123.html"/>
   
@@ -21,18 +25,20 @@
   <meta name="author" content="chenlongxu">
   <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
   
-    <meta name="description" content="该系列文章主要介绍下列基本概念：  数据仓库、数据湖、数据湖仓 云存储平台 AWS、Azure、Google cloud 优化数据存储 大数据手段 Apache Spark、Kafka 实时数据处理 ETL 事件驱动架构 EDA 其他 topic：数据关联、xAI、推理计算、无限存储、人类在环集成  帮助更好的理解数据的方式 一、数据仓库、数据湖、数据湖仓1.1 历史数据仓库（data  ware">
+    <meta name="description" content="该系列文章主要介绍下列基本概念： 数据仓库、数据湖、数据湖仓 云存储平台 AWS、Azure、Google cloud 优化数据存储 大数据手段 Apache Spark、Kafka 实时数据处理 ETL 事件驱动架构 EDA 其他 topic：数据关联、xAI、推理计算、无限存储、人类在环集成 帮助更好的理">
 <meta property="og:type" content="article">
-<meta property="og:title" content="2025 年度后数据工程需要了解的基本概念">
+<meta property="og:title" content="2025 年度后数据工程需要了解的基本概念 - Chenlong&#39;s blog">
 <meta property="og:url" content="https://blog.tjdata.site/posts/6123.html">
 <meta property="og:site_name" content="Chenlong&#39;s blog">
-<meta property="og:description" content="该系列文章主要介绍下列基本概念：  数据仓库、数据湖、数据湖仓 云存储平台 AWS、Azure、Google cloud 优化数据存储 大数据手段 Apache Spark、Kafka 实时数据处理 ETL 事件驱动架构 EDA 其他 topic：数据关联、xAI、推理计算、无限存储、人类在环集成  帮助更好的理解数据的方式 一、数据仓库、数据湖、数据湖仓1.1 历史数据仓库（data  ware">
+<meta property="og:description" content="该系列文章主要介绍下列基本概念： 数据仓库、数据湖、数据湖仓 云存储平台 AWS、Azure、Google cloud 优化数据存储 大数据手段 Apache Spark、Kafka 实时数据处理 ETL 事件驱动架构 EDA 其他 topic：数据关联、xAI、推理计算、无限存储、人类在环集成 帮助更好的理">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2025-01-23T02:20:53.000Z">
 <meta property="article:modified_time" content="2025-01-23T03:03:34.000Z">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="数据工程">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
   
   
@@ -73,11 +79,15 @@
 
 
 
+  
+<link rel="stylesheet" href="/css/trace.css">
+
+
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -125,13 +135,10 @@
   
 
   <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <strong>Chenlong&#39;s blog</strong>
+      <strong>&gt;_ chenlong</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -152,6 +159,18 @@
               <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/guide/" target="_self">
+                
+                <span>专题</span>
               </a>
             </li>
           
@@ -224,21 +243,12 @@
   </div>
 </nav>
 
+
+<div id="banner" class="trace-head ">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="2025 年度后数据工程需要了解的基本概念"></span>
-          
-        </div>
-
-        
-          
+    <div class="mono prompt"><a href="/">~/</a> posts</div>
+    <h1>2025 年度后数据工程需要了解的基本概念</h1>
+    <div class="trace-author"><a href="/about/">Chenlong Xu</a> 
   <div class="mt-3">
     
     
@@ -285,15 +295,8 @@
     
   </div>
 
-
-        
-      </div>
-
-      
-    </div>
-  </div>
 </div>
-
+  
 </div>
 
   </header>
@@ -313,7 +316,7 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">2025 年度后数据工程需要了解的基本概念</h1>
+
             
             
               <div class="markdown-body">
@@ -329,7 +332,7 @@
 <li>其他 topic：数据关联、xAI、推理计算、无限存储、人类在环集成</li>
 </ol>
 <p>帮助更好的理解数据的方式</p>
-<h1 id="一、数据仓库、数据湖、数据湖仓"><a href="#一、数据仓库、数据湖、数据湖仓" class="headerlink" title="一、数据仓库、数据湖、数据湖仓"></a>一、数据仓库、数据湖、数据湖仓</h1><h2 id="1-1-历史"><a href="#1-1-历史" class="headerlink" title="1.1 历史"></a>1.1 历史</h2><p>数据仓库（data  warehouses）作为商业手段从 Oracle、SAP 公司起源，<strong>公司由此从不同的数据源构建集中的数据库，并使用商业智能工具开展分析</strong></p>
+<h2 id="一、数据仓库、数据湖、数据湖仓"><a href="#一、数据仓库、数据湖、数据湖仓" class="headerlink" title="一、数据仓库、数据湖、数据湖仓"></a>一、数据仓库、数据湖、数据湖仓</h2><h2 id="1-1-历史"><a href="#1-1-历史" class="headerlink" title="1.1 历史"></a>1.1 历史</h2><p>数据仓库（data  warehouses）作为商业手段从 Oracle、SAP 公司起源，<strong>公司由此从不同的数据源构建集中的数据库，并使用商业智能工具开展分析</strong></p>
 <p>数据湖（data lakes）从<strong>非结构化</strong>或<strong>半结构化</strong>数据存储需求的发展，数据湖常用语存储原始数据（结构化和非结构化），例如包括<em>社交媒体的照片、推文等</em></p>
 <p>数据湖仓（data lakehouse）结合了数据仓库和数据湖的结果，由公司<em>Databricks</em>提出自己的<em>Delta lake</em>，核心有点在于<strong>允许 存储和查询非结构化数据 in 数据湖仓，和结构化数据 in 数据仓库 中一样</strong>，解决了<strong>数据库通常受到限制，数据湖通常难以搜索的缺点</strong></p>
 <h2 id="1-2-为什么需要这些结构？"><a href="#1-2-为什么需要这些结构？" class="headerlink" title="1.2 为什么需要这些结构？"></a>1.2 为什么需要这些结构？</h2><p>从 2000 年互联网爆炸开始，个人和企业生产的数据开始越来越多。由此面临的挑战包括：</p>
@@ -338,18 +341,18 @@
 <li>拓展性和成本，数据库昂贵，数据湖容易造成数据混乱，数据湖仓需要技术投资</li>
 <li>数据获取，各种权限要求</li>
 </ol>
-<h1 id="二、云平台-AWS、Azure、Google-CLoud"><a href="#二、云平台-AWS、Azure、Google-CLoud" class="headerlink" title="二、云平台 AWS、Azure、Google CLoud"></a>二、云平台 AWS、Azure、Google CLoud</h1><p>这些平台提供了可扩展的存储基础设置，同时用此存储数据并使用商业智能分析手段智能的。</p>
+<h2 id="二、云平台-AWS、Azure、Google-CLoud"><a href="#二、云平台-AWS、Azure、Google-CLoud" class="headerlink" title="二、云平台 AWS、Azure、Google CLoud"></a>二、云平台 AWS、Azure、Google CLoud</h2><p>这些平台提供了可扩展的存储基础设置，同时用此存储数据并使用商业智能分析手段智能的。</p>
 <h2 id="2-1-个人常常面临的挑战"><a href="#2-1-个人常常面临的挑战" class="headerlink" title="2.1 个人常常面临的挑战"></a>2.1 个人常常面临的挑战</h2><ol>
 <li>在准备我的 Salesforce Data Cloud 认证（这是一个数据湖仓）时，我发现自己陷入了一个全新的术语海洋——这些术语都是 Salesforce 生态中特有的。每个云平台都有自己独特的术语和工具，这使得企业员工需要花费大量时间来熟悉这些内容。</li>
 <li>数据存储在云端，所以必须明确访问控制权限</li>
 </ol>
-<h1 id="三、优化数据存储"><a href="#三、优化数据存储" class="headerlink" title="三、优化数据存储"></a>三、优化数据存储</h1><p>更大的数据意味着更多的成本</p>
+<h2 id="三、优化数据存储"><a href="#三、优化数据存储" class="headerlink" title="三、优化数据存储"></a>三、优化数据存储</h2><p>更大的数据意味着更多的成本</p>
 <ol>
 <li>删除冗余或者不必要的数据进行数据压缩</li>
 <li>数据分区，将大型数据集拆分成更小的部分</li>
 <li>选择合适的存储格式优化存储效率和查询性能</li>
 </ol>
-<h1 id="四、大数据手段-Apache-Spark、Kafka"><a href="#四、大数据手段-Apache-Spark、Kafka" class="headerlink" title="四、大数据手段 Apache Spark、Kafka"></a>四、大数据手段 Apache Spark、Kafka</h1><p>上述 1-3 介绍如何高效的存储数据，而大数据技术让我们可以处理 ta 更加高效，包括使用实时流（Real-time）或者批处理（Batch）方法</p>
+<h2 id="四、大数据手段-Apache-Spark、Kafka"><a href="#四、大数据手段-Apache-Spark、Kafka" class="headerlink" title="四、大数据手段 Apache Spark、Kafka"></a>四、大数据手段 Apache Spark、Kafka</h2><p>上述 1-3 介绍如何高效的存储数据，而大数据技术让我们可以处理 ta 更加高效，包括使用实时流（Real-time）或者批处理（Batch）方法</p>
 <ul>
 <li>Spark，是一个框架可以分布式处理框架用于机器学习、数据工程、ETL 处理方式</li>
 <li>Kafks，是一种实时数据流处理应用，比如金融或者物流企业</li>
@@ -359,14 +362,14 @@
 <li>实施的困难，这一套系统构建和维护需要工程技术</li>
 <li>数据质量，收集的数据需要确定数据的有效性</li>
 </ol>
-<h1 id="五、数据集中手段"><a href="#五、数据集中手段" class="headerlink" title="五、数据集中手段"></a>五、数据集中手段</h1><p>ETL（Extract-transformer-loading）描述不同集成和处理数据手段</p>
-<h1 id="六、事件驱动架构"><a href="#六、事件驱动架构" class="headerlink" title="六、事件驱动架构"></a>六、事件驱动架构</h1><p>如果我们能够（几乎）实时地在系统之间传输数据，我们同样希望能够（几乎）实时地对其做出反应：这就是<strong>事件驱动架构（Event-Driven Architecture，EDA）</strong>的应用场景。</p>
+<h2 id="五、数据集中手段"><a href="#五、数据集中手段" class="headerlink" title="五、数据集中手段"></a>五、数据集中手段</h2><p>ETL（Extract-transformer-loading）描述不同集成和处理数据手段</p>
+<h2 id="六、事件驱动架构"><a href="#六、事件驱动架构" class="headerlink" title="六、事件驱动架构"></a>六、事件驱动架构</h2><p>如果我们能够（几乎）实时地在系统之间传输数据，我们同样希望能够（几乎）实时地对其做出反应：这就是<strong>事件驱动架构（Event-Driven Architecture，EDA）</strong>的应用场景。</p>
 <p>EDA 是一种<strong>以事件为驱动</strong>的架构模式，其中应用程序的运行由事件触发。事件是系统中任何相关的状态变化，例如用户登录应用程序，或接收到一笔支付。架构中的各个组件对这些事件作出响应，而无需彼此直接连接，从而提高了应用的<strong>灵活性和可扩展性</strong>。</p>
 <p>典型的技术实现包括 <strong>Apache Kafka</strong> 或 <strong>AWS EventBridge</strong>。</p>
-<h1 id="七、可解释性与xAI"><a href="#七、可解释性与xAI" class="headerlink" title="七、可解释性与xAI"></a>七、可解释性与xAI</h1><p>xAI：从模型角度解析模型是如何取得成果的</p>
+<h2 id="七、可解释性与xAI"><a href="#七、可解释性与xAI" class="headerlink" title="七、可解释性与xAI"></a>七、可解释性与xAI</h2><p>xAI：从模型角度解析模型是如何取得成果的</p>
 <p>数据血统：通过可追溯的数据来了解数据来自哪里，如何处理并最终如何被使用</p>
-<h1 id="八、生成式AI"><a href="#八、生成式AI" class="headerlink" title="八、生成式AI"></a>八、生成式AI</h1><p>包括AI、LLM、Agents 等术语</p>
-<h1 id="九、人类在环-human-in-the-loop"><a href="#九、人类在环-human-in-the-loop" class="headerlink" title="九、人类在环 human-in-the-loop"></a>九、人类在环 human-in-the-loop</h1><p>将人类和人工智能之间的合作优势结合起来：</p>
+<h2 id="八、生成式AI"><a href="#八、生成式AI" class="headerlink" title="八、生成式AI"></a>八、生成式AI</h2><p>包括AI、LLM、Agents 等术语</p>
+<h2 id="九、人类在环-human-in-the-loop"><a href="#九、人类在环-human-in-the-loop" class="headerlink" title="九、人类在环 human-in-the-loop"></a>九、人类在环 human-in-the-loop</h2><p>将人类和人工智能之间的合作优势结合起来：</p>
 <ol>
 <li>人工智能的优势在于模型可以有效的处理大量的数据，帮助人们发现其中难以识别的模式</li>
 <li>人类的优势在于没有事先训练的情况下将判断力、到的、创造力和理解能力放到工作中，并有能力面对不可预知的情况</li>
@@ -634,7 +637,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <a href="/about/">关于与联系</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a><br>Trace / <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -688,21 +691,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 
