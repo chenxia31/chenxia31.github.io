@@ -77,3 +77,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--leaf);outline-offse
  .notebook .markdown-body table td{padding:7px 10px;min-width:4.5em}
  .notebook .markdown-body figure.highlight td{min-width:0;padding:0}
 }
+.column>p:first-child{max-width:38em}
+.column .quiet{margin:24px 0;padding:12px 0;border-block:1px solid var(--edge)}
+.column dd{margin:0 0 15px}
+.months{width:100%;font-variant-numeric:tabular-nums;font-size:clamp(13px,2.8vw,16px)}
+.months td,.months th{padding:10px 2px;text-align:right;border-bottom:1px solid var(--edge)}
+.months tr>:first-child{text-align:left}
+#chapters>a{padding-block:3px}

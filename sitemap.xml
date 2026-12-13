@@ -2,6 +2,33 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://blog.tjdata.site/shopping/index.html</loc>
+    
+    <lastmod>2026-12-13</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.tjdata.site/newsletter/index.html</loc>
+    
+    <lastmod>2026-12-13</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.tjdata.site/travel/index.html</loc>
+    
+    <lastmod>2026-12-13</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.tjdata.site/posts/c61c1ac7.html</loc>
     
     <lastmod>2026-12-13</lastmod>
@@ -164,6 +191,15 @@
   </url>
   
   <url>
+    <loc>https://blog.tjdata.site/posts/37cef8cc.html</loc>
+    
+    <lastmod>2026-12-13</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.tjdata.site/posts/b0c6d2c.html</loc>
     
     <lastmod>2026-12-13</lastmod>
@@ -174,15 +210,6 @@
   
   <url>
     <loc>https://blog.tjdata.site/posts/450e6b54.html</loc>
-    
-    <lastmod>2026-12-13</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.tjdata.site/posts/37cef8cc.html</loc>
     
     <lastmod>2026-12-13</lastmod>
     
@@ -416,7 +443,7 @@
   </url>
   
   <url>
-    <loc>https://blog.tjdata.site/posts/fdd91ae2.html</loc>
+    <loc>https://blog.tjdata.site/posts/247596bf.html</loc>
     
     <lastmod>2026-12-13</lastmod>
     
@@ -425,7 +452,7 @@
   </url>
   
   <url>
-    <loc>https://blog.tjdata.site/posts/247596bf.html</loc>
+    <loc>https://blog.tjdata.site/posts/fdd91ae2.html</loc>
     
     <lastmod>2026-12-13</lastmod>
     
@@ -461,7 +488,7 @@
   </url>
   
   <url>
-    <loc>https://blog.tjdata.site/posts/9148fb62.html</loc>
+    <loc>https://blog.tjdata.site/posts/b9de85a7.html</loc>
     
     <lastmod>2026-12-13</lastmod>
     
@@ -470,7 +497,7 @@
   </url>
   
   <url>
-    <loc>https://blog.tjdata.site/posts/b9de85a7.html</loc>
+    <loc>https://blog.tjdata.site/posts/9148fb62.html</loc>
     
     <lastmod>2026-12-13</lastmod>
     
@@ -731,7 +758,7 @@
   </url>
   
   <url>
-    <loc>https://blog.tjdata.site/posts/9af6a934.html</loc>
+    <loc>https://blog.tjdata.site/posts/8b4f9c0c.html</loc>
     
     <lastmod>2024-04-29</lastmod>
     
@@ -740,7 +767,7 @@
   </url>
   
   <url>
-    <loc>https://blog.tjdata.site/posts/964edeeb.html</loc>
+    <loc>https://blog.tjdata.site/posts/9af6a934.html</loc>
     
     <lastmod>2024-04-29</lastmod>
     
@@ -767,7 +794,7 @@
   </url>
   
   <url>
-    <loc>https://blog.tjdata.site/posts/7500ff59.html</loc>
+    <loc>https://blog.tjdata.site/posts/964edeeb.html</loc>
     
     <lastmod>2024-04-29</lastmod>
     
@@ -776,7 +803,16 @@
   </url>
   
   <url>
-    <loc>https://blog.tjdata.site/posts/8b4f9c0c.html</loc>
+    <loc>https://blog.tjdata.site/posts/2d990b59.html</loc>
+    
+    <lastmod>2024-04-29</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.tjdata.site/posts/7500ff59.html</loc>
     
     <lastmod>2024-04-29</lastmod>
     
@@ -803,25 +839,16 @@
   </url>
   
   <url>
-    <loc>https://blog.tjdata.site/posts/c6120946.html</loc>
-    
-    <lastmod>2024-04-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.tjdata.site/posts/3d7504b6.html</loc>
-    
-    <lastmod>2024-04-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.tjdata.site/posts/c0d90fda.html</loc>
+    
+    <lastmod>2024-04-29</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.tjdata.site/posts/c6120946.html</loc>
     
     <lastmod>2024-04-29</lastmod>
     
@@ -839,7 +866,25 @@
   </url>
   
   <url>
+    <loc>https://blog.tjdata.site/posts/d29c87a5.html</loc>
+    
+    <lastmod>2024-04-29</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.tjdata.site/posts/632147e0.html</loc>
+    
+    <lastmod>2024-04-29</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.tjdata.site/posts/3d7504b6.html</loc>
     
     <lastmod>2024-04-29</lastmod>
     
@@ -857,24 +902,6 @@
   </url>
   
   <url>
-    <loc>https://blog.tjdata.site/posts/d29c87a5.html</loc>
-    
-    <lastmod>2024-04-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.tjdata.site/posts/2d990b59.html</loc>
-    
-    <lastmod>2024-04-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.tjdata.site/posts/b8a375fb.html</loc>
     
     <lastmod>2024-04-29</lastmod>
@@ -884,7 +911,7 @@
   </url>
   
   <url>
-    <loc>https://blog.tjdata.site/posts/ceb408a2.html</loc>
+    <loc>https://blog.tjdata.site/posts/fad3d23f.html</loc>
     
     <lastmod>2024-04-29</lastmod>
     
@@ -893,7 +920,7 @@
   </url>
   
   <url>
-    <loc>https://blog.tjdata.site/posts/fad3d23f.html</loc>
+    <loc>https://blog.tjdata.site/posts/ceb408a2.html</loc>
     
     <lastmod>2024-04-29</lastmod>
     
