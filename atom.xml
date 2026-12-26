@@ -10,7 +10,28 @@
   <rights>All rights reserved 2026, chenlongxu</rights>
   <subtitle>Stay hungry,stay foolish</subtitle>
   <title>Chenlong's blog</title>
-  <updated>2026-12-20T07:40:44.864Z</updated>
+  <updated>2026-12-26T04:14:35.055Z</updated>
+  <entry>
+    <author>
+      <name>chenlongxu</name>
+    </author>
+    <category term="数码折腾" scheme="https://blog.tjdata.site/categories/%E6%95%B0%E7%A0%81%E6%8A%98%E8%85%BE/"/>
+
+
+
+
+    <content>
+      <![CDATA[<p>2026-12-26，我在一台已经越狱、并且装好 KOReader 的 Kindle Scribe 2022 上，把微信读书书架接到墨水屏里。机器固件停在 5.19.6。当时 Amazon 上这代 Scribe 的公开固件已经到 5.20.3，连 Wi-Fi 前要避免自动升级，否则已有越狱可能失效。</p><p>这台机器和常见的 Paperwhite 教程不一样。固件 5.16.3 之后走 MTP，Finder 不会把它显示成磁盘。Mac 上要用 Send to Kindle 的 USB File Manager，或者 libmtp。屏幕是 1860×2480，按 1264×1680 写死的界面会错位。退出 KOReader 之后，电脑才能稳定看到设备。</p><h2 id="先核对过的几条路"><a href="#先核对过的几条路" class="headerlink" title="先核对过的几条路"></a>先核对过的几条路</h2><p>起点是一篇公众号文章：越狱，安装 KOReader，再装非官方插件「觅阅 &#x2F; MiuRead」，可选再装锁屏统计插件「墨痕 &#x2F; InkStain」。</p><p>觅阅是 KOReader 上的非官方微信读书客户端。墨痕只做休眠壁纸和阅读统计，不能代替觅阅去读书架。到当天，原仓库 <code>miumiupy98-art/miuread-koreader</code> 和 <code>miuread-v6.6.6-full.zip</code> 都是 404。作者账号还在，<code>little-things</code> 从 12 月 11 日起发布「觅阅 alpha」全量包，稳定通道当时是 <code>alpha-0.1.2</code>。这些包没有装进这台 Scribe。</p><p><code>mossoy/miuread-koreader</code> 能打开，但是 2026-08 的旧 beta，没有 Releases。其他 KOReader 微信读书插件也还挂着公开包。2026-12-04 的微信读书声明针对的是第三方插件这一类，换一个插件并不能离开这个范围。</p><p>不走插件的路也看过：</p><ul><li>官方给 Kindle 的路径是浏览器打开 <code>ink.weread.qq.com</code>。要一直联网，书下不到本地。</li><li>没有官方 Kindle 应用。</li><li>VeraDroid 可以在越狱 Kindle 上跑精简 Android，再装官方墨水屏 APK。离线包下载并核对过，后来没有装进这台机器。</li></ul><h2 id="改用-weread-kindle"><a href="#改用-weread-kindle" class="headerlink" title="改用 weread-kindle"></a>改用 weread-kindle</h2><p>随后指定安装 <a href="https://github.com/Zz2217967571/weread-kindle">Zz2217967571&#x2F;weread-kindle</a>。这是跑在 KOReader 底层上的非官方客户端，界面仿官方墨水屏版 2.1.2。书库入口名称是「微信读书」。登录方式是微信扫码。</p><p>原仓库的安装脚本要求 Kindle 挂载出 <code>documents/</code> 和 <code>koreader/</code>，默认路径是 <code>/Volumes/Kindle</code>。Scribe 没有这个挂载点。原作者也写明：只在 Oasis 3、固件 5.18 系列上测过，界面坐标按 1264×1680 编写。</p><p>第一次连接时，USB File Manager 能列出 <code>documents</code>、<code>koreader</code>，剩余空间大约 10.85 GB。安装包按原脚本规则在电脑上准备好了。为了用命令行拷贝，先退出 USB File Manager，并安装了 libmtp。随后 Kindle 从 USB 上消失，文件当时还没有写进设备。</p><h2 id="改成支持-Scribe"><a href="#改成支持-Scribe" class="headerlink" title="改成支持 Scribe"></a>改成支持 Scribe</h2><p>重新连上之后，先改界面，再安装。</p><p>做法是保留原来的 1264×1680 设计坐标，在绘制和点按时换算到实屏：</p><ul><li>横向比例按实屏宽度除以 1264</li><li>纵向比例按实屏高度除以 1680</li><li>字号、圆角、圆形按钮用两个比例里较小的那个，避免被拉扁</li></ul><p>书架、书城、登录页、设置页和阅读菜单走这套换算。阅读正文继续用 Scribe 的真实宽高排版，这样字不会先按小屏画完再放大。页边距按横向比例放大，正文上下边距按纵向比例放大。</p><p>点按位置先从实屏坐标换回设计坐标，再交给原来的按钮判断。阅读页里，划线和选区来自正文排版，仍用实屏坐标；快捷菜单的尺寸按屏幕比例放大。</p><p>改动集中在 <code>layout.lua</code>、<code>canvas.lua</code>，以及各个页面的尺寸和触摸入口。适配后的源码放在本地仓库 <code>weread-kindle-scribe</code>。</p><h2 id="拷进设备"><a href="#拷进设备" class="headerlink" title="拷进设备"></a>拷进设备</h2><p>Scribe 仍然只能走 MTP。安装时退出 USB File Manager，用 libmtp 以未缓存方式打开设备，避免在缓存设备上列目录失败。同一时间只能有一个 MTP 客户端。</p><p>当天拷贝完成后，程序在设备上核对到了这些对象：</p><ul><li><code>weread/main.lua</code></li><li><code>weread/dev-ssh.sh</code></li><li><code>weread/fonts</code></li><li><code>weread/weread</code></li><li><code>weread/launcher</code></li><li><code>documents/weread.sh</code></li></ul><p>拷贝结束后，这台 Kindle 再次从 USB 上离开。文件核对发生在断开之前。当时没有在 Kindle 屏幕上打开「微信读书」，所以界面是否铺满、按钮是否点得中，还要在设备上确认。</p><p>后来要把同一套文件再推一次时，Kindle 已经拔掉，USB File Manager 停在等待插入设备。仓库随后尝试推到 GitHub，当时 <code>github.com</code> 的 443 端口连接超时，远程仓库建出来了，代码还没有推上去。</p><h2 id="还要在机器上做的事"><a href="#还要在机器上做的事" class="headerlink" title="还要在机器上做的事"></a>还要在机器上做的事</h2><ol><li>拔掉数据线。</li><li>在书库打开「微信读书」。第一次启动会生成 <code>run.sh</code>。</li><li>同意协议，获取二维码，用微信扫码。</li><li>登录需要 Wi-Fi。固件继续停在 5.19.6。</li><li>同一时间只能登录一台墨水屏设备。</li></ol><p>日志在 Kindle 的 <code>/mnt/us/weread/crash.log</code>。</p><p>这次没有升级固件，没有重新越狱，也没有安装觅阅、墨痕或 VeraDroid。</p><h2 id="风险"><a href="#风险" class="headerlink" title="风险"></a>风险</h2><p>这是非官方客户端，仅供个人学习。2026 年 12 月初，微信读书把私自安装第三方插件定性为违规。这个客户端属于非官方登录，账号可能被限制。官方风险更低的路径仍是 Kindle 浏览器打开网页版。</p><p>本项目与腾讯、KOReader、Amazon 无关。微信读书的图标、素材和部分字体仍归腾讯。</p>]]>
+    </content>
+    <id>https://blog.tjdata.site/posts/7813597.html</id>
+    <link href="https://blog.tjdata.site/posts/7813597.html"/>
+    <published>2026-12-26T04:14:35.000Z</published>
+    <summary>
+      <![CDATA[<p>2026-12-26，我在一台已经越狱、并且装好 KOReader 的 Kindle Scribe 2022 上，把微信读书书架接到墨水屏里。机器固件停在 5.19.6。当时 Amazon 上这代 Scribe 的公开固件已经到 5.20.3，连 Wi-Fi 前要避免自动升]]>
+    </summary>
+    <title>在 Kindle Scribe 上安装微信读书</title>
+    <updated>2026-12-26T04:14:35.055Z</updated>
+  </entry>
   <entry>
     <author>
       <name>chenlongxu</name>
@@ -24,7 +45,7 @@
     <published>2026-12-20T07:40:43.000Z</published>
     <summary>从处理小事时的两种状态，想到喜欢的富士 X100VI，还有我希望怎样度过接下来的三年。</summary>
     <title>我把认真留给了工作，留给生活的却是「差不多」</title>
-    <updated>2026-12-20T07:40:44.864Z</updated>
+    <updated>2026-12-20T07:41:13.599Z</updated>
   </entry>
   <entry>
     <author>
@@ -389,23 +410,5 @@
     </summary>
     <title>因果推断读书笔记（上）</title>
     <updated>2026-12-13T09:07:26.767Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>chenlongxu</name>
-    </author>
-    <category term="生活杂谈" scheme="https://blog.tjdata.site/categories/%E7%94%9F%E6%B4%BB%E6%9D%82%E8%B0%88/"/>
-
-    <content>
-      <![CDATA[<p>从未想象过南方的夏天会如此的丰富多彩，阳光和暴雨的展开姿势是内陆从未见过的大开大合。当天气明媚的时候，仿佛广州塔都在微笑，而当暴雨倾城，突然分不清天地之间的边界。很幸运可以在六月底背负着被航班取消，踏着十个小时的高铁来到羊城，开始了自己的“无问西东“的暑期实习，也希望自己的秋招可以顺利。</p><blockquote><p>“无问西东” 是这个暑假的旋律</p></blockquote><p>朴实竟然是我对腾讯的第一眼，T.I.T 创意园中穿插着矮楼和高树，这些树儿不知何时初见行人，又不知送走了多少代观众。艺术氛围在这里是不缺的，但没想到在游客之中也穿插 B1～B10 的工区，这边是办公地点的，不问西东是未来两个月的主旋律。</p><p>人总是需要追踪点什么才能跑过时间的流失，有的时候是什么都不说的骑着摩托车去体验地面的温度，也有的时候是被赶鸭子上架上手工作。前者是感受生命的禅意，后者可能是感受生命的跳动。初入实习的时候很难适应快节奏：不会写 OKR，看不懂周报黑话，甚至连 SQL 都不熟练，但可能知道自己缺点的时候才是成长最快的时候。当知道自己眼里有梁木之后，时间成为最宝贵的东西。</p><p>天而复始的起床-冥想-工作-下班的飞轮是盛夏的核心，吃掉十几个西瓜、经历过多次暴雨，不知道听过多少蝉鸣，当度过答辩，满下脚步确发现这个夏天已经过去了，如果等站在行刑队面前，一定忘不了这个夏天的坚持。感谢实习中遇到的人让我自己成长，见识到了一个更深层次的世界，也明白追求完美再实际中就要动手去做，“无问西东”是我学到最宝贵的教训。</p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/blog/DSC00223.JPG" alt="DSC00223" style="zoom:10%;" /><blockquote><p> “ 我是谁？我从哪里来？我向哪里去？“ 是无论何时都需要回答的问题</p></blockquote><p>但我好像还是不知道自己应该选择什么样的职业。在绿皮书中，博士爆发时说“我不够黑，我也不够白，告诉我我是谁？”，同样的悖论在日漫中也有体现，无论是金木还是艾伦，当系统中出现变化的人，无法找到自我认同是最大的障碍，筚路蓝缕的孤独只有初代人才能体会。当踏破铁鞋，行半百却蓦然发现不知道自己在哪里，也不知道自己需要什么。</p><p>本人的专业是可笑的交通信息，是个问题非常多的专业。可以说是跨越再文科、工科、理科、商科之外的专业，曾经去过工地见过道路施工，也上过铁路搬过道岔机，了解机场的飞机起飞，也写过公交的排班算法，既要会出彩的报告能力，也要过硬的代码素质，还要探讨群体的管理。仿佛这个专业告诉过我们世界上所有的难题，唯一不告诉的是怎么去解决这些问题。但也幸运的是在这个四不像的专业中，找到了自己喜欢并热爱的东西 – 数据和代码。</p><p>热爱代码是自己的第一步，第一次接触代码是在高中的信息科上，唯一的工具是家里一台 03 年生产的奔腾笔记本，第一次安装 Python，在交互式命令行敲击 print（‘hello world’）,就觉得这是非常酷的事情。上大学最喜欢的一门课是嵌入式系统（交通也要学这个，是不是很神奇），当看到自己写的代码经历烧录和串口传输可以操控硬件，是一件非常有成就感的事情，内心一直希望可以和乔布斯一样可以造出自己的盗版电话机，直到本科的信息论上老师说不同频段使用有规范，才发现条条框框早已梳在虚拟世界之中，接下来唯一有趣的便是数据了。</p><p>机器学习是数据处理中非常热门的话题，但是它到底解决了什么问题？从另外一个角度，当前社会生产力已经经历了很多次的分类，庞大甚至恐怖的信息分发机制笼罩着人们的生活：新闻、生活、外卖、购物、出行… 也由此产生了大量需要决策的需求，而如何将人力解放来使用模型解决它可以解决的问题，让人来确定模型去哪里便是机器学习的意义所在。而幸运的是交通中从不缺难题，因此机器学习、深度学习、强化学习中一些模型也慢慢被尝试动手下来，仿佛自己学会了很多。</p><p>打击来自日常实习的寻找，还记得字节的面试官问我“你知道辛普森悖论”吗？感觉自己就像骄傲的地球人被水滴戳破了虚浮的外表，好像自己从来没有认真的做过什么呢，模型也是只会调包，推导的公式也是复述的，所幸的是通过了滴滴的面试，让我得以认识到真实公司的运作，第一次见识如何处理大规模数据，第一次认真的魔改模型和调参，第一次因为模型效果不够好而焦虑，也第一次因为模型评估通过而高兴。明白了自己的优势并不是刷榜式的改模型，而是针对业务需求是分析问题、应用工具，这边是我需要往哪去。</p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/blog/53c6bb3ed9e27fc57f283b56c0aaadba.jpg" alt="53c6bb3ed9e27fc57f283b56c0aaadba" style="zoom:10%;" /><blockquote><p>心中有信仰，脚下才有力量</p></blockquote><p>人总是需要信仰的，这样才能保持前进的步伐。</p><ul><li>信仰可以是金钱，这是人类社会最通用的等价值交换物，也是个体耐以生存的必要，保持对金钱的渴望才能对现在有更多的动力，但也会专注与六便士而忽略远方的月亮。</li><li>信仰可以是兴趣，因为喜欢代码，旁边的开发小哥会参加 icpc，也会在闲暇时间刷题提升能力，这样的生活是愉悦的，是不自知的。</li><li>信仰也可以来自外部，当失去力量的时候往往需要外部的力量来激励自己，或者说“情绪价值”，保持对代码的热爱可以让人更快速的学习，保持对总结的热爱，可以规范人的行为</li></ul><p>所以在秋招的时候，由于不信任自己擅长什么，在过去一周都过的浑浑噩噩的。所以在此希望自己能勉励自己，在看见自己不足的情况下才是应该成长的时候，去前进而不是去逃避。也希望可以避免成为乌合之众，在牛马之中也可以有天命人的激情。</p>]]>
-    </content>
-    <id>https://blog.tjdata.site/posts/21152.html</id>
-    <link href="https://blog.tjdata.site/posts/21152.html"/>
-    <published>2024-09-03T12:55:42.000Z</published>
-    <summary>
-      <![CDATA[<p>从未想象过南方的夏天会如此的丰富多彩，阳光和暴雨的展开姿势是内陆从未见过的大开大合。当天气明媚的时候，仿佛广州塔都在微笑，而当暴雨倾城，突然分不清天地之间的边界。很幸运可以在六月底背负着被航班取消，踏着十个小时的高铁来到羊城，开始了自己的“无问西东“的暑期实习，也希望自己的]]>
-    </summary>
-    <title>盛夏之后，苦秋之前 ｜ 致求职</title>
-    <updated>2024-09-03T14:23:11.000Z</updated>
   </entry>
 </feed>

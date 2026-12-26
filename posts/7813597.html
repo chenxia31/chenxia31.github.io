@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme="light">
+
+
+<head>
+  <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/7813597.html","description":"2026-12-26，我在一台已经越狱、并且装好 KOReader 的 Kindle Scribe 2022 上，把微信读书书架接到墨水屏里。机器固件停在 5.19.6。当时 Amazon 上这代 Scribe 的公开固件已经到 5.20.3，连 Wi-Fi 前要避免自动升级，否则已有越狱可能失效。 这台机器","headline":"在 Kindle Scribe 上安装微信读书","mainEntityOfPage":"https://blog.tjdata.site/posts/7813597.html","datePublished":"2026-12-26T04:14:35.000Z","dateModified":"2026-12-26T04:14:35.055Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/avatar.png">
+  
+    <link rel="canonical" href="https://blog.tjdata.site/posts/7813597.html"/>
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="chenlongxu">
+  <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
+  
+    <meta name="description" content="2026-12-26，我在一台已经越狱、并且装好 KOReader 的 Kindle Scribe 2022 上，把微信读书书架接到墨水屏里。机器固件停在 5.19.6。当时 Amazon 上这代 Scribe 的公开固件已经到 5.20.3，连 Wi-Fi 前要避免自动升级，否则已有越狱可能失效。 这台机器">
+<meta property="og:type" content="article">
+<meta property="og:title" content="在 Kindle Scribe 上安装微信读书 - Chenlong&#39;s blog">
+<meta property="og:url" content="https://blog.tjdata.site/posts/7813597.html">
+<meta property="og:site_name" content="Chenlong&#39;s blog">
+<meta property="og:description" content="2026-12-26，我在一台已经越狱、并且装好 KOReader 的 Kindle Scribe 2022 上，把微信读书书架接到墨水屏里。机器固件停在 5.19.6。当时 Amazon 上这代 Scribe 的公开固件已经到 5.20.3，连 Wi-Fi 前要避免自动升级，否则已有越狱可能失效。 这台机器">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
+<meta property="article:published_time" content="2026-12-26T04:14:35.000Z">
+<meta property="article:modified_time" content="2026-12-26T04:14:35.055Z">
+<meta property="article:author" content="chenlongxu">
+<meta property="article:tag" content="Kindle">
+<meta property="article:tag" content="微信读书">
+<meta property="article:tag" content="KOReader">
+<meta property="article:tag" content="越狱">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
+  
+  
+  
+    <meta name="google-adsense-account" content="ca-pub-2726831600479482">
+
+  
+  <title>在 Kindle Scribe 上安装微信读书 - Chenlong&#39;s blog</title>
+
+  
+    <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/notebook.css">
+
+
+
+  
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+    <!-- Google tag (gtag.js) -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        Fluid.utils.createScript("https://www.googletagmanager.com/gtag/js?id=G-7C4ZQRJ832", function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', 'G-7C4ZQRJ832');
+        });
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Chenlong's blog" type="application/atom+xml">
+</head>
+
+<body>
+
+
+<div class="notebook">
+  <header><nav class="shelf" aria-label="网站导航">
+  <div class="identity">
+    <a href="/"><img src="/img/avatar.png" srcset="/img/loading.gif" lazyload width="32" height="32" alt="">Chenlong</a>
+    <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="chapters" onclick="let n=document.getElementById('chapters');this.setAttribute('aria-expanded',String(n.classList.toggle('opened')))">菜单</button>
+  </div>
+  <div id="chapters">
+    <p>数据科学与机器学习<br>开发笔记，偶尔写生活。</p>
+    <button type="button" class="find" id="search-btn" data-toggle="modal" data-target="#modalSearch"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 5 5"/></svg>搜索文章</button>
+    
+    
+      <a href="/" >首页 <span> / home</span></a>
+    
+      <a href="/travel/" >游记 <span> / travel</span></a>
+    
+      <a href="/movies/" >影评 <span> / movies</span></a>
+    
+      <a href="/shopping/" >购物 <span> / shopping</span></a>
+    
+      <a href="/categories/" >分类 <span> / categories</span></a>
+    
+      <a href="/atom.xml" >订阅 <span> / rss</span></a>
+    
+      <a href="/about/" >关于 <span> / about</span></a>
+    
+    <button id="color-toggle-btn" type="button"><i id="color-toggle-icon" aria-hidden="true"></i> 切换明暗</button>
+    <small>© 2026 Chenlong Xu<br><a href="/privacy/">隐私说明</a> · <a href="/about/">联系我</a></small>
+  </div>
+</nav>
+</header>
+  <main id="board-ctn">
+    <div id="board">
+    
+      <h1 class="page-heading">在 Kindle Scribe 上安装微信读书</h1>
+      
+      <p class="byline"><time datetime="2026-12-26T04:14:35.000Z">2026-12-26</time> · <a href="/about/">Chenlong Xu</a>
+         · <a href="/categories/%E6%95%B0%E7%A0%81%E6%8A%98%E8%85%BE/">数码折腾</a>
+      </p>
+      
+    
+    <article class="post-content mx-auto">
+
+            
+            
+              <div class="markdown-body">
+                
+                <p>2026-12-26，我在一台已经越狱、并且装好 KOReader 的 Kindle Scribe 2022 上，把微信读书书架接到墨水屏里。机器固件停在 5.19.6。当时 Amazon 上这代 Scribe 的公开固件已经到 5.20.3，连 Wi-Fi 前要避免自动升级，否则已有越狱可能失效。</p>
+<p>这台机器和常见的 Paperwhite 教程不一样。固件 5.16.3 之后走 MTP，Finder 不会把它显示成磁盘。Mac 上要用 Send to Kindle 的 USB File Manager，或者 libmtp。屏幕是 1860×2480，按 1264×1680 写死的界面会错位。退出 KOReader 之后，电脑才能稳定看到设备。</p>
+<h2 id="先核对过的几条路"><a href="#先核对过的几条路" class="headerlink" title="先核对过的几条路"></a>先核对过的几条路</h2><p>起点是一篇公众号文章：越狱，安装 KOReader，再装非官方插件「觅阅 &#x2F; MiuRead」，可选再装锁屏统计插件「墨痕 &#x2F; InkStain」。</p>
+<p>觅阅是 KOReader 上的非官方微信读书客户端。墨痕只做休眠壁纸和阅读统计，不能代替觅阅去读书架。到当天，原仓库 <code>miumiupy98-art/miuread-koreader</code> 和 <code>miuread-v6.6.6-full.zip</code> 都是 404。作者账号还在，<code>little-things</code> 从 12 月 11 日起发布「觅阅 alpha」全量包，稳定通道当时是 <code>alpha-0.1.2</code>。这些包没有装进这台 Scribe。</p>
+<p><code>mossoy/miuread-koreader</code> 能打开，但是 2026-08 的旧 beta，没有 Releases。其他 KOReader 微信读书插件也还挂着公开包。2026-12-04 的微信读书声明针对的是第三方插件这一类，换一个插件并不能离开这个范围。</p>
+<p>不走插件的路也看过：</p>
+<ul>
+<li>官方给 Kindle 的路径是浏览器打开 <code>ink.weread.qq.com</code>。要一直联网，书下不到本地。</li>
+<li>没有官方 Kindle 应用。</li>
+<li>VeraDroid 可以在越狱 Kindle 上跑精简 Android，再装官方墨水屏 APK。离线包下载并核对过，后来没有装进这台机器。</li>
+</ul>
+<h2 id="改用-weread-kindle"><a href="#改用-weread-kindle" class="headerlink" title="改用 weread-kindle"></a>改用 weread-kindle</h2><p>随后指定安装 <a target="_blank" rel="noopener" href="https://github.com/Zz2217967571/weread-kindle">Zz2217967571&#x2F;weread-kindle</a>。这是跑在 KOReader 底层上的非官方客户端，界面仿官方墨水屏版 2.1.2。书库入口名称是「微信读书」。登录方式是微信扫码。</p>
+<p>原仓库的安装脚本要求 Kindle 挂载出 <code>documents/</code> 和 <code>koreader/</code>，默认路径是 <code>/Volumes/Kindle</code>。Scribe 没有这个挂载点。原作者也写明：只在 Oasis 3、固件 5.18 系列上测过，界面坐标按 1264×1680 编写。</p>
+<p>第一次连接时，USB File Manager 能列出 <code>documents</code>、<code>koreader</code>，剩余空间大约 10.85 GB。安装包按原脚本规则在电脑上准备好了。为了用命令行拷贝，先退出 USB File Manager，并安装了 libmtp。随后 Kindle 从 USB 上消失，文件当时还没有写进设备。</p>
+<h2 id="改成支持-Scribe"><a href="#改成支持-Scribe" class="headerlink" title="改成支持 Scribe"></a>改成支持 Scribe</h2><p>重新连上之后，先改界面，再安装。</p>
+<p>做法是保留原来的 1264×1680 设计坐标，在绘制和点按时换算到实屏：</p>
+<ul>
+<li>横向比例按实屏宽度除以 1264</li>
+<li>纵向比例按实屏高度除以 1680</li>
+<li>字号、圆角、圆形按钮用两个比例里较小的那个，避免被拉扁</li>
+</ul>
+<p>书架、书城、登录页、设置页和阅读菜单走这套换算。阅读正文继续用 Scribe 的真实宽高排版，这样字不会先按小屏画完再放大。页边距按横向比例放大，正文上下边距按纵向比例放大。</p>
+<p>点按位置先从实屏坐标换回设计坐标，再交给原来的按钮判断。阅读页里，划线和选区来自正文排版，仍用实屏坐标；快捷菜单的尺寸按屏幕比例放大。</p>
+<p>改动集中在 <code>layout.lua</code>、<code>canvas.lua</code>，以及各个页面的尺寸和触摸入口。适配后的源码放在本地仓库 <code>weread-kindle-scribe</code>。</p>
+<h2 id="拷进设备"><a href="#拷进设备" class="headerlink" title="拷进设备"></a>拷进设备</h2><p>Scribe 仍然只能走 MTP。安装时退出 USB File Manager，用 libmtp 以未缓存方式打开设备，避免在缓存设备上列目录失败。同一时间只能有一个 MTP 客户端。</p>
+<p>当天拷贝完成后，程序在设备上核对到了这些对象：</p>
+<ul>
+<li><code>weread/main.lua</code></li>
+<li><code>weread/dev-ssh.sh</code></li>
+<li><code>weread/fonts</code></li>
+<li><code>weread/weread</code></li>
+<li><code>weread/launcher</code></li>
+<li><code>documents/weread.sh</code></li>
+</ul>
+<p>拷贝结束后，这台 Kindle 再次从 USB 上离开。文件核对发生在断开之前。当时没有在 Kindle 屏幕上打开「微信读书」，所以界面是否铺满、按钮是否点得中，还要在设备上确认。</p>
+<p>后来要把同一套文件再推一次时，Kindle 已经拔掉，USB File Manager 停在等待插入设备。仓库随后尝试推到 GitHub，当时 <code>github.com</code> 的 443 端口连接超时，远程仓库建出来了，代码还没有推上去。</p>
+<h2 id="还要在机器上做的事"><a href="#还要在机器上做的事" class="headerlink" title="还要在机器上做的事"></a>还要在机器上做的事</h2><ol>
+<li>拔掉数据线。</li>
+<li>在书库打开「微信读书」。第一次启动会生成 <code>run.sh</code>。</li>
+<li>同意协议，获取二维码，用微信扫码。</li>
+<li>登录需要 Wi-Fi。固件继续停在 5.19.6。</li>
+<li>同一时间只能登录一台墨水屏设备。</li>
+</ol>
+<p>日志在 Kindle 的 <code>/mnt/us/weread/crash.log</code>。</p>
+<p>这次没有升级固件，没有重新越狱，也没有安装觅阅、墨痕或 VeraDroid。</p>
+<h2 id="风险"><a href="#风险" class="headerlink" title="风险"></a>风险</h2><p>这是非官方客户端，仅供个人学习。2026 年 12 月初，微信读书把私自安装第三方插件定性为违规。这个客户端属于非官方登录，账号可能被限制。官方风险更低的路径仍是 Kindle 浏览器打开网页版。</p>
+<p>本项目与腾讯、KOReader、Amazon 无关。微信读书的图标、素材和部分字体仍归腾讯。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%95%B0%E7%A0%81%E6%8A%98%E8%85%BE/" class="category-chain-item">数码折腾</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>在 Kindle Scribe 上安装微信读书</div>
+      <div>https://blog.tjdata.site/posts/7813597.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>chenlongxu</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月26日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/ordinary-days.html" title="我把认真留给了工作，留给生活的却是「差不多」">
+                        <span class="hidden-mobile">我把认真留给了工作，留给生活的却是「差不多」</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="valine"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#valine', function() {
+      Fluid.utils.createScript('https://lib.baomitu.com/valine/1.5.1/Valine.min.js', function() {
+        var options = Object.assign(
+          {"appId":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","appKey":"dFO07CA3WzWD6PlBNQwhQHuy","path":"window.location.pathname","placeholder":null,"avatar":"retro","meta":["nick","mail","link"],"requiredFields":[],"pageSize":10,"lang":"zh-CN","highlight":false,"recordIP":false,"serverURLs":"","emojiCDN":null,"emojiMaps":null,"enableQQ":false},
+          {
+            el: "#valine",
+            path: window.location.pathname
+          }
+        )
+        new Valine(options);
+        Fluid.utils.waitElementVisible('#valine .vcontent', () => {
+          var imgSelector = '#valine .vcontent img:not(.vemoji)';
+          Fluid.plugins.imageCaption(imgSelector);
+          Fluid.plugins.fancyBox(imgSelector);
+        })
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+</article>
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+    </div>
+    <footer><a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a> · <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> / <a target="_blank" rel="noopener" href="https://github.com/fluid-dev/hexo-theme-fluid">Fluid</a></footer>
+  </main>
+  <aside class="outline" aria-label="本页目录">
+    
+    <div><ol class="contents"><li class="contents-item contents-level-2"><a class="contents-link" href="#%E5%85%88%E6%A0%B8%E5%AF%B9%E8%BF%87%E7%9A%84%E5%87%A0%E6%9D%A1%E8%B7%AF"><span class="contents-text">先核对过的几条路</span></a></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E6%94%B9%E7%94%A8-weread-kindle"><span class="contents-text">改用 weread-kindle</span></a></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E6%94%B9%E6%88%90%E6%94%AF%E6%8C%81-Scribe"><span class="contents-text">改成支持 Scribe</span></a></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E6%8B%B7%E8%BF%9B%E8%AE%BE%E5%A4%87"><span class="contents-text">拷进设备</span></a></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E8%BF%98%E8%A6%81%E5%9C%A8%E6%9C%BA%E5%99%A8%E4%B8%8A%E5%81%9A%E7%9A%84%E4%BA%8B"><span class="contents-text">还要在机器上做的事</span></a></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E9%A3%8E%E9%99%A9"><span class="contents-text">风险</span></a></li></ol></div>
+    
+  </aside>
+</div>
+<div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a id="scroll-top-button" aria-label="返回顶部" href="#" role="button">↑</a>
+
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+
+</body>
+</html>
