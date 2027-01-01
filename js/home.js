@@ -43,12 +43,18 @@
   const input = dialog.querySelector('input')
   const results = dialog.querySelector('ul')
   const status = dialog.querySelector('p')
-  let posts
-  function search(){
-    if (!posts) return
-    const query = input.value.trim().toLowerCase()
-    const hits = query ? posts.filter(post=>query.split(/\s+/).every(word=>post.text.includes(word))) : []
+  async function search(){
+    const query = input.value.trim()
     results.replaceChildren()
+    status.textContent = '正在加载…'
+    let hits
+    try {
+      hits = await window.searchPosts(query)
+    } catch {
+      status.textContent = '搜索暂时不可用，请重新输入关键词。'
+      return
+    }
+    if (input.value.trim() !== query) return
     status.textContent = query ? '找到 '+hits.length+' 篇文章' : '输入关键词搜索全站文章'
     for(const post of hits){
       const row = document.createElement('li')
@@ -70,19 +76,6 @@
   document.querySelector('#open-search').addEventListener('click',async()=>{
     dialog.showModal()
     input.focus()
-    if (posts) return search()
-    status.textContent='正在加载…'
-    try {
-      const response=await fetch('/local-search.xml')
-      if(!response.ok) throw Error()
-      const xml=new DOMParser().parseFromString(await response.text(),'application/xml')
-      if(!xml.querySelector('entry')) throw Error()
-      posts=[...xml.querySelectorAll('entry')].map(entry=>{
-        const title=entry.querySelector('title').textContent
-        const content=entry.querySelector('content')?.textContent || ''
-        return {title,url:entry.querySelector('url').textContent,text:(title+' '+content.replace(/<[^>]*>/g,' ')).toLowerCase()}
-      }).filter(post=>post.url.startsWith('/posts/'))
-      search()
-    } catch {status.textContent='搜索暂时不可用，请关闭后重试。'}
+    search()
   })
 })()

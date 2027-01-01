@@ -99,6 +99,7 @@
 
 <body>
 
+<script src="/js/post-search.js"></script>
 
   
 <div class="home">
@@ -126,6 +127,12 @@
       </div>
       <img data-no-lazyload width="1080" height="625" class="landscape" src="/img/webb-carina.jpg" alt="韦伯太空望远镜拍摄的船底座星云「宇宙悬崖」" title="NASA, ESA, CSA, and STScI">
     </section>
+    <nav class="picks" aria-label="精选文章">
+      <strong>精选阅读</strong>
+      <a href="/posts/recsys-industrial-index.html">点击涨了，收藏为什么少了？</a>
+      <a href="/posts/4e932249.html">用三格走廊算出策略价值</a>
+      <a href="/posts/22420aa8.html">一次网页请求经过了什么？</a>
+    </nav>
   
     <div id="board">
     <nav class="tabs" aria-label="文章栏目">
@@ -133,8 +140,6 @@
       <a id="tab-recent" href="/" data-section="recent">最近文章<small>103</small></a>
       
       <a id="tab-travel" href="/travel/" data-section="travel">游记<small>2</small></a>
-      
-      <a id="tab-movies" href="/movies/" data-section="movies">影评<small>0</small></a>
       
       <a id="tab-shopping" href="/shopping/" data-section="shopping">购物<small>6</small></a>
       
@@ -201,14 +206,6 @@
       <a class="more" href="/travel/">进入游记页 →</a>
     </section>
     
-    <section id="panel-movies" aria-labelledby="tab-movies" hidden>
-      
-      <p class="empty">还没有发表影评。</p>
-      
-      
-      <a class="more" href="/movies/">进入影评页 →</a>
-    </section>
-    
     <section id="panel-shopping" aria-labelledby="tab-shopping" hidden>
       
       
@@ -266,11 +263,11 @@
         
         <li><a href="/categories/%E7%AE%97%E6%B3%95%E8%AE%BE%E8%AE%A1/"><span>算法设计</span><small>1 篇</small></a></li>
         
-        <li><a href="/categories/%E4%B9%A6%E7%B1%8D%E9%98%85%E8%AF%BB/"><span>书籍阅读</span><small>1 篇</small></a></li>
-        
         <li><a href="/categories/%E6%95%B0%E7%A0%81%E6%8A%98%E8%85%BE/"><span>数码折腾</span><small>1 篇</small></a></li>
         
         <li><a href="/categories/%E8%81%8C%E5%9C%BA%E6%80%9D%E8%80%83/"><span>职场思考</span><small>1 篇</small></a></li>
+        
+        <li><a href="/categories/%E4%B9%A6%E7%B1%8D%E9%98%85%E8%AF%BB/"><span>书籍阅读</span><small>1 篇</small></a></li>
         
         <li><a href="/categories/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/"><span>推荐系统</span><small>1 篇</small></a></li>
         
@@ -283,7 +280,7 @@
     
     </div>
   </main>
-  <footer><span>© 2026 Chenlong Xu</span><a href="/privacy/">隐私说明</a><a href="/atom.xml">RSS 订阅</a></footer>
+  <footer><span>© 2027 Chenlong Xu</span><a href="/privacy/">隐私说明</a><a href="/atom.xml">RSS 订阅</a></footer>
 </div>
 <dialog id="search" aria-label="搜索文章">
   <form method="dialog"><input type="search" aria-label="搜索关键词" placeholder="搜索标题或正文…" autofocus><button>关闭</button></form>

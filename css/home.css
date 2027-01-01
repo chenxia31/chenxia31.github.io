@@ -68,3 +68,8 @@ dialog a{display:block;padding:9px 0;border-top:1px solid var(--line)}
  .intro{margin-bottom:32px}.intro a{display:inline-block;padding-top:8px}
 }
 @media(max-width:389px){.tabs small{display:none}.topics{grid-template-columns:1fr}.mast nav>*{width:32px}}
+.picks{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin:0 0 24px}
+.picks strong{color:var(--quiet)}
+.picks a{color:var(--accent)}
+.picks a:hover{text-decoration:underline}
+@media(max-width:700px){.picks{flex-direction:column}}
