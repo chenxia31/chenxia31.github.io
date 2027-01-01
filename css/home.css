@@ -48,7 +48,9 @@ small,time{font-size:13px;color:var(--quiet);font-variant-numeric:tabular-nums}
 #pagination{margin-top:26px;gap:21px;flex-wrap:wrap;font-size:14px;color:var(--quiet)}
 #pagination .current{color:var(--accent);font-weight:bold;border-bottom:1px solid}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:21px 0 36px;font-size:13px;color:var(--quiet);gap:18px}
-footer span{margin-right:auto}
+footer>span{margin-right:auto}
+footer{flex-wrap:wrap;row-gap:8px}
+footer .site-visits{flex-basis:100%}
 dialog{padding:20px 24px;width:min(540px,92vw);max-height:75vh;background:var(--paper);color:var(--ink);border:none;border-radius:10px;box-shadow:0 10px 45px #0002}
 dialog::backdrop{background:#101b1759}
 dialog form{gap:14px}
@@ -74,3 +76,5 @@ dialog a{display:block;padding:9px 0;border-top:1px solid var(--line)}
 .picks a{color:var(--accent)}
 .picks a:hover{text-decoration:underline}
 @media(max-width:700px){.picks{flex-direction:column}}
+.site-visits{display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.site-visits b{font-weight:500;color:var(--ink);margin-left:3px}

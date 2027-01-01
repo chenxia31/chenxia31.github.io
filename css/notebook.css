@@ -84,3 +84,5 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--leaf);outline-offse
 .months td,.months th{padding:10px 2px;text-align:right;border-bottom:1px solid var(--edge)}
 .months tr>:first-child{text-align:left}
 #chapters>a{padding-block:3px}
+.site-visits{display:flex;gap:10px;align-items:center;margin-top:8px;font-variant-numeric:tabular-nums}
+.site-visits b{font-weight:500;color:var(--ink);margin-left:3px}
