@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme="light">
+
+
+<head>
+  <meta charset="UTF-8">
+  
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/tide-daily.html","description":"一台年费 10.60 美元的 VPS，16 个榜单，还有一次把 8,000 万美元译成 8 万美元的教训。","headline":"把闲置 VPS 做成潮汐日报","mainEntityOfPage":"https://blog.tjdata.site/posts/tide-daily.html","datePublished":"2027-01-01T08:23:28.000Z","dateModified":"2027-01-01T08:23:30.010Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+  
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" href="/img/avatar.png">
+  
+    <link rel="canonical" href="https://blog.tjdata.site/posts/tide-daily.html"/>
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="chenlongxu">
+  <meta name="keywords" content="技术博客,Python,数据科学,AI,机器学习,编程,Hexo">
+  
+    <meta name="description" content="一台年费 10.60 美元的 VPS，16 个榜单，还有一次把 8,000 万美元译成 8 万美元的教训。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="把闲置 VPS 做成潮汐日报 - Chenlong&#39;s blog">
+<meta property="og:url" content="https://blog.tjdata.site/posts/tide-daily.html">
+<meta property="og:site_name" content="Chenlong&#39;s blog">
+<meta property="og:description" content="一台年费 10.60 美元的 VPS，16 个榜单，还有一次把 8,000 万美元译成 8 万美元的教训。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
+<meta property="article:published_time" content="2027-01-01T08:23:28.000Z">
+<meta property="article:modified_time" content="2027-01-01T08:23:30.010Z">
+<meta property="article:author" content="chenlongxu">
+<meta property="article:tag" content="技术博客">
+<meta property="article:tag" content="Python">
+<meta property="article:tag" content="数据科学">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="机器学习">
+<meta property="article:tag" content="编程">
+<meta property="article:tag" content="Hexo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
+  
+  
+  
+    <meta name="google-adsense-account" content="ca-pub-2726831600479482">
+
+  
+  <title>把闲置 VPS 做成潮汐日报 - Chenlong&#39;s blog</title>
+
+  
+    <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/notebook.css">
+
+
+
+  
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.tjdata.site","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":20,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"Python"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-7C4ZQRJ832"},"leancloud":{"app_id":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","app_key":"dFO07CA3WzWD6PlBNQwhQHuy","server_url":"https://a3q5ohns.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+    <!-- Google tag (gtag.js) -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        Fluid.utils.createScript("https://www.googletagmanager.com/gtag/js?id=G-7C4ZQRJ832", function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', 'G-7C4ZQRJ832');
+        });
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Chenlong's blog" type="application/atom+xml">
+</head>
+
+<body>
+
+<script src="/js/post-search.js"></script>
+
+<div class="notebook">
+  <header><nav class="shelf" aria-label="网站导航">
+  <div class="identity">
+    <a href="/"><img src="/img/avatar.png" srcset="/img/loading.gif" lazyload width="32" height="32" alt="">Chenlong</a>
+    <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="chapters" onclick="let n=document.getElementById('chapters');this.setAttribute('aria-expanded',String(n.classList.toggle('opened')))">菜单</button>
+  </div>
+  <div id="chapters">
+    <p>数据科学与机器学习<br>开发笔记，偶尔写生活。</p>
+    <button type="button" class="find" id="search-btn" data-toggle="modal" data-target="#modalSearch"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 5 5"/></svg>搜索文章</button>
+    
+    
+      <a href="/" >首页 <span> / home</span></a>
+    
+      <a href="/travel/" >游记 <span> / travel</span></a>
+    
+      <a href="/shopping/" >购物 <span> / shopping</span></a>
+    
+      <a href="/categories/" >分类 <span> / categories</span></a>
+    
+      <a href="/atom.xml" >订阅 <span> / rss</span></a>
+    
+      <a href="/about/" >关于 <span> / about</span></a>
+    
+    <a target="_blank" rel="noopener" href="https://daily.tjdata.site/">潮汐日报 <span> / daily</span></a>
+    <button id="color-toggle-btn" type="button"><i id="color-toggle-icon" aria-hidden="true"></i> 切换明暗</button>
+    <small>© 2027 Chenlong Xu<br><a href="/privacy/">隐私说明</a> · <a href="/about/">联系我</a></small>
+  </div>
+</nav>
+</header>
+  <main id="board-ctn">
+    <div id="board">
+    
+      <h1 class="page-heading">把闲置 VPS 做成潮汐日报</h1>
+      
+      <p class="byline"><time datetime="2027-01-01T08:23:28.000Z">2027-01-01</time> · <a href="/about/">Chenlong Xu</a>
+         · <a href="/categories/%E6%95%B0%E7%A0%81%E6%8A%98%E8%85%BE/">数码折腾</a>
+      </p>
+      
+    
+    <article class="post-content mx-auto">
+
+            
+            
+              <div class="markdown-body">
+                
+                <p>给潮汐日报测试标题翻译时，模型把一笔损失的金额缩小了 1,000 多倍。</p>
+<p>Hacker News 上有条标题叫 <code>Coinbase Hack – $80M+ Stolen</code>。翻译模型给出的金额是 80,000 美元。可原文写的是 <strong>8,000 多万美元</strong>，中间差了三个零。</p>
+<p>如果我只看中文标题，大概会直接划过去。</p>
+<p>这就是我在 2026 年底折腾的一个小东西，叫<a target="_blank" rel="noopener" href="https://daily.tjdata.site/">潮汐日报</a>。现在打开它，右上角有个「中文译题 ⇄」按钮，可以随时切回原文。这个按钮我打算一直留着。</p>
+<span id="more"></span>
+
+<h2 id="一年-10-60-美元的机器，拿来做什么"><a href="#一年-10-60-美元的机器，拿来做什么" class="headerlink" title="一年 10.60 美元的机器，拿来做什么"></a>一年 10.60 美元的机器，拿来做什么</h2><p>12 月 26 日整理数字资产，翻出一台还在续费的 RackNerd VPS。1 核、1 GB 内存、25 GB 硬盘。印象里它已经闲了很长时间，登录一看，居然还有个停了 13 个月的微信机器人，光 Docker 镜像就占了 2 GB。</p>
+<p>我想了想，平时打开电脑，总会顺手看看 Hacker News，翻一下 GitHub，再去几个中文社区逛逛。机器既然一直开着，能不能让它替我先逛一圈？</p>
+<p>最初参考的是 <a target="_blank" rel="noopener" href="https://decohack.com/hn/">DecoHack 的 HN 日榜</a>。我用 Python 拉取上一个 UTC 自然日发布的帖子，按得分排出前 30 条，再挑出 Show HN 和 Ask HN 各 5 条。前者看大家做了什么，后者看大家还在为什么事犯愁。</p>
+<p>第一次回填三天数据，分别有 700、968 和 1,120 条。接口一次最多返回 1,000 条。要是碰巧只测前两天，代码看起来一点毛病也没有。</p>
+<p>现在每次取完，我会比较接口报告的总数和实际拿到的条数。没取全，就把这段时间从中间切开，分两次取，最后按帖子 ID 去重。<strong>先把候选集拿全，再排前 30。</strong> 少掉的 120 条里，完全可能有当天的第一名。</p>
+<h2 id="208-条热榜，能合并掉多少"><a href="#208-条热榜，能合并掉多少" class="headerlink" title="208 条热榜，能合并掉多少"></a>208 条热榜，能合并掉多少</h2><p>后来又参考<a target="_blank" rel="noopener" href="https://tophub.today/">今日热榜</a>，加了微博、小红书、B 站、虎嗅、知乎、V2EX 和<a target="_blank" rel="noopener" href="https://daily.tjdata.site/#hupu">虎扑社区</a>等来源。到 2027 年 1 月 1 日上午，首页有了 16 个榜单。</p>
+<p>我原以为几个平台的话题重合度很高，合并一下能省掉一大半。结果那次采集了 208 条，合并之后还有 <strong>202 条</strong>。</p>
+<p>这里有个很大的限制。我只比较标题，去掉空格和标点，再看文字相似度。比如「上海近7000人赶考网约车证」在两个平台上几乎一字不差，很容易合并。要是一边写报名人数，另一边采访司机，即使讲的是同一件事，也很可能被算成两条。</p>
+<p>所以 202 是这套规则得到的标题组数，不能据此说有 202 件不同的事。我把「跨榜速览」里同时出现在多个榜单的标题放到了前面，下面保留每个平台的排名和链接。点进去看同一个话题在不同社区里吵些什么，倒是挺有意思。</p>
+<h2 id="免费的源，有时会很安静地坏掉"><a href="#免费的源，有时会很安静地坏掉" class="headerlink" title="免费的源，有时会很安静地坏掉"></a>免费的源，有时会很安静地坏掉</h2><p>接虎嗅时碰到了三种结果。一个 RSS 能打开，里面一篇文章都没有。另一个有标题、有链接，最新一篇停在 2024 年 8 月。第三个才有当天上午刚发的文章。</p>
+<p>这让我对页面上写的「更新时间」谨慎了不少。潮汐日报每半小时检查一次热榜，页面显示的是最近一次成功采集的时间。上游要是一直返回同一份旧内容，采集照样能成功。现在能识别的是请求失败、空榜和部分异常返回，遇到这些情况会沿用上次的结果，标出「缓存」。</p>
+<p>微博、小红书、B 站和虎扑用了<a target="_blank" rel="noopener" href="https://github.com/decemberpei/Rss">第三方 RSS</a>，虎嗅用了 <a target="_blank" rel="noopener" href="https://plink.anyfeeder.com/huxiu">AnyFeeder</a>。微博和小红书点开是话题搜索页，虎扑按订阅源顺序展示。喜欢直接用阅读器的朋友也可以<a target="_blank" rel="noopener" href="https://daily.tjdata.site/hupu.xml">订阅虎扑这三栏</a>。</p>
+<h2 id="1-GB-内存，够用吗"><a href="#1-GB-内存，够用吗" class="headerlink" title="1 GB 内存，够用吗"></a>1 GB 内存，够用吗</h2><p>目前够用。采集、翻译和发布都交给 systemd 定时执行，生成一份静态 HTML 和几份 JSON。Caddy 负责 HTTPS。打开网页时不需要等模型推理，Mac 关机也不影响下一期更新。</p>
+<p>翻译用的是本地英译中模型。开头那次翻车之后，我给程序加了一道检查。遇到金额、数量级等容易出错的写法，先保留英文。其他标题译完再比对数字，不一致就退回原文。人工校对过的标题单独保存，下一次更新时优先用。</p>
+<p>想自己折腾的话，可以直接打开<a target="_blank" rel="noopener" href="https://daily.tjdata.site/api/v1/boards.json">热榜 JSON</a>、<a target="_blank" rel="noopener" href="https://daily.tjdata.site/api/v1/topics.json">跨榜合并结果</a>和<a target="_blank" rel="noopener" href="https://daily.tjdata.site/api/v1/status.json">采集状态</a>。这次没有添购服务器，也没有买付费榜单接口。</p>
+<p>最后，页面从液态玻璃一路改成了 Linux 终端的样子，左上角还放了一只像素企鹅。按 <code>/</code> 搜索，<code>Esc</code> 清空，<code>J</code> 和 <code>K</code> 上下选，回车打开原文。看到想稍后读的，点一下星标，收藏就留在当前浏览器里。</p>
+<p>如果你也有一台闲着的 VPS，暂时想不到能用它做什么，可以打开<a target="_blank" rel="noopener" href="https://daily.tjdata.site/">潮汐日报</a>，按一下 <code>6</code>，看看今天大家在 Show HN 交了些什么作业。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%95%B0%E7%A0%81%E6%8A%98%E8%85%BE/" class="category-chain-item">数码折腾</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>把闲置 VPS 做成潮汐日报</div>
+      <div>https://blog.tjdata.site/posts/tide-daily.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>chenlongxu</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2027年1月1日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/7813597.html" title="在 Kindle Scribe 上安装微信读书">
+                        <span class="hidden-mobile">在 Kindle Scribe 上安装微信读书</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="valine"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#valine', function() {
+      Fluid.utils.createScript('https://lib.baomitu.com/valine/1.5.1/Valine.min.js', function() {
+        var options = Object.assign(
+          {"appId":"a3q5ohNSDjkVMwk3Blp6NunC-gzGzoHsz","appKey":"dFO07CA3WzWD6PlBNQwhQHuy","path":"window.location.pathname","placeholder":null,"avatar":"retro","meta":["nick","mail","link"],"requiredFields":[],"pageSize":10,"lang":"zh-CN","highlight":false,"recordIP":false,"serverURLs":"","emojiCDN":null,"emojiMaps":null,"enableQQ":false},
+          {
+            el: "#valine",
+            path: window.location.pathname
+          }
+        )
+        new Valine(options);
+        Fluid.utils.waitElementVisible('#valine .vcontent', () => {
+          var imgSelector = '#valine .vcontent img:not(.vemoji)';
+          Fluid.plugins.imageCaption(imgSelector);
+          Fluid.plugins.fancyBox(imgSelector);
+        })
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+</article>
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+    </div>
+    <footer><a target="_blank" rel="noopener" href="https://daily.tjdata.site/">潮汐日报</a> · <a href="/privacy/">隐私说明</a> · <a href="/atom.xml">RSS</a> · <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> / <a target="_blank" rel="noopener" href="https://github.com/fluid-dev/hexo-theme-fluid">Fluid</a></footer>
+  </main>
+  <aside class="outline" aria-label="本页目录">
+    
+    <div><ol class="contents"><li class="contents-item contents-level-2"><a class="contents-link" href="#%E4%B8%80%E5%B9%B4-10-60-%E7%BE%8E%E5%85%83%E7%9A%84%E6%9C%BA%E5%99%A8%EF%BC%8C%E6%8B%BF%E6%9D%A5%E5%81%9A%E4%BB%80%E4%B9%88"><span class="contents-text">一年 10.60 美元的机器，拿来做什么</span></a></li><li class="contents-item contents-level-2"><a class="contents-link" href="#208-%E6%9D%A1%E7%83%AD%E6%A6%9C%EF%BC%8C%E8%83%BD%E5%90%88%E5%B9%B6%E6%8E%89%E5%A4%9A%E5%B0%91"><span class="contents-text">208 条热榜，能合并掉多少</span></a></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E5%85%8D%E8%B4%B9%E7%9A%84%E6%BA%90%EF%BC%8C%E6%9C%89%E6%97%B6%E4%BC%9A%E5%BE%88%E5%AE%89%E9%9D%99%E5%9C%B0%E5%9D%8F%E6%8E%89"><span class="contents-text">免费的源，有时会很安静地坏掉</span></a></li><li class="contents-item contents-level-2"><a class="contents-link" href="#1-GB-%E5%86%85%E5%AD%98%EF%BC%8C%E5%A4%9F%E7%94%A8%E5%90%97"><span class="contents-text">1 GB 内存，够用吗</span></a></li></ol></div>
+    
+  </aside>
+</div>
+<div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a id="scroll-top-button" aria-label="返回顶部" href="#" role="button">↑</a>
+
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+
+</body>
+</html>
