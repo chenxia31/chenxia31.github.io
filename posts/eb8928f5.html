@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   
   
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/eb8928f5.html","description":"对决策树中有关的boosting方法进行总结，包括最基本的Adaboost、然后了解从提升树（Boosting Tree）到之后的梯度提升回归树（Gradient boosting decision tree），希望可以了解其中的Boosting方法的脉络，也为之后的XGBoost和LightGBM的学习奠定","headline":"CS229机器学习 boosting 方法 ｜ Vol10","mainEntityOfPage":"https://blog.tjdata.site/posts/eb8928f5.html","datePublished":"2024-04-29T08:38:46.000Z","dateModified":"2026-12-13T09:07:26.736Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/eb8928f5.html","description":"对决策树中有关的boosting方法进行总结，包括最基本的Adaboost、然后了解从提升树（Boosting Tree）到之后的梯度提升回归树（Gradient boosting decision tree），希望可以了解其中的Boosting方法的脉络，也为之后的XGBoost和LightGBM的学习奠定","headline":"CS229机器学习 boosting 方法 ｜ Vol10","mainEntityOfPage":"https://blog.tjdata.site/posts/eb8928f5.html","datePublished":"2024-04-29T08:38:46.000Z","dateModified":"2027-01-01T03:34:31.563Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
   
 
   <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T08:38:46.000Z">
-<meta property="article:modified_time" content="2026-12-13T09:07:26.736Z">
+<meta property="article:modified_time" content="2027-01-01T03:34:31.563Z">
 <meta property="article:author" content="chenlongxu">
 <meta property="article:tag" content="机器学习">
 <meta property="article:tag" content="CS229">
@@ -234,7 +234,7 @@
 <p>2-3 重新计算一个回归树</p>
 <p>2-4 更新现有的模型</p>
 <p>2-5 得到最终的回归树</p>
-<p>[gradient_boosting.pdf](<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/Gradient">https://zhuanlan.zhihu.com/Gradient</a> Boosting算法的原理解析 adea61fa3573481aaf9534834231c2c8&#x2F;gradient_boosting.pdf)</p>
+<p><a target="_blank" rel="noopener" href="https://www.ccs.neu.edu/home/vip/teach/MLcourse/4_boosting/slides/gradient_boosting.pdf">梯度提升算法讲义（PDF）</a></p>
 <p>每一次建立模型是在之前建立模型损失函数的梯度下降方法，损失函数是评价模型性能，如果可以让损失函数可以持续下降，就能够使得模型可以不断改变提升性能，其中最好的方法是让损失函数可以沿着梯度的下降进行更新迭代</p>
 <h3 id="3-2-梯度提升-Gradient-Boosting（for-regression-DT）"><a href="#3-2-梯度提升-Gradient-Boosting（for-regression-DT）" class="headerlink" title="3.2 梯度提升 Gradient Boosting（for regression DT）"></a>3.2 梯度提升 Gradient Boosting（for regression DT）</h3><p>最开始GBDT只能解决回归问题，但是后续工业的调整之后允许分类</p>
 <p>从上述我们可以看出对于分类和回归模型下来的思路，但是后续我们应该怎么办？对于其他类型的损失函数，我们如何去训练整个过程，这个时候就需要利用梯度下降（Gradient decent的思路）</p>
@@ -244,8 +244,6 @@
 <h2 id="reference："><a href="#reference：" class="headerlink" title="reference："></a>reference：</h2><p>《统计学习方法》-李航</p>
 <p>《机器学习》-周志华</p>
 <p><a target="_blank" rel="noopener" href="https://blog.csdn.net/shine19930820/article/details/65633436">https://blog.csdn.net/shine19930820/article/details/65633436</a></p>
-<p><a target="_blank" rel="noopener" href="https://www.ccs.neu.edu/home/vip/teach/MLcourse/4_boosting/slides/gradient_boosting.pdf">https://www.ccs.neu.edu/home/vip/teach/MLcourse/4_boosting/slides/gradient_boosting.pdf</a></p>
-<p>[<a target="_blank" rel="noopener" href="https://blog.csdn.net/shine19930820/article/details/65633436]">https://blog.csdn.net/shine19930820/article/details/65633436]</a>(</p>
 
                 
               </div>

@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   
   
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/b0c6d2c.html","description":"一间自习室里，学生可以继续做题，也可以现在就交卷。只记录他在什么时候离开，能估计平均停留时间。想知道继续做题值不值得，还要记录得分和他做过的选择。这三种记录方式正好对应 MP、MRP 和 MDP。 从状态转移到决策 模型 自习室里记录什么 可以回答的问题 马尔可夫过程（MP） 每分钟仍在做题还是已经交卷 下一","headline":"CS285 深度强化学习 Vol1 ｜ 基本概念","mainEntityOfPage":"https://blog.tjdata.site/posts/b0c6d2c.html","datePublished":"2024-04-29T09:14:03.000Z","dateModified":"2027-01-01T03:26:22.756Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://blog.tjdata.site/posts/b0c6d2c.html","description":"一间自习室里，学生可以继续做题，也可以现在就交卷。只记录他在什么时候离开，能估计平均停留时间。想知道继续做题值不值得，还要记录得分和他做过的选择。这三种记录方式正好对应 MP、MRP 和 MDP。 从状态转移到决策 模型 自习室里记录什么 可以回答的问题 马尔可夫过程（MP） 每分钟仍在做题还是已经交卷 下一","headline":"CS285 深度强化学习 Vol1 ｜ 基本概念","mainEntityOfPage":"https://blog.tjdata.site/posts/b0c6d2c.html","datePublished":"2024-04-29T09:14:03.000Z","dateModified":"2027-01-01T03:34:31.575Z","author":{"@type":"Person","name":"Chenlong Xu","url":"https://blog.tjdata.site/about/"}}</script>
   
 
   <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
@@ -31,11 +31,11 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://blog.tjdata.site/img/avatar.png">
 <meta property="article:published_time" content="2024-04-29T09:14:03.000Z">
-<meta property="article:modified_time" content="2027-01-01T03:26:22.756Z">
+<meta property="article:modified_time" content="2027-01-01T03:34:31.575Z">
 <meta property="article:author" content="chenlongxu">
-<meta property="article:tag" content="深度学习">
-<meta property="article:tag" content="强化学习">
 <meta property="article:tag" content="CS285">
+<meta property="article:tag" content="强化学习">
+<meta property="article:tag" content="深度学习">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://blog.tjdata.site/img/avatar.png">
   
@@ -217,12 +217,42 @@ V = 4 / 0.55 ≈ 7.27
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-a8e283e4093bbf799726b3d53a8e3986_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-2a7bb6b705e17efd979e214a92d425f7_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-ff43b46c8d01f592a86c35f166ac2493_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<h3 id="换成多个状态"><a href="#换成多个状态" class="headerlink" title="换成多个状态"></a>换成多个状态</h3><p>比如状态空间包括{wechat；class1;class2;class3;sleep;pass;pub}</p>
-<p>之间的状态概率为</p>
-<p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-b3c3404e0dd9231f2584b6ebedcd1eaf_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>不同状态的reward是</p>
-<p><img src="https://pica.zhimg.com/80/v2-5a00345aa837a5d7641513eff8fae762_1440w.png?source=d16d100b" srcset="/img/loading.gif" lazyload alt="img"></p>
-<p>对图中的每个非终止状态，把各个后继状态的价值乘以相应的转移概率，求和后乘折扣因子，再加上该状态的期望即时奖励。把这些等式联立即可求出各状态的价值。</p>
+<h3 id="换成多个状态，先算哪一行？"><a href="#换成多个状态，先算哪一行？" class="headerlink" title="换成多个状态，先算哪一行？"></a>换成多个状态，先算哪一行？</h3><p>把上面的做题过程拆成「读题」和「作答」。假设读题花掉 1 分，之后一定进入作答。答对得 10 分并结束，答错得 0 分，回去重新读题。为方便手算，两种结果各占一半，折扣因子仍取 0.9。</p>
+<table>
+<thead>
+<tr>
+<th>当前状态</th>
+<th>下一状态</th>
+<th align="right">概率</th>
+<th align="right">即时奖励</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读题</td>
+<td>作答</td>
+<td align="right">1</td>
+<td align="right">−1</td>
+</tr>
+<tr>
+<td>作答</td>
+<td>结束</td>
+<td align="right">0.5</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>作答</td>
+<td>读题</td>
+<td align="right">0.5</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<p>把读题和作答的价值分别记为 A 和 B。第一行只涉及一次转移，后两行要按概率加权。终止后没有未来回报。</p>
+<pre><code class="hljs">A = −1 + 0.9 × B
+B = 0.5 × 10 + 0.5 × (0 + 0.9 × A)
+  = 5 + 0.45 × A
+</code></pre>
+<p>把第二式代回第一式，得到 A &#x3D; 3.5 + 0.405 × A，所以 A ≈ 5.88，B ≈ 7.65。和前面的 7.27 相比，读题的成本依旧在第一步扣掉，但答对时的 10 分晚了一步，答错后也要再走两步才能完成下一次尝试。</p>
+<p>可以用一个极端情况验算。把答对概率改成 1，作答的价值就是 10，读题的价值是 −1 + 0.9 × 10 &#x3D; 8。若两者算出来相等，先检查是否漏了读题这一步。</p>
 <p>固定策略求价值叫预测。允许改变策略，寻找能让期望回报最大的选择叫控制。可以接着用<a href="/posts/4e932249.html">三格走廊</a>练习区分状态价值和动作价值。</p>
 <h2 id="智能体怎样学会选择"><a href="#智能体怎样学会选择" class="headerlink" title="智能体怎样学会选择"></a>智能体怎样学会选择</h2><p>刚才我们知道成功概率是 0.5。换个条件，假设只拿到学生的做题日志，每行记录当前状态、动作、奖励、下一状态和是否结束。智能体从这些交互记录里学习策略，环境负责在动作发生后给出下一状态和奖励。</p>
 <p><img src="https://chenxia31blog.oss-cn-hangzhou.aliyuncs.com/img/v2-fc6cd1cf1a397b72cb6a791f328b352f_1440w.png" srcset="/img/loading.gif" lazyload alt="img"></p>
@@ -431,7 +461,7 @@ V = 4 / 0.55 ≈ 7.27
   </main>
   <aside class="outline" aria-label="本页目录">
     
-    <div><ol class="contents"><li class="contents-item contents-level-2"><a class="contents-link" href="#%E4%BB%8E%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB%E5%88%B0%E5%86%B3%E7%AD%96"><span class="contents-text">从状态转移到决策</span></a></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E7%94%A8%E4%B8%80%E8%A1%8C%E6%96%B9%E7%A8%8B%E7%AE%97%E5%87%BA%E7%BB%A7%E7%BB%AD%E5%81%9A%E9%A2%98%E7%9A%84%E4%BB%B7%E5%80%BC"><span class="contents-text">用一行方程算出继续做题的价值</span></a></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E6%89%8B%E5%86%99%E6%8E%A8%E5%AF%BC%E4%B8%8E%E7%BB%83%E4%B9%A0"><span class="contents-text">手写推导与练习</span></a><ol class="contents-child"><li class="contents-item contents-level-3"><a class="contents-link" href="#%E6%8D%A2%E6%88%90%E5%A4%9A%E4%B8%AA%E7%8A%B6%E6%80%81"><span class="contents-text">换成多个状态</span></a></li></ol></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%8E%E6%A0%B7%E5%AD%A6%E4%BC%9A%E9%80%89%E6%8B%A9"><span class="contents-text">智能体怎样学会选择</span></a><ol class="contents-child"><li class="contents-item contents-level-3"><a class="contents-link" href="#%E5%90%8C%E4%B8%80%E4%BB%BD%E6%97%A5%E5%BF%97%EF%BC%8C%E5%8F%AF%E4%BB%A5%E9%97%AE%E4%B8%A4%E4%B8%AA%E9%97%AE%E9%A2%98"><span class="contents-text">同一份日志，可以问两个问题</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#%E8%A7%82%E6%B5%8B%E4%B8%8E%E7%8A%B6%E6%80%81"><span class="contents-text">观测与状态</span></a></li></ol></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E4%BB%8E%E5%8A%A8%E4%BD%9C%E5%88%B0%E7%AE%97%E6%B3%95"><span class="contents-text">从动作到算法</span></a></li></ol></div>
+    <div><ol class="contents"><li class="contents-item contents-level-2"><a class="contents-link" href="#%E4%BB%8E%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB%E5%88%B0%E5%86%B3%E7%AD%96"><span class="contents-text">从状态转移到决策</span></a></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E7%94%A8%E4%B8%80%E8%A1%8C%E6%96%B9%E7%A8%8B%E7%AE%97%E5%87%BA%E7%BB%A7%E7%BB%AD%E5%81%9A%E9%A2%98%E7%9A%84%E4%BB%B7%E5%80%BC"><span class="contents-text">用一行方程算出继续做题的价值</span></a></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E6%89%8B%E5%86%99%E6%8E%A8%E5%AF%BC%E4%B8%8E%E7%BB%83%E4%B9%A0"><span class="contents-text">手写推导与练习</span></a><ol class="contents-child"><li class="contents-item contents-level-3"><a class="contents-link" href="#%E6%8D%A2%E6%88%90%E5%A4%9A%E4%B8%AA%E7%8A%B6%E6%80%81%EF%BC%8C%E5%85%88%E7%AE%97%E5%93%AA%E4%B8%80%E8%A1%8C%EF%BC%9F"><span class="contents-text">换成多个状态，先算哪一行？</span></a></li></ol></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%8E%E6%A0%B7%E5%AD%A6%E4%BC%9A%E9%80%89%E6%8B%A9"><span class="contents-text">智能体怎样学会选择</span></a><ol class="contents-child"><li class="contents-item contents-level-3"><a class="contents-link" href="#%E5%90%8C%E4%B8%80%E4%BB%BD%E6%97%A5%E5%BF%97%EF%BC%8C%E5%8F%AF%E4%BB%A5%E9%97%AE%E4%B8%A4%E4%B8%AA%E9%97%AE%E9%A2%98"><span class="contents-text">同一份日志，可以问两个问题</span></a></li><li class="contents-item contents-level-3"><a class="contents-link" href="#%E8%A7%82%E6%B5%8B%E4%B8%8E%E7%8A%B6%E6%80%81"><span class="contents-text">观测与状态</span></a></li></ol></li><li class="contents-item contents-level-2"><a class="contents-link" href="#%E4%BB%8E%E5%8A%A8%E4%BD%9C%E5%88%B0%E7%AE%97%E6%B3%95"><span class="contents-text">从动作到算法</span></a></li></ol></div>
     
   </aside>
 </div>
